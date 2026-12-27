@@ -12,14 +12,14 @@
   };
   // Same casting first, then covers that only look alike.
   const alike = async it => {
-    $('alike').hidden = true; if (it.kind !== 'manhole') return;
+    $('alike').hidden = $('simbtn').hidden = true; if (it.kind !== 'manhole') return;
     let m; try { m = await SITE.similar([it.id]); } catch { return; }
     if (o !== it) return;
     const found = m.map(x => ({ x, f: all.find(f => f.id === x.with) })).filter(p => p.f).slice(0, 12); if (!found.length) return;
     const same = found.filter(p => p.x.score >= SITE.SAME), far = [...new Set(same.map(p => p.f).filter(f => SITE.land.show(f.country) !== SITE.land.show(it.country)).map(f => SITE.land.show(f.country)))];
     $('alikeh').textContent = far.length ? T('This design also turns up elsewhere: {places}', { places: far.join(', ') }) : T(same.length ? 'This design turns up elsewhere' : 'Covers that look similar');
     $('alikep').textContent = T(same.length ? 'Matched by the pattern in the photographs, so it can be wrong now and then.' : 'The pattern is close, but probably not the same casting.');
-    $('alikemap').href = `/map.html?like=${it.id}`; $('alikes').innerHTML = found.map(p => SITE.card(p.f)).join(''); VIEWER.attach($('alikes'), found.map(p => p.f)); $('alike').hidden = false;
+    $('alikemap').href = `/map.html?like=${it.id}`; $('alikes').innerHTML = found.map(p => SITE.card(p.f)).join(''); VIEWER.attach($('alikes'), found.map(p => p.f)); $('alike').hidden = false; $('simbtn').textContent = SITE.simlabel(found.length); $('simbtn').hidden = false; $('simbtn').onclick = () => VIEWER.open([o, ...found.map(p => p.f)], 1, $('simbtn'));
   };
   const show = async next => {
     o = next; liked = saved = false; $('msg').textContent = '';

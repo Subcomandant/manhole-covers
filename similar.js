@@ -19,14 +19,15 @@ const SIMILAR = (() => {
     }
     return { pairs, failed, list };
   };
-  // Pairs as two pictures next to each other, with a way to take a wrong pair apart.
+  // Pairs as two pictures next to each other. Each waits for the owner's word and then leaves the list.
   const show = async (box, rows) => {
     const e = SITE.esc, by = new Map((await SITE.finds('manhole')).map(o => [o.id, o])), l = rows.filter(r => by.has(r.a) && by.has(r.b)).sort((x, y) => y.score - x.score);
-    const pic = o => `<a href="/photo.html?id=${e(o.id)}" target="_blank" rel="noopener"><img loading="lazy" src="${e(SITE.photo(o.thumb_path))}" alt=""><strong>${e(o.title)}</strong>${e(SITE.place(o))}</a>`;
-    box.innerHTML = l.length ? `<p>${T('Pairs found by the pattern. If two covers are not alike, take the pair apart.')}</p>${l.map((r, i) => `<div class="pair" data-i="${i}"><div>${pic(by.get(r.a))}${pic(by.get(r.b))}</div><p>${T(r.score >= DESIGN.SAME ? 'Looks like the same design' : 'Looks alike')}</p><button class="btn dark" type="button">${T('They are not alike')}</button><p class="err" role="status"></p></div>`).join('')}` : `<p>${T('No pairs yet.')}</p>`;
-    box.onclick = async ev => { const b = ev.target.closest('.pair button'); if (!b) return; const d = b.closest('.pair'), r = l[d.dataset.i]; b.disabled = true; const { error } = await db.from('matches').delete().eq('a', r.a).eq('b', r.b); if (error) { b.disabled = false; d.querySelector('.err').textContent = T('It did not work. Try again.'); } else d.remove(); };
+    const pic = o => `<a href="/photo.html?id=${e(o.id)}" target="_blank" rel="noopener"><img loading="lazy" src="${e(SITE.photo(o.thumb_path))}" alt=""><strong>${e(o.title)}</strong>${e(SITE.place(o))}</a>`, none = () => { box.innerHTML = `<p>${T('Every pair is decided.')}</p>`; };
+    if (!l.length) { none(); return; }
+    box.innerHTML = `<p>${T('Decide on each pair. Alike ones stay on the “Look-alikes” page for everybody, the others are taken apart.')}</p>${l.map((r, i) => `<div class="pair" data-i="${i}"><div>${pic(by.get(r.a))}${pic(by.get(r.b))}</div><p>${T(r.score >= DESIGN.SAME ? 'Looks like the same design' : 'Looks alike')}</p><div class="acts"><button class="btn" type="button" data-v="1">${T('They are alike')}</button><button class="btn dark" type="button" data-v="-1">${T('They are not alike')}</button></div><p class="err" role="status"></p></div>`).join('')}`;
+    box.onclick = async ev => { const b = ev.target.closest('.pair [data-v]'); if (!b) return; const d = b.closest('.pair'), r = l[d.dataset.i], bs = d.querySelectorAll('button'); bs.forEach(x => { x.disabled = true; }); const { data, error } = await db.from('matches').update({ verdict: +b.dataset.v }).eq('a', r.a).eq('b', r.b).select('a'); if (error || !data.length) { bs.forEach(x => { x.disabled = false; }); d.querySelector('.err').textContent = T('It did not work. Try again.'); } else { d.remove(); if (!box.querySelector('.pair')) none(); } };
   };
-  const pairs = () => SITE.alike().then(m => [...m].flatMap(([a, l]) => l.filter(x => a < x.id).map(x => ({ a, b: x.id, score: x.score }))));
+  const pairs = async () => { const out = []; for (let i = 0; ; i += 500) { const { data, error } = await db.from('matches').select('a,b,score').eq('verdict', 0).order('score', { ascending: false }).order('a').order('b').range(i, i + 499); if (error) throw error; out.push(...data); if (data.length < 500) return out; } };
   const missing = async () => {
     const done = new Set((await page('designs', 'find_id')).map(d => d.find_id));
     return (await SITE.finds('manhole')).filter(o => !done.has(o.id));

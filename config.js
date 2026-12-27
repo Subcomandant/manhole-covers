@@ -18,6 +18,8 @@ SITE.land = (() => {
   const show = s => { const c = code(s); return c ? mine.of(c) : s; };
   return { code, show, name: c => mine.of(c) };
 })();
+/* One town, however its name was typed: with or without accents, in its own language or not. */
+SITE.town = (() => { const S = { warsaw: 'warszawa', vienna: 'wien', rome: 'roma', prague: 'praha', cracow: 'krakow', lviv: 'lviv', kyiv: 'kyiv' }; return o => { const c = o.city.trim().toLowerCase().replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ø/g, 'o').normalize('NFD').replace(/\p{M}/gu, ''); return `${S[c] || c}|${SITE.land.code(o.country) || o.country}`; }; })();
 SITE.place = o => `${o.city}, ${SITE.land.show(o.country)}`;
 /* The author's small picture and name, leading to their page. Call AVATAR.fill on the element afterwards. */
 SITE.by = o => o.author_id ? `<a class="by" href="/author.html?id=${SITE.esc(o.author_id)}">${o.author_avatar ? `<img data-face="${SITE.esc(o.author_avatar)}" alt="">` : ''}<span>${SITE.esc(o.author_name)}</span></a>` : '';
@@ -35,14 +37,14 @@ SITE.SAME = .35;
 SITE.alike = (() => { let p; return () => p ||= (async () => {
   const m = new Map(), add = (a, b, score) => { if (!m.has(a)) m.set(a, []); m.get(a).push({ id: b, score }); };
   for (let i = 0; ; i += 1000) {
-    const r = await fetch(`${SITE.url}/rest/v1/matches?${new URLSearchParams({ select: 'a,b,score', order: 'score.desc,a,b', limit: '1000', offset: String(i) })}`, { headers: { apikey: SITE.key } }); if (!r.ok) { p = null; throw new Error(r.status); }
+    const r = await fetch(`${SITE.url}/rest/v1/matches?${new URLSearchParams({ select: 'a,b,score', verdict: 'neq.-1', order: 'score.desc,a,b', limit: '1000', offset: String(i) })}`, { headers: { apikey: SITE.key } }); if (!r.ok) { p = null; throw new Error(r.status); }
     const l = await r.json(); for (const x of l) { add(x.a, x.b, x.score); add(x.b, x.a, x.score); } if (l.length < 1000) return m;
   }
 })().catch(e => { p = null; throw e; }); })();
 SITE.simlabel = n => T('Similar: {n}.', { n }).replace(/[.。]$/, '');
 SITE.similar = async ids => {
   if (!ids.length) return [];
-  const l = ids.join(','), r = await fetch(`${SITE.url}/rest/v1/matches?${new URLSearchParams({ select: 'a,b,score', or: `(a.in.(${l}),b.in.(${l}))`, order: 'score.desc', limit: '500' })}`, { headers: { apikey: SITE.key } });
+  const l = ids.join(','), r = await fetch(`${SITE.url}/rest/v1/matches?${new URLSearchParams({ select: 'a,b,score', verdict: 'neq.-1', or: `(a.in.(${l}),b.in.(${l}))`, order: 'score.desc', limit: '500' })}`, { headers: { apikey: SITE.key } });
   if (!r.ok) throw new Error(r.status);
   const mine = new Set(ids);
   return (await r.json()).flatMap(m => [[m.a, m.b], [m.b, m.a]].filter(p => mine.has(p[0])).map(p => ({ id: p[0], with: p[1], score: m.score })));

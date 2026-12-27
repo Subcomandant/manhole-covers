@@ -58,7 +58,7 @@
     const mine = items.filter(o => o.status === 'approved' && o.kind === 'manhole'); if (!mine.length) { $('news').hidden = true; return; }
     let m, all; try { [m, all] = await Promise.all([SITE.similar(mine.map(o => o.id)), SITE.finds('manhole')]); } catch { return; }
     const KEY = 'seen-pairs'; let seen = []; try { seen = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
-    const rows = m.filter(x => x.score >= SITE.SAME).map(x => ({ x, a: mine.find(o => o.id === x.id), b: all.find(o => o.id === x.with) })).filter(r => r.a && r.b && r.a.city !== r.b.city && !(mine.some(o => o.id === r.b.id) && r.b.id < r.a.id));
+    const rows = m.filter(x => x.score >= SITE.SAME).map(x => ({ x, a: mine.find(o => o.id === x.id), b: all.find(o => o.id === x.with) })).filter(r => r.a && r.b && SITE.town(r.a) !== SITE.town(r.b) && !(mine.some(o => o.id === r.b.id) && r.b.id < r.a.id));
     const key = r => `${r.a.id}.${r.b.id}`; rows.sort((p, q) => seen.includes(key(p)) - seen.includes(key(q)));
     $('news').hidden = !rows.length;
     $('newslist').innerHTML = rows.slice(0, 20).map(r => `<li><a href="/photo.html?id=${e(r.b.id)}"><img src="${e(SITE.photo(r.b.thumb_path))}" alt=""><span>${seen.includes(key(r)) ? '' : `<b>${T('New')}</b> `}${T('The design of “{title}” ({from}) also turns up here: {to}.', { title: e(r.a.title), from: e(SITE.place(r.a)), to: `<strong>${e(SITE.place(r.b))}</strong>` })}</span></a></li>`).join('');

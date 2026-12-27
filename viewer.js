@@ -48,5 +48,5 @@ const VIEWER = (() => {
   let every; const group = async id => { const m = await SITE.alike(), all = await (every ||= SITE.finds('manhole').catch(x => { every = null; throw x; })), by = new Map(all.map(o => [o.id, o])), l = [id, ...(m.get(id) || []).map(x => x.id)].map(x => by.get(x)).filter(Boolean); return l.length > 1 ? l : null; };
   const sims = async root => { const m = await SITE.alike(); root.querySelectorAll('[data-sim]').forEach(b => { const n = m.get(b.dataset.sim)?.length; if (n) { b.textContent = SITE.simlabel(n); b.hidden = false; } }); };
   const attach = (grid, list) => { AVATAR.fill(grid); sims(grid).catch(() => {}); grid.onclick = async ev => { const s = ev.target.closest('[data-sim]'); if (s) { try { const l = await group(s.dataset.sim); if (l) open(l, 0, s); } catch {} return; } const a = ev.target.closest('a[data-id]'); if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return; const n = list.findIndex(o => o.id === a.dataset.id); if (n < 0) return; ev.preventDefault(); open(list, n, a); }; };
-  return { attach };
+  return { attach, open };
 })();

@@ -5,7 +5,7 @@
   // Only authors who show a name. Equal totals share a place.
   const authors = () => {
     const by = $order.value, m = new Map();
-    for (const o of all) if (o.author_id) { const a = m.get(o.author_id) || { o, n: 0, likes: 0, towns: new Set() }; a.n++; a.likes += o.likes; a.towns.add(`${o.city.trim().toLowerCase()}|${SITE.land.code(o.country) || o.country}`); m.set(o.author_id, a); }
+    for (const o of all) if (o.author_id) { const a = m.get(o.author_id) || { o, n: 0, likes: 0, towns: new Set() }; a.n++; a.likes += o.likes; a.towns.add(SITE.town(o)); m.set(o.author_id, a); }
     const l = [...m.values()].map(a => ({ ...a, cities: a.towns.size })).sort((a, b) => b[by] - a[by] || b.likes - a.likes || b.n - a.n).slice(0, 100);
     empty.hidden = !!l.length; empty.textContent = T('No author shows a name yet. Add yours in your account.');
     list.innerHTML = l.map(a => `<li><b>${l.findIndex(x => x[by] === a[by]) + 1}</b><a class="person" href="/author.html?id=${e(a.o.author_id)}"><i>${a.o.author_avatar ? `<img data-big data-face="${e(a.o.author_avatar)}" alt="">` : ''}</i><span><strong>${e(a.o.author_name)}</strong>${T('Likes: {n}', { n: a.likes })}<br>${T('Photographs: {n}', { n: a.n })}<br>${T('Cities: {n}', { n: a.cities })}</span></a></li>`).join(''); AVATAR.fill(list);
