@@ -1,5 +1,6 @@
 /* Public browser settings. Access is enforced by the database rules, not by this key. */
 window.SITE = { url: 'https://qmmzvjcirntfhsxommxr.supabase.co', key: 'sb_publishable_vTOwv_z18boG67ZHLqaEfQ_0Yhginn9' };
+SITE.THEMES = { people: 'People', animals: 'Animals', nature: 'Nature', history: 'City and history', music: 'Music and film', fantasy: 'Fantasy', letters: 'Lettering', abstract: 'Abstract' };
 SITE.USES = { sewer: 'Sewer', rain: 'Rainwater', water: 'Drinking water', gas: 'Gas', electricity: 'Electricity', cables: 'Communication cables', heating: 'Heating', spring: 'Hot spring water' };
 SITE.photo = p => `${SITE.url}/storage/v1/object/public/photos/${p}`;
 SITE.esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -25,7 +26,7 @@ SITE.place = o => `${o.city}, ${SITE.land.show(o.country)}`;
 SITE.by = o => o.author_id ? `<a class="by" href="/author.html?id=${SITE.esc(o.author_id)}">${o.author_avatar ? `<img data-face="${SITE.esc(o.author_avatar)}" alt="">` : ''}<span>${SITE.esc(o.author_name)}</span></a>` : '';
 SITE.card = (o, own) => `<div class="card"><a data-id="${SITE.esc(o.id)}" href="/photo.html?id=${SITE.esc(o.id)}"><img loading="lazy" src="${SITE.esc(SITE.photo(o.thumb_path))}" alt=""><strong>${SITE.esc(o.title)}</strong>${SITE.esc(SITE.place(o))}<span class="n">${o.likes ? SITE.count(o.likes) : ''}</span></a>${own ? '' : SITE.by(o)}<button class="sim" type="button" data-sim="${SITE.esc(o.id)}" hidden></button></div>`;
 SITE.finds = async kind => {
-  const q = new URLSearchParams({ select: 'id,author_name,kind,title,description,city,country,lat,lng,photo_path,thumb_path,likes,word,purpose,author_avatar,author_id,published_at', status: 'eq.approved', order: 'created_at.desc', limit: '1000' });
+  const q = new URLSearchParams({ select: 'id,author_name,kind,title,description,city,country,lat,lng,photo_path,thumb_path,likes,word,purpose,artist,theme,author_avatar,author_id,published_at', status: 'eq.approved', order: 'created_at.desc', limit: '1000' });
   if (kind) q.set('kind', `eq.${kind}`);
   const r = await fetch(`${SITE.url}/rest/v1/finds?${q}`, { headers: { apikey: SITE.key } });
   if (!r.ok) throw new Error(r.status);

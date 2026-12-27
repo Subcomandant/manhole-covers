@@ -25,7 +25,7 @@
     o = next; liked = saved = false; $('msg').textContent = '';
     history.replaceState(null, '', `/photo.html?id=${o.id}`); document.title = `${o.title} | Manhole Covers Around the World`;
     $('pic').src = SITE.photo(o.photo_path); $('pic').alt = `${o.title}, ${o.city}`;
-    $('title').textContent = o.title; $('place').textContent = SITE.place(o); $('about').textContent = o.description; $('word').innerHTML = [o.word && `<a href="/map.html?word=${encodeURIComponent(o.word)}">${SITE.esc(o.word)}</a>`, SITE.USES[o.purpose] && T(SITE.USES[o.purpose])].filter(Boolean).join(': ');
+    $('title').textContent = o.title; $('place').textContent = SITE.place(o); $('about').textContent = o.description; $('word').innerHTML = o.kind === 'street_art' ? [o.artist && T('Artist: {name}', { name: SITE.esc(o.artist) }), SITE.THEMES[o.theme] && T(SITE.THEMES[o.theme])].filter(Boolean).join('<br>') : [o.word && `<a href="/map.html?word=${encodeURIComponent(o.word)}">${SITE.esc(o.word)}</a>`, SITE.USES[o.purpose] && T(SITE.USES[o.purpose])].filter(Boolean).join(': ');
     $('by').href = o.author_id ? `/author.html?id=${o.author_id}` : ''; if (!o.author_id) $('by').removeAttribute('href'); $('by').innerHTML = o.author_name || o.author_avatar ? `<i></i><span>${o.author_name ? SITE.esc(T('Photo by {name}', { name: o.author_name })) : ''}</span>` : ''; if ($('by').firstChild && !AVATAR.put($('by').firstChild, o.author_avatar, true)) $('by').firstChild.remove(); $('onmap').href = `/map.html?id=${o.id}`;
     $('empty').hidden = true; $('one').hidden = false; paint(); alike(o);
     if (!session) return;

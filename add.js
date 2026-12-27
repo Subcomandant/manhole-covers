@@ -15,7 +15,7 @@
     $('where').textContent = T('Finding your location…');
     navigator.geolocation.getCurrentPosition(p => { if (!fromPhoto) { const ll = [p.coords.latitude, p.coords.longitude]; place(ll); map.setView(ll, 17); $('where').textContent = T('Place set to where you are now. Drag the pin to adjust it.'); } ok(); }, () => { $('where').textContent = T('Your location is not available. Click the map instead.'); ok(); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 10000 });
   });
-  const kinds = () => { $('iron').hidden = form.elements.kind.value !== 'manhole'; }; form.querySelectorAll('[name=kind]').forEach(r => r.addEventListener('change', kinds)); kinds();
+  const kinds = () => { const art = form.elements.kind.value !== 'manhole', t = form.elements.title; $('iron').hidden = art; $('art').hidden = !art; t.required = !art; t.parentNode.firstChild.data = T(art ? 'Title (optional)' : 'Title'); }; form.querySelectorAll('[name=kind]').forEach(r => r.addEventListener('change', kinds)); kinds();
   $('mine').onclick = () => { fromPhoto = false; locate(); };
   const at = (new URLSearchParams(location.search).get('at') || '').split(',').map(Number);
   if (at.length === 2 && at.every(Number.isFinite) && Math.abs(at[0]) <= 85 && Math.abs(at[1]) <= 180) { place(at); map.setView(at, 17); }
@@ -50,7 +50,7 @@
     try {
       const cut = frame.whole ? photo : frame.shot(1600), big = await fit(cut, 1600), small = await shrink(cut, 520, .8);
       for (const [p, blob] of [[a, big], [b, small]]) { let error; for (let k = 0; k < 3; k++) { ({ error } = await box.upload(p, blob, { contentType: 'image/jpeg' })); if (error && k && +error.statusCode === 409) error = null; if (!error) break; await new Promise(r => setTimeout(r, 1500 * (k + 1))); } if (error) throw new Error(T('The photograph did not upload. Try again.')); }
-      const { data, error } = await db.from('finds').insert({ kind: v('kind'), title: v('title'), description: v('description'), word: v('kind') === 'manhole' ? v('word') : '', purpose: v('kind') === 'manhole' ? v('purpose') : '', city: v('city'), country: v('country'), lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6), photo_path: a, thumb_path: b }).select('id,photo_path,status').single();
+      const { data, error } = await db.from('finds').insert({ kind: v('kind'), title: v('title') || `Street art, ${v('city')}`.slice(0, 120), artist: v('kind') === 'street_art' ? v('artist') : '', theme: v('kind') === 'street_art' ? v('theme') : '', description: v('description'), word: v('kind') === 'manhole' ? v('word') : '', purpose: v('kind') === 'manhole' ? v('purpose') : '', city: v('city'), country: v('country'), lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6), photo_path: a, thumb_path: b }).select('id,photo_path,status').single();
       if (error) throw new Error(error.code === 'P0001' ? T(`${error.message}.`) : T('The photograph was not saved. Check the fields and try again.'));
       if (me.is_admin && data.status === 'approved' && v('kind') === 'manhole') try { msg.textContent = T('Looking for look-alikes: {i} of {n}. Keep this page open.', { i: 1, n: 1 }); await SIMILAR.run([data], () => {}); } catch {}
       location.href = `/account.html?${data.status === 'approved' ? 'live' : 'sent'}=1`;

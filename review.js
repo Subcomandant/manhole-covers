@@ -28,12 +28,16 @@
     items = data; const t = await thumbs(items);
     list.innerHTML = items.length ? items.map(o => `<article data-id="${o.id}"><img src="${e(t.get(o.id))}" alt=""><div>
       <label>${T('Kind')}<select name="kind"><option value="manhole"${o.kind === 'manhole' ? ' selected' : ''}>${T('Manhole cover')}</option><option value="street_art"${o.kind === 'street_art' ? ' selected' : ''}>${T('Street art')}</option></select></label>
-      <label>${T('What runs below')}<select name="purpose">${USE.map(([k, l]) => `<option value="${k}"${o.purpose === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-      ${F.map(([k, l]) => `<label>${l}${k === 'description' ? `<textarea name="${k}" rows="3" maxlength="2000">${e(o[k])}</textarea>` : `<input name="${k}" value="${e(o[k])}">`}</label>`).join('')}
+      <label data-for="manhole">${T('What runs below')}<select name="purpose">${USE.map(([k, l]) => `<option value="${k}"${o.purpose === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label data-for="street_art">${T('Artist')}<input name="artist" maxlength="80" value="${e(o.artist)}"></label><label data-for="street_art">${T('Subject')}<select name="theme"><option value="">${T('Not sure')}</option>${Object.entries(SITE.THEMES).map(([k, l]) => `<option value="${k}"${o.theme === k ? ' selected' : ''}>${T(l)}</option>`).join('')}</select></label>
+      ${F.map(([k, l]) => `<label${k === 'word' ? ' data-for="manhole"' : ''}>${l}${k === 'description' ? `<textarea name="${k}" rows="3" maxlength="2000">${e(o[k])}</textarea>` : `<input name="${k}" value="${e(o[k])}">`}</label>`).join('')}
       <p><a href="https://www.openstreetmap.org/?mlat=${+o.lat}&mlon=${+o.lng}#map=17/${+o.lat}/${+o.lng}" target="_blank" rel="noopener">${T('Place on the map')}</a>. ${T('Author: {name}', { name: e(o.author_name) || T('no name') })}</p>
       ${tab === 'auto' ? `<div class="acts"><button class="btn" data-do="approved">${T('All good')}</button><button class="btn dark" data-do="rejected">${T('Take off the site')}</button><button class="btn dark" data-do="block">${T('Block the author')}</button></div>` : tab === 'approved' ? `<div class="acts"><button class="btn" data-do="approved">${T('Save changes')}</button><button class="btn dark" data-do="rejected">${T('Take off the site')}</button></div>` : `<label>${T('Reason, if you decline (the author will see it)')}<input name="review_note" maxlength="500" value="${e(o.review_note)}"></label><div class="acts"><button class="btn" data-do="approved">${T('Approve')}</button>${tab === 'pending' ? `<button class="btn dark" data-do="rejected">${T('Decline')}</button>` : ''}<button class="btn dark" data-do="block">${T('Block the author')}</button></div>`}
-      <p class="err" role="status"></p></div></article>`).join('') : `<p>${T('Nothing here.')}</p>`;
+      <p class="err" role="status"></p></div></article>`).join('') : `<p>${T('Nothing here.')}</p>`; list.querySelectorAll('article').forEach(suit);
   };
+  // Only the fields that fit the kind are shown.
+  const suit = a => { const k = a.querySelector('[name=kind]').value; a.querySelectorAll('[data-for]').forEach(l => { l.hidden = l.dataset.for !== k; }); };
+  list.addEventListener('change', ev => { if (ev.target.name === 'kind') suit(ev.target.closest('article')); });
   const move = async (from, to, p) => {
     const { error } = await db.storage.from(from).move(p, p, { destinationBucket: to });
     if (!error) return;
@@ -48,7 +52,7 @@
       if (act === 'block') { const { error } = await db.rpc('set_blocked', { target: o.user_id, value: true }); if (error) throw new Error(T('The author was not blocked. Try again.')); err.textContent = T('The author can no longer add photographs.'); card.querySelectorAll('button').forEach(x => x.disabled = false); b.remove(); return; }
       const row = { status: act, reviewed_at: new Date().toISOString() };
       card.querySelectorAll('[name]').forEach(i => { row[i.name] = i.value.trim(); });
-      if (act === 'approved') row.review_note = '';
+      if (act === 'approved') row.review_note = ''; if (row.kind === 'manhole') row.artist = row.theme = ''; else { row.word = row.purpose = ''; row.title ||= `Street art, ${row.city}`; }
       const from = o.status === 'approved' ? 'photos' : 'pending', to = act === 'approved' ? 'photos' : 'pending';
       if (from !== to) for (const p of [o.photo_path, o.thumb_path]) await move(from, to, p);
       const { data, error } = await db.from('finds').update(row).eq('id', o.id).select('id');
