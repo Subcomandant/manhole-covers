@@ -21,9 +21,9 @@ SITE.land = (() => {
 SITE.place = o => `${o.city}, ${SITE.land.show(o.country)}`;
 /* The author's small picture and name, leading to their page. Call AVATAR.fill on the element afterwards. */
 SITE.by = o => o.author_id ? `<a class="by" href="/author.html?id=${SITE.esc(o.author_id)}">${o.author_avatar ? `<img data-face="${SITE.esc(o.author_avatar)}" alt="">` : ''}<span>${SITE.esc(o.author_name)}</span></a>` : '';
-SITE.card = (o, own) => `<div class="card"><a data-id="${SITE.esc(o.id)}" href="/photo.html?id=${SITE.esc(o.id)}"><img loading="lazy" src="${SITE.esc(SITE.photo(o.thumb_path))}" alt=""><strong>${SITE.esc(o.title)}</strong>${SITE.esc(SITE.place(o))}${o.likes ? `<br>${SITE.count(o.likes)}` : ''}</a>${own ? '' : SITE.by(o)}</div>`;
+SITE.card = (o, own) => `<div class="card"><a data-id="${SITE.esc(o.id)}" href="/photo.html?id=${SITE.esc(o.id)}"><img loading="lazy" src="${SITE.esc(SITE.photo(o.thumb_path))}" alt=""><strong>${SITE.esc(o.title)}</strong>${SITE.esc(SITE.place(o))}<span class="n">${o.likes ? SITE.count(o.likes) : ''}</span></a>${own ? '' : SITE.by(o)}</div>`;
 SITE.finds = async kind => {
-  const q = new URLSearchParams({ select: 'id,author_name,kind,title,description,city,country,lat,lng,photo_path,thumb_path,likes,word,purpose,author_avatar,author_id', status: 'eq.approved', order: 'created_at.desc', limit: '1000' });
+  const q = new URLSearchParams({ select: 'id,author_name,kind,title,description,city,country,lat,lng,photo_path,thumb_path,likes,word,purpose,author_avatar,author_id,published_at', status: 'eq.approved', order: 'created_at.desc', limit: '1000' });
   if (kind) q.set('kind', `eq.${kind}`);
   const r = await fetch(`${SITE.url}/rest/v1/finds?${q}`, { headers: { apikey: SITE.key } });
   if (!r.ok) throw new Error(r.status);

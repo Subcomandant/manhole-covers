@@ -52,9 +52,16 @@ const COVER = (() => {
   const roll = () => { let outer, inner; do { outer = pick(names); inner = pick(names); } while (outer === inner || outer + inner === last); last = outer + inner; return { outer, inner, split: 205 + Math.random() * 45, n: pick([24, 28, 32, 36]), k: pick([5, 6, 8]) }; };
   const write = o => ['c', ...o.words.map(w => w.replace(/[|<>&"\p{Cc}]/gu, '').trim().slice(0, 24)), o.outer, o.inner, o.emblem, o.metal, o.n].join('|');
   const read = s => { const [c, one, two, outer, inner, emblem, metal, n] = String(s).split('|'); return c === 'c' && bands[outer] && bands[inner] && METALS[metal] && Object.hasOwn(EMBLEMS, emblem) && +n >= 24 && +n <= 36 ? { words: [one, two], outer, inner, emblem, metal, n: +n } : null; };
-  return { draw, read, write, roll, pick, bands: names, metals: Object.keys(METALS) };
+  // Countries and cities as they write themselves.
+  const PLACES = ['POLSKA|WROCŁAW', 'POLSKA|ŁÓDŹ', 'POLSKA|GDAŃSK', 'POLSKA|KRAKÓW', 'УКРАЇНА|ЛЬВІВ', 'УКРАЇНА|ОДЕСА', 'УКРАЇНА|КИЇВ', 'LIETUVA|VILNIUS', 'LIETUVA|KAUNAS', 'LATVIJA|RĪGA', 'EESTI|TALLINN', 'ČESKO|PRAHA', 'ČESKO|BRNO', 'SLOVENSKO|KOŠICE', 'MAGYARORSZÁG|PÉCS', 'DEUTSCHLAND|BERLIN', 'DEUTSCHLAND|LEIPZIG', 'ÖSTERREICH|WIEN', 'ITALIA|ROMA', 'ITALIA|NAPOLI', 'FRANCE|LYON', 'FRANCE|PARIS', 'ESPAÑA|SEVILLA', 'PORTUGAL|PORTO', 'NEDERLAND|UTRECHT', 'DANMARK|AARHUS', 'NORGE|BERGEN', 'SVERIGE|MALMÖ', 'SUOMI|TURKU', 'ÍSLAND|REYKJAVÍK', 'HRVATSKA|SPLIT', 'SCOTLAND|GLASGOW', 'ENGLAND|LEEDS', 'IRELAND|CORK', 'USA|SEATTLE', 'USA|NEW ORLEANS', 'CANADA|MONTRÉAL', 'MÉXICO|OAXACA', 'BRASIL|RECIFE', 'ARGENTINA|ROSARIO', 'CHILE|VALPARAÍSO', 'TÜRKİYE|İZMİR', 'ΕΛΛΑΔΑ|ΑΘΗΝΑ', '日本|大阪市', '日本|函館市', '中国|上海', 'INDIA|MUMBAI', 'KENYA|MOMBASA', 'AUSTRALIA|PERTH', 'NEW ZEALAND|NAPIER'];
+  const place = () => [...pick(PLACES).split('|'), String(1867 + Math.floor(Math.random() * 160))];
+  const any = () => { const { outer, inner, n } = roll(); return { outer, inner, n, words: place(), emblem: pick(Object.keys(EMBLEMS)), metal: pick(Object.keys(METALS)) }; };
+  return { draw, read, write, roll, any, place, pick, bands: names, metals: Object.keys(METALS) };
 })();
 (() => {
   const svg = document.getElementById('cover'), again = document.getElementById('recast'); if (!svg || !again) return;
-  const cast = () => COVER.draw(svg, COVER.roll()); cast(); svg.addEventListener('click', cast); again.addEventListener('click', cast);
+  // The first cover carries the site's name; every new one is from an invented somewhere.
+  let now = COVER.roll(); COVER.draw(svg, now); const own = document.getElementById('own');
+  const cast = () => { now = COVER.any(); COVER.draw(svg, now); }; svg.addEventListener('click', cast); again.addEventListener('click', cast);
+  own?.addEventListener('click', () => { if (now.emblem) try { sessionStorage.setItem('cast', COVER.write({ ...now, words: [now.words[0], now.words.slice(1).join(' ')] })); } catch {} });
 })();

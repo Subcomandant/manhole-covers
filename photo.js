@@ -54,6 +54,7 @@
     if (error && error.code !== '23505') { $('msg').textContent = T('It was not saved. Try again.'); return; }
     if (o === it) { saved = !was; $('msg').textContent = ''; paint(); }
   };
+  LIKES.twice($('pic'), () => { LIKES.pop($('pic').parentNode); if (!liked) like(); });
   $('like').onclick = like; $('keep').onclick = keep; $('next').onclick = () => { const n = random(); if (n) show(n); };
   if (q.has('random') && !covers.length) { say(T('No covers have been published yet, so there is nothing to pick from. Come back soon.')); return; }
   const first = q.has('random') ? random() : all.find(x => x.id === q.get('id'));

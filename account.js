@@ -7,7 +7,7 @@
   const q = new URLSearchParams(location.search), tabs = [...document.querySelectorAll('[name=tab]')], seen = new Set();
   const open = async t => {
     tabs.forEach(r => { r.checked = r.value === t; }); document.querySelectorAll('[data-tab]').forEach(s => { s.hidden = s.dataset.tab !== t; });
-    history.replaceState(null, '', t === 'photos' ? '/account.html' : `/account.html?tab=${t}`); if ((t === 'likes' || t === 'saved') && !seen.has(t)) { seen.add(t); kept(t); }
+    history.replaceState(null, '', t === 'photos' ? '/account.html' : `/account.html?tab=${t}`); if (t !== 'photos' && t !== 'profile' && !seen.has(t)) { seen.add(t); if (t === 'following') follows(); else kept(t); }
   };
   // Photographs the person liked or saved, newest first, each with a way to take it off the list.
   const kept = async t => {
@@ -17,6 +17,20 @@
     const paint = () => { grid.innerHTML = list.length ? list.map(o => `<div>${SITE.card(o)}<button class="plain" type="button" data-off="${e(o.id)}" aria-label="${e(`${T('Remove')}: ${o.title}`)}">${T('Remove')}</button></div>`).join('') : ''; if (!list.length) grid.textContent = none; VIEWER.attach(grid, list); };
     grid.addEventListener('click', async ev => { const b = ev.target.closest('[data-off]'); if (!b) return; b.disabled = true; err.textContent = ''; const { error } = await db.from(table).delete().eq('find_id', b.dataset.off); if (error) { b.disabled = false; err.textContent = T('It was not removed. Try again.'); return; } list = list.filter(o => o.id !== b.dataset.off); paint(); });
     paint();
+  };
+  // Authors the person follows and what they have published, newest first. Opening the tab marks it all as seen.
+  const follows = async () => {
+    const box = document.querySelector('[data-tab=following]'), people = box.querySelector('.people'), grid = box.querySelector('.grid'), err = box.querySelector('.err'); let f, all;
+    grid.textContent = T('Loading…');
+    try { const [l, a] = await Promise.all([db.from('follows').select('author_id,seen_at').order('created_at', { ascending: false }), SITE.finds()]); if (l.error) throw l.error; f = l.data; all = a; } catch { grid.textContent = T('This did not load. Reload the page to try again.'); seen.delete('following'); return; }
+    const isNew = o => { const x = f.find(y => y.author_id === o.author_id); return x && new Date(o.published_at) > new Date(x.seen_at); };
+    const paint = () => {
+      const list = all.filter(o => f.some(x => x.author_id === o.author_id)).sort((a, b) => new Date(b.published_at) - new Date(a.published_at)), who = f.map(x => all.find(o => o.author_id === x.author_id)).filter(Boolean);
+      people.innerHTML = who.map(o => { const n = list.filter(x => x.author_id === o.author_id && isNew(x)).length; return `<li>${SITE.by(o)}${n ? `<b>${T('New photographs: {n}', { n })}</b>` : ''}<button class="plain" type="button" data-un="${e(o.author_id)}">${T('Unfollow')}</button></li>`; }).join(''); AVATAR.fill(people);
+      grid.innerHTML = list.map(o => SITE.card(o).replace('<strong>', isNew(o) ? `<strong><mark>${T('New')}</mark> ` : '<strong>')).join(''); if (!who.length) grid.textContent = T('You do not follow anyone yet. Open an author’s page and press Follow.'); VIEWER.attach(grid, list);
+    };
+    people.onclick = async ev => { const b = ev.target.closest('[data-un]'); if (!b) return; b.disabled = true; err.textContent = ''; const { error } = await db.from('follows').delete().eq('author_id', b.dataset.un); if (error) { b.disabled = false; err.textContent = T('It did not work. Try again.'); return; } f = f.filter(x => x.author_id !== b.dataset.un); paint(); };
+    paint(); if (f.length) { const { error } = await db.from('follows').update({ seen_at: new Date().toISOString() }).eq('user_id', me.id); if (!error) ME.fresh(); }
   };
   tabs.forEach(r => r.addEventListener('change', () => open(r.value)));
   let face = AVATAR.read(me.avatar) || AVATAR.isCover(me.avatar) ? me.avatar : '', fresh = ''; try { fresh = sessionStorage.getItem('new-face') || ''; sessionStorage.removeItem('new-face'); } catch {}
@@ -35,7 +49,7 @@
   $('more').onclick = ideas; $('roll').onclick = () => { face = AVATAR.roll(); look(); }; $('noface').onclick = () => { face = ''; look(); }; ideas(); look();
   const keep = async () => { const p = { display_name: $('name').value.trim(), avatar: face }, { error } = await db.from('profiles').update(p).eq('id', me.id); $('namemsg').textContent = T(error ? 'It was not saved. Try again.' : 'Saved.'); if (!error) { ME.set({ id: me.id, ...p }); load(); } };
   $('nameform').addEventListener('submit', ev => { ev.preventDefault(); keep(); }); if (fresh) keep();
-  if (['likes', 'saved', 'profile'].includes(q.get('tab'))) open(q.get('tab'));
+  if (['likes', 'saved', 'following', 'profile'].includes(q.get('tab'))) open(q.get('tab'));
   $('out').onclick = async () => { ME.set(null); await db.auth.signOut(); location.href = '/'; };
   const files = o => [o.photo_path, o.thumb_path], bucket = o => db.storage.from(o.status === 'approved' ? 'photos' : 'pending');
   let items = [];

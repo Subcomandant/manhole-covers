@@ -8,9 +8,14 @@
   const now = () => ({ words: [v('one'), v('two')], outer: v('outer'), inner: v('inner'), emblem: v('emblem'), metal: v('metal'), n });
   const draw = () => { msg.textContent = ''; COVER.draw(svg, now()); };
   $('use').onclick = () => { try { sessionStorage.setItem('new-face', COVER.write(now())); } catch {} location.href = '/account.html?tab=profile'; };
-  const roll = () => { const r = COVER.roll(); n = r.n; f.elements.outer.value = r.outer; f.elements.inner.value = r.inner; f.elements.metal.value = COVER.pick(COVER.metals); f.querySelector(`[value=${COVER.pick(Object.keys(EM))}]`).checked = true; draw(); };
+  const put = r => { n = r.n; f.elements.outer.value = r.outer; f.elements.inner.value = r.inner; f.elements.metal.value = r.metal; f.querySelector(`[value=${r.emblem}]`).checked = true; };
+  // The lettering is drawn by lot too, until the person writes their own.
+  let typed = false; for (const x of ['one', 'two']) f.elements[x].addEventListener('input', () => { typed = true; });
+  const words = ([a, b, y]) => { f.elements.one.value = a; f.elements.two.value = y ? `${b} ${y}` : b; };
+  const roll = () => { const r = COVER.any(); put(r); if (!typed) words(r.words); draw(); };
   let due; f.addEventListener('input', () => { clearTimeout(due); due = setTimeout(draw, 60); }); f.addEventListener('submit', ev => ev.preventDefault());
-  $('roll').onclick = roll; roll(); document.fonts?.ready.then(draw);
+  $('roll').onclick = roll;
+  let sent = null; try { sent = COVER.read(sessionStorage.getItem('cast')); sessionStorage.removeItem('cast'); } catch {} if (sent) { put(sent); words(sent.words); draw(); } else roll(); document.fonts?.ready.then(draw);
   // A saved picture cannot reach the site's typeface, so the letters needed travel inside it.
   const b64 = async u => { const b = await (await fetch(u)).blob(); return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); }); };
   const picture = async () => {
