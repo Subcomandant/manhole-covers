@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add a photo | Manhole Covers Around the World</title>
+<meta name="description" content="Add a manhole cover or a piece of street art to the map.">
+<link rel="canonical" href="https://manholecoversaroundtheworld.com/add.html">
+<meta property="og:title" content="Add a photo | Manhole Covers Around the World"><meta property="og:description" content="Add a manhole cover or a piece of street art to the map."><meta property="og:url" content="https://manholecoversaroundtheworld.com/add.html"><meta property="og:type" content="website"><meta property="og:image" content="https://manholecoversaroundtheworld.com/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#122325">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="bar"><a href="/">Manhole Covers Around the World</a><nav aria-label="Main"><a href="/#collection">Covers</a><a href="/street-art.html">Street art</a><a href="/map.html">Map</a><a href="/add.html" aria-current=page>Add a photo</a><a href="/account.html">My photos</a></nav></header>
+<main class="doc"><h1>Add a photo</h1>
+<section id="gate" hidden><p>Sign in to add a photograph. We use your Google account only to recognise you.</p><button class="btn" id="signin" type="button">Continue with Google</button></section>
+<section id="inside" hidden><form class="form" id="form">
+<fieldset class="seg" aria-label="What is it"><label><input type="radio" name="kind" value="manhole" checked><span>Manhole cover</span></label><label><input type="radio" name="kind" value="street_art"><span>Street art</span></label></fieldset>
+<label>Photograph<input type="file" id="file" accept="image/*"></label><img id="preview" alt="Your photograph" hidden>
+<label>Title<input name="title" required minlength="2" maxlength="120"></label>
+<label>Description (optional)<textarea name="description" rows="4" maxlength="2000"></textarea></label>
+<div class="two"><label>City<input name="city" required maxlength="80"></label><label>Country<input name="country" required minlength="2" maxlength="80"></label></div>
+<div><strong>Place</strong><p id="where">Click the map where you took the photograph.</p><div id="pick"></div></div>
+<label class="check"><input type="checkbox" required><span>I took this photograph myself, and I agree to the <a href="/terms.html" target="_blank">photo rules</a>. The photograph and its exact place will be public.</span></label>
+<div><button class="btn" id="send">Send for review</button><p id="msg" role="status"></p></div></form></section></main>
+<footer class="foot"><p>© 2026 Manhole Covers Around the World</p><p><a href="/terms.html">Photo rules</a> &nbsp; <a href="/privacy.html">Privacy</a></p></footer>
+<script src="/leaflet.js"></script><script src="/exifr.js"></script><script src="/supabase.js"></script><script src="/config.js"></script><script src="/member.js"></script><script>if(new URLSearchParams(location.search).get('kind')==='street_art')document.querySelector('[value=street_art]').checked=true</script><script src="/add.js"></script>
+</body></html>

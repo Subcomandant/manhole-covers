@@ -1,0 +1,41 @@
+(async () => {
+  const me = await member(); if (!me) return;
+  if (!me.is_admin) { $('inside').innerHTML = '<h1>Эта страница только для владельца сайта</h1>'; return; }
+  const e = SITE.esc, list = $('list'), F = [['title', 'Название'], ['city', 'Город'], ['country', 'Страна'], ['description', 'Описание']];
+  let items = [], tab = 'pending';
+  const load = async () => {
+    const { data, error } = await db.from('finds').select('*').eq('status', tab).order('created_at', { ascending: tab === 'pending' }).limit(100);
+    if (error) { list.textContent = 'Не загрузилось. Обновите страницу.'; return; }
+    items = data; const t = await thumbs(items);
+    list.innerHTML = items.length ? items.map(o => `<article data-id="${o.id}"><img src="${e(t.get(o.id))}" alt=""><div>
+      <label>Тип<select name="kind"><option value="manhole"${o.kind === 'manhole' ? ' selected' : ''}>Люк</option><option value="street_art"${o.kind === 'street_art' ? ' selected' : ''}>Стрит-арт</option></select></label>
+      ${F.map(([k, l]) => `<label>${l}${k === 'description' ? `<textarea name="${k}" rows="3" maxlength="2000">${e(o[k])}</textarea>` : `<input name="${k}" value="${e(o[k])}">`}</label>`).join('')}
+      <p><a href="https://www.openstreetmap.org/?mlat=${+o.lat}&mlon=${+o.lng}#map=17/${+o.lat}/${+o.lng}" target="_blank" rel="noopener">Место на карте</a>. Автор: ${e(o.author_name) || 'без имени'}</p>
+      ${tab === 'approved' ? '<button class="btn dark" data-do="rejected">Снять с сайта</button>' : `<label>Причина, если отклоняете (автор её увидит)<input name="review_note" maxlength="500" value="${e(o.review_note)}"></label><div class="acts"><button class="btn" data-do="approved">Одобрить</button>${tab === 'pending' ? '<button class="btn dark" data-do="rejected">Отклонить</button>' : ''}<button class="btn dark" data-do="block">Заблокировать автора</button></div>`}
+      <p class="err" role="status"></p></div></article>`).join('') : '<p>Здесь пусто.</p>';
+  };
+  const move = async (from, to, p) => {
+    const { error } = await db.storage.from(from).move(p, p, { destinationBucket: to });
+    if (!error) return;
+    const [dir, name] = p.split('/'), { data } = await db.storage.from(to).list(dir, { search: name });
+    if (!(data || []).some(f => f.name === name)) throw new Error('Фото не перенеслось. Попробуйте ещё раз.');
+  };
+  list.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-do]'); if (!b) return;
+    const card = b.closest('article'), o = items.find(x => x.id === card.dataset.id), err = card.querySelector('.err'), act = b.dataset.do;
+    card.querySelectorAll('button').forEach(x => x.disabled = true); err.textContent = '';
+    try {
+      if (act === 'block') { const { error } = await db.rpc('set_blocked', { target: o.user_id, value: true }); if (error) throw new Error('Не получилось заблокировать.'); err.textContent = 'Автор больше не сможет добавлять фото.'; card.querySelectorAll('button').forEach(x => x.disabled = false); b.remove(); return; }
+      const row = { status: act, reviewed_at: new Date().toISOString() };
+      card.querySelectorAll('[name]').forEach(i => { row[i.name] = i.value.trim(); });
+      if (act === 'approved') row.review_note = '';
+      const from = o.status === 'approved' ? 'photos' : 'pending', to = act === 'approved' ? 'photos' : 'pending';
+      if (from !== to) for (const p of [o.photo_path, o.thumb_path]) await move(from, to, p);
+      const { data, error } = await db.from('finds').update(row).eq('id', o.id).select('id');
+      if (error || !data.length) throw new Error('Не сохранилось. Проверьте поля и попробуйте ещё раз.');
+      card.remove(); if (!list.children.length) load();
+    } catch (x) { err.textContent = x.message; card.querySelectorAll('button').forEach(y => y.disabled = false); }
+  });
+  document.querySelectorAll('[name=tab]').forEach(r => r.addEventListener('change', () => { tab = r.value; load(); }));
+  load();
+})();

@@ -1,0 +1,32 @@
+(async () => {
+  const me = await member(); if (!me) return;
+  const e = SITE.esc, STATUS = { pending: 'Waiting for review', approved: 'Published', rejected: 'Not published' };
+  if (me.is_admin) $('admin').hidden = false;
+  if (new URLSearchParams(location.search).has('sent')) $('sent').hidden = false;
+  $('name').value = me.display_name;
+  $('nameform').addEventListener('submit', async ev => { ev.preventDefault(); const { error } = await db.from('profiles').update({ display_name: $('name').value.trim() }).eq('id', me.id); $('namemsg').textContent = error ? 'The name was not saved. Try again.' : 'Name saved.'; });
+  $('out').onclick = async () => { await db.auth.signOut(); location.href = '/'; };
+  const files = o => [o.photo_path, o.thumb_path], bucket = o => db.storage.from(o.status === 'approved' ? 'photos' : 'pending');
+  let items = [];
+  const load = async () => {
+    const { data, error } = await db.from('finds').select('*').eq('user_id', me.id).order('created_at', { ascending: false });
+    if (error) { $('mine').textContent = 'Your photographs did not load. Reload the page to try again.'; return; }
+    items = data; const t = await thumbs(items);
+    $('mine').innerHTML = items.length ? items.map(o => `<li><img src="${e(t.get(o.id))}" alt=""><div><strong>${e(o.title)}</strong><br>${e(o.city)}, ${e(o.country)}<br><span class="st ${o.status}">${STATUS[o.status]}</span>${o.review_note ? `<br>${e(o.review_note)}` : ''}</div><button class="btn dark" data-del="${o.id}">Delete</button></li>`).join('') : '<li>You have not added any photographs yet.</li>';
+  };
+  $('mine').addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-del]'); if (!b) return;
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Delete for good?'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Delete'; }, 4000); return; }
+    const o = items.find(x => x.id === b.dataset.del); b.disabled = true;
+    await bucket(o).remove(files(o)); await db.from('finds').delete().eq('id', o.id); load();
+  });
+  $('erase').onclick = async () => {
+    const b = $('erase'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Yes, delete my account and photographs'; return; }
+    b.disabled = true;
+    for (const o of items) { const { error } = await bucket(o).remove(files(o)); if (error) { b.disabled = false; $('erasemsg').textContent = 'The photographs were not all removed. Try again.'; return; } }
+    const { error } = await db.rpc('delete_my_account');
+    if (error) { b.disabled = false; $('erasemsg').textContent = 'The account was not deleted. Try again.'; return; }
+    await db.auth.signOut({ scope: 'local' }); location.href = '/';
+  };
+  load();
+})();
