@@ -1,10 +1,23 @@
 (async () => {
   const me = await member(); if (!me) return;
   const e = SITE.esc, STATUS = { pending: T('Waiting for review'), approved: T('Published'), rejected: T('Not published') };
-  if (me.is_admin) $('admin').hidden = false;
-  if (new URLSearchParams(location.search).has('sent')) $('sent').hidden = false;
+  if (me.is_admin) $('admin').hidden = $('bulk').hidden = false;
+  if (new URLSearchParams(location.search).has('sent')) $('sent').hidden = false; if (new URLSearchParams(location.search).has('live')) $('live').hidden = false;
   $('name').value = me.display_name;
-  $('nameform').addEventListener('submit', async ev => { ev.preventDefault(); const { error } = await db.from('profiles').update({ display_name: $('name').value.trim() }).eq('id', me.id); $('namemsg').textContent = T(error ? 'The name was not saved. Try again.' : 'Name saved.'); });
+  let face = AVATAR.read(me.avatar) ? me.avatar : '';
+  const PARTS = ['Animal', 'Hat', 'Face', 'In the hand', 'Colour'];
+  const look = () => {
+    $('face').innerHTML = face ? AVATAR.svg(face) : '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="10 9"/></svg>';
+    const v = AVATAR.read(face); $('noface').hidden = $('parts').hidden = !v; $('namemsg').textContent = '';
+    if (v) PARTS.forEach((p, i) => { $('parts').children[i].querySelector('output').textContent = T(AVATAR.LISTS[i][v[i]]); });
+  };
+  const arrow = d => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`;
+  $('parts').innerHTML = PARTS.map((p, i) => `<div><span>${T(p)}</span><button type="button" data-i="${i}" data-d="-1" aria-label="${T(p)}: ${T('Previous')}">${arrow('M15 4l-8 8 8 8')}</button><output></output><button type="button" data-i="${i}" data-d="1" aria-label="${T(p)}: ${T('Next')}">${arrow('M9 4l8 8-8 8')}</button></div>`).join('');
+  $('parts').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const v = AVATAR.read(face), i = +b.dataset.i, n = AVATAR.LISTS[i].length; v[i] = (v[i] + +b.dataset.d + n) % n; face = v.join('-'); look(); });
+  const ideas = () => { $('ideas').innerHTML = NAMES.few(4).map(n => `<button type="button">${e(n)}</button>`).join(''); };
+  $('ideas').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { $('name').value = b.textContent; $('namemsg').textContent = ''; } });
+  $('more').onclick = ideas; $('roll').onclick = () => { face = AVATAR.roll(); look(); }; $('noface').onclick = () => { face = ''; look(); }; ideas(); look();
+  $('nameform').addEventListener('submit', async ev => { ev.preventDefault(); const { error } = await db.from('profiles').update({ display_name: $('name').value.trim(), avatar: face }).eq('id', me.id); $('namemsg').textContent = T(error ? 'It was not saved. Try again.' : 'Saved.'); });
   $('out').onclick = async () => { await db.auth.signOut(); location.href = '/'; };
   const files = o => [o.photo_path, o.thumb_path], bucket = o => db.storage.from(o.status === 'approved' ? 'photos' : 'pending');
   let items = [];

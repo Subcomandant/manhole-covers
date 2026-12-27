@@ -25,7 +25,7 @@
     history.replaceState(null, '', `/photo.html?id=${o.id}`); document.title = `${o.title} | Manhole Covers Around the World`;
     $('pic').src = SITE.photo(o.photo_path); $('pic').alt = `${o.title}, ${o.city}`;
     $('title').textContent = o.title; $('place').textContent = SITE.place(o); $('about').textContent = o.description; $('word').innerHTML = [o.word && `<a href="/map.html?word=${encodeURIComponent(o.word)}">${SITE.esc(o.word)}</a>`, SITE.USES[o.purpose] && T(SITE.USES[o.purpose])].filter(Boolean).join(': ');
-    $('by').textContent = o.author_name ? T('Photo by {name}', { name: o.author_name }) : ''; $('onmap').href = `/map.html?id=${o.id}`;
+    $('by').innerHTML = o.author_name || o.author_avatar ? `${AVATAR.svg(o.author_avatar)}<span>${o.author_name ? SITE.esc(T('Photo by {name}', { name: o.author_name })) : ''}</span>` : ''; $('onmap').href = `/map.html?id=${o.id}`;
     $('empty').hidden = true; $('one').hidden = false; paint(); alike(o);
     if (!session) return;
     const id = o.id, { data } = await db.from('likes').select('find_id').eq('find_id', id);

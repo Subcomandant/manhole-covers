@@ -43,13 +43,13 @@
     if (!photo) { msg.textContent = T('Choose a photograph first.'); return; }
     if (!marker) { msg.textContent = T('Mark the place on the map.'); return; }
     busy = true; btn.disabled = true; msg.textContent = T('Sending…');
-    const id = crypto.randomUUID(), a = `${me.id}/${id}.jpg`, b = `${me.id}/${id}-s.jpg`, box = db.storage.from('pending'), ll = marker.getLatLng().wrap(), v = n => form.elements[n].value.trim();
+    const live = !me.is_admin && (await db.rpc('publishes_now')).data === true, id = crypto.randomUUID(), a = `${me.id}/${id}.jpg`, b = `${me.id}/${id}-s.jpg`, box = db.storage.from(live ? 'photos' : 'pending'), ll = marker.getLatLng().wrap(), v = n => form.elements[n].value.trim();
     try {
       const cut = frame.whole ? photo : frame.shot(1600), big = await shrink(cut, 1600, .84), small = await shrink(cut, 520, .8);
       for (const [p, blob] of [[a, big], [b, small]]) { const { error } = await box.upload(p, blob, { contentType: 'image/jpeg' }); if (error) throw new Error(T('The photograph did not upload. Try again.')); }
       const { error } = await db.from('finds').insert({ kind: v('kind'), title: v('title'), description: v('description'), word: v('kind') === 'manhole' ? v('word') : '', purpose: v('kind') === 'manhole' ? v('purpose') : '', city: v('city'), country: v('country'), lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6), photo_path: a, thumb_path: b });
       if (error) throw new Error(error.code === 'P0001' ? T(`${error.message}.`) : T('The photograph was not saved. Check the fields and try again.'));
-      location.href = '/account.html?sent=1';
+      location.href = `/account.html?${live ? 'live' : 'sent'}=1`;
     } catch (err) { await box.remove([a, b]).catch(() => {}); msg.textContent = err.message; busy = false; btn.disabled = false; }
   });
 })();

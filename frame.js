@@ -34,7 +34,8 @@ const FRAME = (() => {
     box.querySelectorAll('[name=frame]').forEach(r => r.addEventListener('change', () => { box.dataset.frame = r.value; line.setAttribute('d', r.value === 'square' ? 'M0 0h100v100H0zM8 8v84h84V8z' : 'M0 0h100v100H0zM50 8a42 42 0 1 0 0 84a42 42 0 1 0 0-84z'); }));
     const pick = value => { const r = box.querySelector(`[value=${value}]`); r.checked = true; r.dispatchEvent(new Event('change')); };
     return {
-      load: (i, find) => { img = i; full = Math.min(i.width, i.height); v = { x: i.width / 2, y: i.height / 2, s: full, a: 0 }; turn.value = 0; pick(find ? 'round' : 'whole'); if (find) try { v = seek(i); } catch {} show(); },
+      load: (i, find, old) => { img = i; full = Math.min(i.width, i.height); v = { x: i.width / 2, y: i.height / 2, s: full, a: 0 }; pick(old ? (old.whole ? 'whole' : old.square ? 'square' : 'round') : find ? 'round' : 'whole'); if (old && !old.whole) v = { x: old.x, y: old.y, s: old.s, a: old.a }; else if (find || old) try { v = seek(i); } catch {} turn.value = v.a * 180 / Math.PI; show(); },
+      get view() { return { ...v, whole: box.dataset.frame === 'whole', square: box.dataset.frame === 'square' }; },
       get whole() { return box.dataset.frame === 'whole'; },
       shot: n => { const c = document.createElement('canvas'); draw(c, img, v, Math.max(400, Math.min(n, Math.round(v.s)))); return c; },
     };
