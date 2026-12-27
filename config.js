@@ -11,3 +11,12 @@ SITE.finds = async kind => {
   if (!r.ok) throw new Error(r.status);
   return r.json();
 };
+/* Look-alikes of the given photographs: [{ id, with, score }], best first. */
+SITE.SAME = .35;
+SITE.similar = async ids => {
+  if (!ids.length) return [];
+  const l = ids.join(','), r = await fetch(`${SITE.url}/rest/v1/matches?${new URLSearchParams({ select: 'a,b,score', or: `(a.in.(${l}),b.in.(${l}))`, order: 'score.desc', limit: '500' })}`, { headers: { apikey: SITE.key } });
+  if (!r.ok) throw new Error(r.status);
+  const mine = new Set(ids);
+  return (await r.json()).flatMap(m => [[m.a, m.b], [m.b, m.a]].filter(p => mine.has(p[0])).map(p => ({ id: p[0], with: p[1], score: m.score })));
+};

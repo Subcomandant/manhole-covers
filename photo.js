@@ -9,13 +9,24 @@
     $('like').textContent = liked ? 'Liked' : 'Like'; $('like').setAttribute('aria-pressed', liked);
     $('count').textContent = o.likes ? SITE.count(o.likes) : 'No likes yet';
   };
+  // Same casting first, then covers that only look alike.
+  const alike = async it => {
+    $('alike').hidden = true; if (it.kind !== 'manhole') return;
+    let m; try { m = await SITE.similar([it.id]); } catch { return; }
+    if (o !== it) return;
+    const found = m.map(x => ({ x, f: all.find(f => f.id === x.with) })).filter(p => p.f).slice(0, 12); if (!found.length) return;
+    const same = found.filter(p => p.x.score >= SITE.SAME), far = [...new Set(same.map(p => p.f).filter(f => f.country !== it.country).map(f => f.country))];
+    $('alikeh').textContent = far.length ? `This design also turns up in ${far.join(', ')}` : same.length ? 'This design turns up elsewhere' : 'Covers that look similar';
+    $('alikep').textContent = same.length ? 'Matched by the pattern in the photographs, so it can be wrong now and then.' : 'The pattern is close, but probably not the same casting.';
+    $('alikemap').href = `/map.html?like=${it.id}`; $('alikes').innerHTML = found.map(p => SITE.card(p.f)).join(''); $('alike').hidden = false;
+  };
   const show = async next => {
     o = next; liked = false; $('msg').textContent = '';
     history.replaceState(null, '', `/photo.html?id=${o.id}`); document.title = `${o.title} | Manhole Covers Around the World`;
     $('pic').src = SITE.photo(o.photo_path); $('pic').alt = `${o.title}, ${o.city}`;
     $('title').textContent = o.title; $('place').textContent = `${o.city}, ${o.country}`; $('about').textContent = o.description;
     $('by').textContent = o.author_name ? `Photo by ${o.author_name}` : ''; $('onmap').href = `/map.html?id=${o.id}`;
-    $('empty').hidden = true; $('one').hidden = false; paint();
+    $('empty').hidden = true; $('one').hidden = false; paint(); alike(o);
     if (!session) return;
     const id = o.id, { data } = await db.from('likes').select('find_id').eq('find_id', id);
     if (o.id === id && data?.length) { liked = true; paint(); }

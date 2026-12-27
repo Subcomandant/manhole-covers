@@ -8,11 +8,22 @@
   $('out').onclick = async () => { await db.auth.signOut(); location.href = '/'; };
   const files = o => [o.photo_path, o.thumb_path], bucket = o => db.storage.from(o.status === 'approved' ? 'photos' : 'pending');
   let items = [];
+  // Same design photographed by anyone else, or by you in another town.
+  const news = async () => {
+    const mine = items.filter(o => o.status === 'approved' && o.kind === 'manhole'); if (!mine.length) { $('news').hidden = true; return; }
+    let m, all; try { [m, all] = await Promise.all([SITE.similar(mine.map(o => o.id)), SITE.finds('manhole')]); } catch { return; }
+    const KEY = 'seen-pairs'; let seen = []; try { seen = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+    const rows = m.filter(x => x.score >= SITE.SAME).map(x => ({ x, a: mine.find(o => o.id === x.id), b: all.find(o => o.id === x.with) })).filter(r => r.a && r.b && r.a.city !== r.b.city && !(mine.some(o => o.id === r.b.id) && r.b.id < r.a.id));
+    const key = r => `${r.a.id}.${r.b.id}`; rows.sort((p, q) => seen.includes(key(p)) - seen.includes(key(q)));
+    $('news').hidden = !rows.length;
+    $('newslist').innerHTML = rows.slice(0, 20).map(r => `<li><a href="/photo.html?id=${e(r.b.id)}"><img src="${e(SITE.photo(r.b.thumb_path))}" alt=""><span>${seen.includes(key(r)) ? '' : '<b>New</b> '}The design of “${e(r.a.title)}” (${e(r.a.city)}, ${e(r.a.country)}) also turns up in <strong>${e(r.b.city)}, ${e(r.b.country)}</strong>.</span></a></li>`).join('');
+    try { localStorage.setItem(KEY, JSON.stringify([...new Set([...rows.map(key), ...seen])].slice(0, 500))); } catch {}
+  };
   const load = async () => {
     const { data, error } = await db.from('finds').select('*').eq('user_id', me.id).order('created_at', { ascending: false });
     if (error) { $('mine').textContent = 'Your photographs did not load. Reload the page to try again.'; return; }
     items = data; const t = await thumbs(items);
-    $('mine').innerHTML = items.length ? items.map(o => `<li><img src="${e(t.get(o.id))}" alt=""><div><strong>${e(o.title)}</strong><br>${e(o.city)}, ${e(o.country)}<br><span class="st ${o.status}">${STATUS[o.status]}</span>${o.status === 'approved' && o.likes ? `, ${SITE.count(o.likes)}` : ''}${o.review_note ? `<br>${e(o.review_note)}` : ''}</div><button class="btn dark" data-del="${o.id}">Delete</button></li>`).join('') : '<li>You have not added any photographs yet.</li>';
+    $('mine').innerHTML = items.length ? items.map(o => `<li><img src="${e(t.get(o.id))}" alt=""><div><strong>${e(o.title)}</strong><br>${e(o.city)}, ${e(o.country)}<br><span class="st ${o.status}">${STATUS[o.status]}</span>${o.status === 'approved' && o.likes ? `, ${SITE.count(o.likes)}` : ''}${o.review_note ? `<br>${e(o.review_note)}` : ''}</div><button class="btn dark" data-del="${o.id}">Delete</button></li>`).join('') : '<li>You have not added any photographs yet.</li>'; news();
   };
   $('mine').addEventListener('click', async ev => {
     const b = ev.target.closest('[data-del]'); if (!b) return;

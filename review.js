@@ -2,7 +2,16 @@
   const me = await member(); if (!me) return;
   if (!me.is_admin) { $('inside').innerHTML = '<h1>Эта страница только для владельца сайта</h1>'; return; }
   const e = SITE.esc, list = $('list'), F = [['title', 'Название'], ['city', 'Город'], ['country', 'Страна'], ['description', 'Описание']];
-  let items = [], tab = 'pending';
+  let items = [], tab = 'pending', queue = Promise.resolve(), found = 0;
+  const scan = finds => queue = queue.then(async () => {
+    if (!finds.length) return; const s = $('scan');
+    try {
+      const r = await SIMILAR.run(finds, (i, n) => { s.textContent = `Ищу похожие люки: ${i} из ${n}. Не закрывайте страницу.`; });
+      found += r.pairs; s.textContent = `${found ? `Найдено похожих пар: ${found}.` : 'Похожих пока нет.'}${r.failed ? ` Не удалось сверить: ${r.failed}. Нажмите «Найти похожие люки».` : ''}`;
+    } catch { s.textContent = 'Поиск похожих не сработал. Фото опубликовано, сверить можно позже кнопкой «Найти похожие люки».'; }
+    left();
+  });
+  const left = async () => { try { const m = await SIMILAR.missing(); $('scanall').hidden = !m.length; $('scanall').onclick = () => { $('scanall').hidden = true; scan(m); }; } catch {} };
   const load = async () => {
     const { data, error } = await db.from('finds').select('*').eq('status', tab).order('created_at', { ascending: tab === 'pending' }).limit(100);
     if (error) { list.textContent = 'Не загрузилось. Обновите страницу.'; return; }
@@ -33,9 +42,10 @@
       if (from !== to) for (const p of [o.photo_path, o.thumb_path]) await move(from, to, p);
       const { data, error } = await db.from('finds').update(row).eq('id', o.id).select('id');
       if (error || !data.length) throw new Error('Не сохранилось. Проверьте поля и попробуйте ещё раз.');
+      if (act === 'approved' && row.kind === 'manhole') scan([{ id: o.id, photo_path: o.photo_path }]);
       card.remove(); if (!list.children.length) load();
     } catch (x) { err.textContent = x.message; card.querySelectorAll('button').forEach(y => y.disabled = false); }
   });
   document.querySelectorAll('[name=tab]').forEach(r => r.addEventListener('change', () => { tab = r.value; load(); }));
-  load();
+  load(); left();
 })();
