@@ -389,4 +389,9 @@ window.DICT={"Covers":"Tombini",
 "Published: {n}.":"Pubblicate: {n}.",
 "Left to fix: {n}.":"Da correggere: {n}.",
 "No look-alikes found.":"Nessun tombino simile trovato.",
-"Emblems: Lorc, Delapouite and others,":"Stemmi: Lorc, Delapouite e altri,"};
+"Emblems: Lorc, Delapouite and others,":"Stemmi: Lorc, Delapouite e altri,",
+"Size of the photograph":"Peso della foto",
+"A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"Una foto può pesare fino a 50 MB. Il sito la rimpicciolisce da solo prima dell’invio, non serve preparare nulla.",
+"Up to 50 MB. The site makes it smaller itself.":"Fino a 50 MB. Il sito rimpicciolisce la foto da solo.",
+"This photograph is heavier than 50 MB. Choose a smaller one.":"Questa foto pesa più di 50 MB. Scegline una più piccola.",
+"Heavier than 50 MB: {n}.":"Oltre 50 MB: {n}."};

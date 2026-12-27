@@ -388,4 +388,9 @@ window.DICT={"Covers":"マンホール",
 "Published: {n}.":"公開した数：{n}。",
 "Left to fix: {n}.":"要修正：{n}。",
 "No look-alikes found.":"似た蓋は見つかりませんでした。",
-"Emblems: Lorc, Delapouite and others,":"紋章：Lorc、Delapouite ほか、"};
+"Emblems: Lorc, Delapouite and others,":"紋章：Lorc、Delapouite ほか、",
+"Size of the photograph":"写真のサイズ",
+"A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"写真は一枚50 MBまでです。送信前にサイトが自動で小さくするので、準備は要りません。",
+"Up to 50 MB. The site makes it smaller itself.":"50 MBまで。写真はサイトが自動で小さくします。",
+"This photograph is heavier than 50 MB. Choose a smaller one.":"この写真は50 MBを超えています。小さいものを選んでください。",
+"Heavier than 50 MB: {n}.":"50 MB超：{n}。"};

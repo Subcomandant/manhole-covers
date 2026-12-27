@@ -389,4 +389,9 @@ window.DICT={"Covers":"Kanaldeckel",
 "Published: {n}.":"Veröffentlicht: {n}.",
 "Left to fix: {n}.":"Noch zu korrigieren: {n}.",
 "No look-alikes found.":"Keine ähnlichen Deckel gefunden.",
-"Emblems: Lorc, Delapouite and others,":"Wappen: Lorc, Delapouite und andere,"};
+"Emblems: Lorc, Delapouite and others,":"Wappen: Lorc, Delapouite und andere,",
+"Size of the photograph":"Größe des Fotos",
+"A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"Ein Foto darf bis zu 50 MB groß sein. Die Website verkleinert es vor dem Senden selbst, du musst nichts vorbereiten.",
+"Up to 50 MB. The site makes it smaller itself.":"Bis 50 MB. Die Website verkleinert das Foto selbst.",
+"This photograph is heavier than 50 MB. Choose a smaller one.":"Dieses Foto ist größer als 50 MB. Wähle ein kleineres.",
+"Heavier than 50 MB: {n}.":"Größer als 50 MB: {n}."};

@@ -391,4 +391,9 @@ window.DICT={"Covers":"Люки",
 "Published: {n}.":"Опубликовано: {n}.",
 "Left to fix: {n}.":"Осталось исправить: {n}.",
 "No look-alikes found.":"Похожих люков не нашлось.",
-"Emblems: Lorc, Delapouite and others,":"Знаки: Lorc, Delapouite и другие,"};
+"Emblems: Lorc, Delapouite and others,":"Знаки: Lorc, Delapouite и другие,",
+"Size of the photograph":"Вес фото",
+"A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"Одно фото может весить до 50 МБ. Перед отправкой сайт сам его уменьшит, готовить ничего не нужно.",
+"Up to 50 MB. The site makes it smaller itself.":"До 50 МБ. Сайт сам уменьшит фото.",
+"This photograph is heavier than 50 MB. Choose a smaller one.":"Это фото тяжелее 50 МБ. Выберите поменьше.",
+"Heavier than 50 MB: {n}.":"Тяжелее 50 МБ: {n}."};

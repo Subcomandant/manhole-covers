@@ -391,4 +391,9 @@ window.DICT={"Covers":"Włazy",
 "Published: {n}.":"Opublikowano: {n}.",
 "Left to fix: {n}.":"Do poprawienia: {n}.",
 "No look-alikes found.":"Nie znaleziono podobnych włazów.",
-"Emblems: Lorc, Delapouite and others,":"Godła: Lorc, Delapouite i inni,"};
+"Emblems: Lorc, Delapouite and others,":"Godła: Lorc, Delapouite i inni,",
+"Size of the photograph":"Rozmiar zdjęcia",
+"A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"Zdjęcie może mieć do 50 MB. Strona sama zmniejszy je przed wysłaniem, nie trzeba nic przygotowywać.",
+"Up to 50 MB. The site makes it smaller itself.":"Do 50 MB. Strona sama zmniejszy zdjęcie.",
+"This photograph is heavier than 50 MB. Choose a smaller one.":"To zdjęcie ma ponad 50 MB. Wybierz mniejsze.",
+"Heavier than 50 MB: {n}.":"Ponad 50 MB: {n}."};

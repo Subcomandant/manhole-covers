@@ -391,4 +391,9 @@ window.DICT={"Covers":"Dangčiai",
 "Published: {n}.":"Paskelbta: {n}.",
 "Left to fix: {n}.":"Liko pataisyti: {n}.",
 "No look-alikes found.":"Panašių dangčių nerasta.",
-"Emblems: Lorc, Delapouite and others,":"Ženklai: Lorc, Delapouite ir kiti,"};
+"Emblems: Lorc, Delapouite and others,":"Ženklai: Lorc, Delapouite ir kiti,",
+"Size of the photograph":"Nuotraukos dydis",
+"A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"Nuotrauka gali užimti iki 50 MB. Prieš siųsdama svetainė ją sumažins pati, nieko ruošti nereikia.",
+"Up to 50 MB. The site makes it smaller itself.":"Iki 50 MB. Svetainė pati sumažins nuotrauką.",
+"This photograph is heavier than 50 MB. Choose a smaller one.":"Ši nuotrauka didesnė nei 50 MB. Pasirinkite mažesnę.",
+"Heavier than 50 MB: {n}.":"Didesnės nei 50 MB: {n}."};

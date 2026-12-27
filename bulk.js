@@ -16,7 +16,7 @@
   const place = c => { c.el.querySelector('.where').innerHTML = c.at ? `${T('Place read from the photograph.')} <a href="https://www.openstreetmap.org/?mlat=${c.at[0]}&mlon=${c.at[1]}#map=17/${c.at[0]}/${c.at[1]}" target="_blank" rel="noopener">${T('See it on the map')}</a>` : T('This photograph does not hold its place. Enter the city and country, and the pin goes to the city centre.'); };
   const count = () => { const k = cards.size; $('go').hidden = $('fillbox').hidden = !k; $('go').textContent = T('Publish: {n}', { n: k }); };
   $('files').addEventListener('change', async () => {
-    const all = [...$('files').files]; $('files').value = ''; if (!all.length || busy) return; busy = true; $('go').disabled = true; let bad = 0;
+    const got = [...$('files').files], all = got.filter(f => f.size <= 50e6), heavy = got.length - all.length; $('files').value = ''; if (busy) return; if (!all.length) { if (heavy) say(T('Heavier than 50 MB: {n}.', { n: heavy })); return; } busy = true; $('go').disabled = true; let bad = 0;
     const take = all.slice(0, Math.max(0, MAX - cards.size));
     for (const [i, f] of take.entries()) {
       say(T('Opening photograph {i} of {n}…', { i: i + 1, n: take.length }));
@@ -33,7 +33,7 @@
       } catch { bad++; }
       await wait(0);
     }
-    say([bad && T('Not opened: {n}.', { n: bad }), all.length > take.length && T('Up to {n} photographs at a time. Add the rest later.', { n: MAX })].filter(Boolean).join(J)); busy = false; $('go').disabled = false;
+    say([heavy && T('Heavier than 50 MB: {n}.', { n: heavy }), bad && T('Not opened: {n}.', { n: bad }), all.length > take.length && T('Up to {n} photographs at a time. Add the rest later.', { n: MAX })].filter(Boolean).join(J)); busy = false; $('go').disabled = false;
   });
   $('fill').onclick = () => { for (const c of cards.values()) for (const [k, v] of [['city', $('allcity').value], ['country', $('allcountry').value]]) if (v.trim() && !field(c, k).value.trim()) field(c, k).value = v.trim(); };
   const dlg = $('dlg'), frame = FRAME.setup($('frame')); let now;

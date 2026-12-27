@@ -389,4 +389,9 @@ window.DICT={"Covers":"Tapas",
 "Published: {n}.":"Publicadas: {n}.",
 "Left to fix: {n}.":"Por corregir: {n}.",
 "No look-alikes found.":"No se encontraron tapas parecidas.",
-"Emblems: Lorc, Delapouite and others,":"Emblemas: Lorc, Delapouite y otros,"};
+"Emblems: Lorc, Delapouite and others,":"Emblemas: Lorc, Delapouite y otros,",
+"Size of the photograph":"Peso de la foto",
+"A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"Una foto puede pesar hasta 50 MB. El sitio la reduce solo antes de enviarla, no hace falta preparar nada.",
+"Up to 50 MB. The site makes it smaller itself.":"Hasta 50 MB. El sitio reduce la foto solo.",
+"This photograph is heavier than 50 MB. Choose a smaller one.":"Esta foto pesa más de 50 MB. Elige una más pequeña.",
+"Heavier than 50 MB: {n}.":"Más de 50 MB: {n}."};

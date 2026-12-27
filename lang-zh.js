@@ -388,4 +388,9 @@ window.DICT={"Covers":"井盖",
 "Published: {n}.":"已发布：{n}。",
 "Left to fix: {n}.":"待修正：{n}。",
 "No look-alikes found.":"没有找到相似井盖。",
-"Emblems: Lorc, Delapouite and others,":"徽记：Lorc、Delapouite 等，"};
+"Emblems: Lorc, Delapouite and others,":"徽记：Lorc、Delapouite 等，",
+"Size of the photograph":"照片大小",
+"A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"每张照片最大 50 MB。网站会在发送前自动缩小，你不需要做任何准备。",
+"Up to 50 MB. The site makes it smaller itself.":"最大 50 MB，网站会自动缩小照片。",
+"This photograph is heavier than 50 MB. Choose a smaller one.":"这张照片超过 50 MB，请选一张小一些的。",
+"Heavier than 50 MB: {n}.":"超过 50 MB：{n}。"};

@@ -29,6 +29,8 @@
   for (const input of [$('file'), $('shot')]) input.addEventListener('change', async () => {
     const f = input.files[0]; if (f) fromPhoto = false; photo = null; $('frame').hidden = true; msg.textContent = '';
     if (!f) return;
+    if (f.size > 50e6) { input.value = ''; msg.textContent = $('heavy').textContent = T('This photograph is heavier than 50 MB. Choose a smaller one.'); return; }
+    $('heavy').textContent = '';
     try {
       const img = await createImageBitmap(f, { imageOrientation: 'from-image' });
       photo = await createImageBitmap(await shrink(img, 2600, .92)); img.close();
