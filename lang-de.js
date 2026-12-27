@@ -394,4 +394,10 @@ window.DICT={"Covers":"Kanaldeckel",
 "A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"Ein Foto darf bis zu 50 MB groß sein. Die Website verkleinert es vor dem Senden selbst, du musst nichts vorbereiten.",
 "Up to 50 MB. The site makes it smaller itself.":"Bis 50 MB. Die Website verkleinert das Foto selbst.",
 "This photograph is heavier than 50 MB. Choose a smaller one.":"Dieses Foto ist größer als 50 MB. Wähle ein kleineres.",
-"Heavier than 50 MB: {n}.":"Größer als 50 MB: {n}."};
+"Heavier than 50 MB: {n}.":"Größer als 50 MB: {n}.",
+"Look-alikes":"Ähnliche",
+"Looks like the same design":"Wohl dasselbe Muster",
+"Looks alike":"Sehen sich ähnlich",
+"They are not alike":"Nicht ähnlich",
+"Pairs found by the pattern. If two covers are not alike, take the pair apart.":"Paare, die am Muster erkannt wurden. Sind zwei Deckel nicht ähnlich, trenne das Paar.",
+"No pairs yet.":"Noch keine Paare."};

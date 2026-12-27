@@ -396,4 +396,10 @@ window.DICT={"Covers":"Люки",
 "A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"Одно фото может весить до 50 МБ. Перед отправкой сайт сам его уменьшит, готовить ничего не нужно.",
 "Up to 50 MB. The site makes it smaller itself.":"До 50 МБ. Сайт сам уменьшит фото.",
 "This photograph is heavier than 50 MB. Choose a smaller one.":"Это фото тяжелее 50 МБ. Выберите поменьше.",
-"Heavier than 50 MB: {n}.":"Тяжелее 50 МБ: {n}."};
+"Heavier than 50 MB: {n}.":"Тяжелее 50 МБ: {n}.",
+"Look-alikes":"Похожие",
+"Looks like the same design":"Похоже, один и тот же рисунок",
+"Looks alike":"Похожи",
+"They are not alike":"Не похожи",
+"Pairs found by the pattern. If two covers are not alike, take the pair apart.":"Пары, найденные по узору. Если два люка не похожи, разъедините пару.",
+"No pairs yet.":"Пар пока нет."};

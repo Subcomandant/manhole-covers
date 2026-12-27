@@ -393,4 +393,10 @@ window.DICT={"Covers":"マンホール",
 "A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"写真は一枚50 MBまでです。送信前にサイトが自動で小さくするので、準備は要りません。",
 "Up to 50 MB. The site makes it smaller itself.":"50 MBまで。写真はサイトが自動で小さくします。",
 "This photograph is heavier than 50 MB. Choose a smaller one.":"この写真は50 MBを超えています。小さいものを選んでください。",
-"Heavier than 50 MB: {n}.":"50 MB超：{n}。"};
+"Heavier than 50 MB: {n}.":"50 MB超：{n}。",
+"Look-alikes":"似た蓋",
+"Looks like the same design":"同じデザインのようです",
+"Looks alike":"似ています",
+"They are not alike":"似ていない",
+"Pairs found by the pattern. If two covers are not alike, take the pair apart.":"模様から見つけた組み合わせです。似ていない場合は、組み合わせを外してください。",
+"No pairs yet.":"組み合わせはまだありません。"};

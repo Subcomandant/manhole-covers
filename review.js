@@ -20,6 +20,7 @@
   $('awayon').onclick = () => { const d = $('awaydate').value; if (!d || d < today) { $('awaymsg').textContent = T('Choose a day from today on.'); return; } setAway(d); }; $('awayoff').onclick = () => setAway(null);
   db.from('settings').select('away_until').single().then(({ data }) => away(data?.away_until));
   const load = async () => {
+    list.onclick = null; if (tab === 'pairs') { list.textContent = T('Loading…'); try { const p = await SIMILAR.pairs(); if (tab === 'pairs') await SIMILAR.show(list, p); } catch { list.textContent = T('This did not load. Reload the page to try again.'); } return; }
     let q = db.from('finds').select('*').eq('status', tab === 'auto' ? 'approved' : tab); if (tab === 'auto') q = q.is('reviewed_at', null);
     const { data, error } = await q.order('created_at', { ascending: tab === 'pending' || tab === 'auto' }).limit(100);
     unseen();

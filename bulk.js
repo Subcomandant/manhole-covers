@@ -54,21 +54,21 @@
     const big = await open(c.f, 2600), k = big.width / c.img.width, w = c.view; let cut = big;
     if (!w.whole) { cut = document.createElement('canvas'); FRAME.draw(cut, big, { x: w.x * k, y: w.y * k, s: w.s * k, a: w.a }, Math.max(400, Math.min(1600, Math.round(w.s * k)))); }
     try {
-      for (const [p, blob] of [[a, await fit(cut, 1600)], [b, await shrink(cut, 520, .8)]]) { const { error } = await box.upload(p, blob, { contentType: 'image/jpeg' }); if (error) throw new Error(T('The photograph did not upload. Try again.')); }
+      for (const [p, blob] of [[a, await fit(cut, 1600)], [b, await shrink(cut, 520, .8)]]) { let error; for (let k = 0; k < 3; k++) { ({ error } = await box.upload(p, blob, { contentType: 'image/jpeg', upsert: k > 0 })); if (!error) break; await wait(1500 * (k + 1)); } if (error) throw new Error(T('The photograph did not upload. Try again.')); }
       const { data, error } = await db.from('finds').insert({ kind: 'manhole', title: v('title').length > 1 ? v('title') : `Manhole cover, ${v('city')}`, description: note, word: v('word'), purpose: v('purpose'), city: v('city'), country: v('country'), lat: at[0], lng: at[1], photo_path: a, thumb_path: b }).select('id,photo_path,status').single();
       if (error || data.status !== 'approved') throw new Error(T('The photograph was not saved. Check the fields and try again.'));
       return data;
     } catch (x) { await box.remove([a, b]).catch(() => {}); throw x; } finally { big.close(); }
   };
   $('go').onclick = async () => {
-    if (busy) return; busy = true; $('go').disabled = true; const all = [...cards.values()], done = []; let i = 0;
+    if (busy) return; $('pairs').innerHTML = ''; busy = true; $('go').disabled = true; const all = [...cards.values()], done = []; let i = 0;
     for (const c of all) {
       say(T('Publishing {i} of {n}. Keep this page open.', { i: ++i, n: all.length })); const err = c.el.querySelector('.err'); err.textContent = '';
       try { done.push(await send(c)); c.img.close(); c.el.remove(); cards.delete(c.id); } catch (x) { err.textContent = x.message; }
       count();
     }
     let s = T('Published: {n}.', { n: done.length }) + (cards.size ? J + T('Left to fix: {n}.', { n: cards.size }) : ''); say(s);
-    if (done.length) try { const r = await SIMILAR.run(done, (a, b) => say(s + J + T('Looking for look-alikes: {i} of {n}. Keep this page open.', { i: a, n: b }))); s += J + (r.pairs ? T('Similar pairs found: {n}.', { n: r.pairs }) : T('No look-alikes found.')); } catch {}
+    if (done.length) try { const r = await SIMILAR.run(done, (a, b) => say(s + J + T('Looking for look-alikes: {i} of {n}. Keep this page open.', { i: a, n: b }))); if (r.list.length) await SIMILAR.show($('pairs'), r.list); s += J + (r.pairs ? T('Similar pairs found: {n}.', { n: r.pairs }) : T('No look-alikes found.')); } catch {}
     say(s); busy = false; $('go').disabled = false;
   };
   addEventListener('beforeunload', ev => { if (cards.size) ev.preventDefault(); });

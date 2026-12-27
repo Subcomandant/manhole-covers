@@ -21,7 +21,7 @@ SITE.land = (() => {
 SITE.place = o => `${o.city}, ${SITE.land.show(o.country)}`;
 /* The author's small picture and name, leading to their page. Call AVATAR.fill on the element afterwards. */
 SITE.by = o => o.author_id ? `<a class="by" href="/author.html?id=${SITE.esc(o.author_id)}">${o.author_avatar ? `<img data-face="${SITE.esc(o.author_avatar)}" alt="">` : ''}<span>${SITE.esc(o.author_name)}</span></a>` : '';
-SITE.card = (o, own) => `<div class="card"><a data-id="${SITE.esc(o.id)}" href="/photo.html?id=${SITE.esc(o.id)}"><img loading="lazy" src="${SITE.esc(SITE.photo(o.thumb_path))}" alt=""><strong>${SITE.esc(o.title)}</strong>${SITE.esc(SITE.place(o))}<span class="n">${o.likes ? SITE.count(o.likes) : ''}</span></a>${own ? '' : SITE.by(o)}</div>`;
+SITE.card = (o, own) => `<div class="card"><a data-id="${SITE.esc(o.id)}" href="/photo.html?id=${SITE.esc(o.id)}"><img loading="lazy" src="${SITE.esc(SITE.photo(o.thumb_path))}" alt=""><strong>${SITE.esc(o.title)}</strong>${SITE.esc(SITE.place(o))}<span class="n">${o.likes ? SITE.count(o.likes) : ''}</span></a>${own ? '' : SITE.by(o)}<button class="sim" type="button" data-sim="${SITE.esc(o.id)}" hidden></button></div>`;
 SITE.finds = async kind => {
   const q = new URLSearchParams({ select: 'id,author_name,kind,title,description,city,country,lat,lng,photo_path,thumb_path,likes,word,purpose,author_avatar,author_id,published_at', status: 'eq.approved', order: 'created_at.desc', limit: '1000' });
   if (kind) q.set('kind', `eq.${kind}`);
@@ -31,6 +31,15 @@ SITE.finds = async kind => {
 };
 /* Look-alikes of the given photographs: [{ id, with, score }], best first. */
 SITE.SAME = .35;
+/* Every look-alike pair, once a page: a map from a photograph to its look-alikes, closest first. */
+SITE.alike = (() => { let p; return () => p ||= (async () => {
+  const m = new Map(), add = (a, b, score) => { if (!m.has(a)) m.set(a, []); m.get(a).push({ id: b, score }); };
+  for (let i = 0; ; i += 1000) {
+    const r = await fetch(`${SITE.url}/rest/v1/matches?${new URLSearchParams({ select: 'a,b,score', order: 'score.desc,a,b', limit: '1000', offset: String(i) })}`, { headers: { apikey: SITE.key } }); if (!r.ok) { p = null; throw new Error(r.status); }
+    const l = await r.json(); for (const x of l) { add(x.a, x.b, x.score); add(x.b, x.a, x.score); } if (l.length < 1000) return m;
+  }
+})().catch(e => { p = null; throw e; }); })();
+SITE.simlabel = n => T('Similar: {n}.', { n }).replace(/[.。]$/, '');
 SITE.similar = async ids => {
   if (!ids.length) return [];
   const l = ids.join(','), r = await fetch(`${SITE.url}/rest/v1/matches?${new URLSearchParams({ select: 'a,b,score', or: `(a.in.(${l}),b.in.(${l}))`, order: 'score.desc', limit: '500' })}`, { headers: { apikey: SITE.key } });

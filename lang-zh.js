@@ -393,4 +393,10 @@ window.DICT={"Covers":"井盖",
 "A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"每张照片最大 50 MB。网站会在发送前自动缩小，你不需要做任何准备。",
 "Up to 50 MB. The site makes it smaller itself.":"最大 50 MB，网站会自动缩小照片。",
 "This photograph is heavier than 50 MB. Choose a smaller one.":"这张照片超过 50 MB，请选一张小一些的。",
-"Heavier than 50 MB: {n}.":"超过 50 MB：{n}。"};
+"Heavier than 50 MB: {n}.":"超过 50 MB：{n}。",
+"Look-alikes":"相似",
+"Looks like the same design":"看起来是同一图案",
+"Looks alike":"看起来相似",
+"They are not alike":"并不相似",
+"Pairs found by the pattern. If two covers are not alike, take the pair apart.":"根据花纹找到的配对。如果两个井盖并不相似，请拆开。",
+"No pairs yet.":"还没有配对。"};

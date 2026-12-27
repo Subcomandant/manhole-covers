@@ -394,4 +394,10 @@ window.DICT={"Covers":"Tapas",
 "A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"Una foto puede pesar hasta 50 MB. El sitio la reduce solo antes de enviarla, no hace falta preparar nada.",
 "Up to 50 MB. The site makes it smaller itself.":"Hasta 50 MB. El sitio reduce la foto solo.",
 "This photograph is heavier than 50 MB. Choose a smaller one.":"Esta foto pesa más de 50 MB. Elige una más pequeña.",
-"Heavier than 50 MB: {n}.":"Más de 50 MB: {n}."};
+"Heavier than 50 MB: {n}.":"Más de 50 MB: {n}.",
+"Look-alikes":"Parecidas",
+"Looks like the same design":"Parece el mismo diseño",
+"Looks alike":"Se parecen",
+"They are not alike":"No se parecen",
+"Pairs found by the pattern. If two covers are not alike, take the pair apart.":"Parejas halladas por el dibujo. Si dos tapas no se parecen, separa la pareja.",
+"No pairs yet.":"Todavía no hay parejas."};

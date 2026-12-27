@@ -394,4 +394,10 @@ window.DICT={"Covers":"Tombini",
 "A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"Una foto può pesare fino a 50 MB. Il sito la rimpicciolisce da solo prima dell’invio, non serve preparare nulla.",
 "Up to 50 MB. The site makes it smaller itself.":"Fino a 50 MB. Il sito rimpicciolisce la foto da solo.",
 "This photograph is heavier than 50 MB. Choose a smaller one.":"Questa foto pesa più di 50 MB. Scegline una più piccola.",
-"Heavier than 50 MB: {n}.":"Oltre 50 MB: {n}."};
+"Heavier than 50 MB: {n}.":"Oltre 50 MB: {n}.",
+"Look-alikes":"Simili",
+"Looks like the same design":"Sembra lo stesso disegno",
+"Looks alike":"Si somigliano",
+"They are not alike":"Non si somigliano",
+"Pairs found by the pattern. If two covers are not alike, take the pair apart.":"Coppie trovate dal motivo. Se due tombini non si somigliano, separa la coppia.",
+"No pairs yet.":"Ancora nessuna coppia."};

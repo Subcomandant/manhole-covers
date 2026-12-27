@@ -396,4 +396,10 @@ window.DICT={"Covers":"Dangčiai",
 "A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"Nuotrauka gali užimti iki 50 MB. Prieš siųsdama svetainė ją sumažins pati, nieko ruošti nereikia.",
 "Up to 50 MB. The site makes it smaller itself.":"Iki 50 MB. Svetainė pati sumažins nuotrauką.",
 "This photograph is heavier than 50 MB. Choose a smaller one.":"Ši nuotrauka didesnė nei 50 MB. Pasirinkite mažesnę.",
-"Heavier than 50 MB: {n}.":"Didesnės nei 50 MB: {n}."};
+"Heavier than 50 MB: {n}.":"Didesnės nei 50 MB: {n}.",
+"Look-alikes":"Panašūs",
+"Looks like the same design":"Atrodo, tas pats raštas",
+"Looks alike":"Panašūs vienas į kitą",
+"They are not alike":"Nepanašūs",
+"Pairs found by the pattern. If two covers are not alike, take the pair apart.":"Poros, rastos pagal raštą. Jei du dangčiai nepanašūs, išskirkite porą.",
+"No pairs yet.":"Porų dar nėra."};

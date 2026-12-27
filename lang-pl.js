@@ -396,4 +396,10 @@ window.DICT={"Covers":"Włazy",
 "A photograph may weigh up to 50 MB. The site makes it smaller itself before sending, so there is no need to prepare anything.":"Zdjęcie może mieć do 50 MB. Strona sama zmniejszy je przed wysłaniem, nie trzeba nic przygotowywać.",
 "Up to 50 MB. The site makes it smaller itself.":"Do 50 MB. Strona sama zmniejszy zdjęcie.",
 "This photograph is heavier than 50 MB. Choose a smaller one.":"To zdjęcie ma ponad 50 MB. Wybierz mniejsze.",
-"Heavier than 50 MB: {n}.":"Ponad 50 MB: {n}."};
+"Heavier than 50 MB: {n}.":"Ponad 50 MB: {n}.",
+"Look-alikes":"Podobne",
+"Looks like the same design":"Wygląda na ten sam wzór",
+"Looks alike":"Podobne do siebie",
+"They are not alike":"Nie są podobne",
+"Pairs found by the pattern. If two covers are not alike, take the pair apart.":"Pary znalezione po wzorze. Jeśli dwa włazy nie są podobne, rozłącz parę.",
+"No pairs yet.":"Nie ma jeszcze par."};
