@@ -2,8 +2,10 @@
 window.SITE = { url: 'https://qmmzvjcirntfhsxommxr.supabase.co', key: 'sb_publishable_vTOwv_z18boG67ZHLqaEfQ_0Yhginn9' };
 SITE.photo = p => `${SITE.url}/storage/v1/object/public/photos/${p}`;
 SITE.esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+SITE.count = n => `${n} ${n === 1 ? 'like' : 'likes'}`;
+SITE.card = o => `<a href="/photo.html?id=${SITE.esc(o.id)}"><img loading="lazy" src="${SITE.esc(SITE.photo(o.thumb_path))}" alt=""><strong>${SITE.esc(o.title)}</strong>${SITE.esc(o.city)}, ${SITE.esc(o.country)}${o.likes ? `<br>${SITE.count(o.likes)}` : ''}</a>`;
 SITE.finds = async kind => {
-  const q = new URLSearchParams({ select: 'id,author_name,kind,title,description,city,country,lat,lng,photo_path,thumb_path', status: 'eq.approved', order: 'created_at.desc', limit: '1000' });
+  const q = new URLSearchParams({ select: 'id,author_name,kind,title,description,city,country,lat,lng,photo_path,thumb_path,likes', status: 'eq.approved', order: 'created_at.desc', limit: '1000' });
   if (kind) q.set('kind', `eq.${kind}`);
   const r = await fetch(`${SITE.url}/rest/v1/finds?${q}`, { headers: { apikey: SITE.key } });
   if (!r.ok) throw new Error(r.status);

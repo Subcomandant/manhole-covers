@@ -12,7 +12,7 @@
     const { data, error } = await db.from('finds').select('*').eq('user_id', me.id).order('created_at', { ascending: false });
     if (error) { $('mine').textContent = 'Your photographs did not load. Reload the page to try again.'; return; }
     items = data; const t = await thumbs(items);
-    $('mine').innerHTML = items.length ? items.map(o => `<li><img src="${e(t.get(o.id))}" alt=""><div><strong>${e(o.title)}</strong><br>${e(o.city)}, ${e(o.country)}<br><span class="st ${o.status}">${STATUS[o.status]}</span>${o.review_note ? `<br>${e(o.review_note)}` : ''}</div><button class="btn dark" data-del="${o.id}">Delete</button></li>`).join('') : '<li>You have not added any photographs yet.</li>';
+    $('mine').innerHTML = items.length ? items.map(o => `<li><img src="${e(t.get(o.id))}" alt=""><div><strong>${e(o.title)}</strong><br>${e(o.city)}, ${e(o.country)}<br><span class="st ${o.status}">${STATUS[o.status]}</span>${o.status === 'approved' && o.likes ? `, ${SITE.count(o.likes)}` : ''}${o.review_note ? `<br>${e(o.review_note)}` : ''}</div><button class="btn dark" data-del="${o.id}">Delete</button></li>`).join('') : '<li>You have not added any photographs yet.</li>';
   };
   $('mine').addEventListener('click', async ev => {
     const b = ev.target.closest('[data-del]'); if (!b) return;

@@ -1,7 +1,11 @@
 /* Shared by the signed-in pages. */
 const db = supabase.createClient(SITE.url, SITE.key, { auth: { flowType: 'pkce' } });
 const $ = id => document.getElementById(id);
-const signIn = () => db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+const signIn = () => {
+  const to = new URL(location.href); to.hash = '';
+  ['code', 'error', 'error_code', 'error_description'].forEach(k => to.searchParams.delete(k));
+  return db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: to.href } });
+};
 async function member() {
   const { data: { session } } = await db.auth.getSession();
   $('gate').hidden = !!session; $('inside').hidden = !session;

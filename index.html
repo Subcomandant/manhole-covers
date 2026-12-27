@@ -11,22 +11,21 @@
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<header class="bar"><a href="/">Manhole Covers Around the World</a><nav aria-label="Main"><a href="/#collection">Covers</a><a href="/street-art.html">Street art</a><a href="/map.html">Map</a><a href="/add.html">Add a photo</a><a href="/account.html">My photos</a></nav></header>
+<header class="bar"><a href="/">Manhole Covers Around the World</a><nav aria-label="Main"><a href="/#collection">Covers</a><a href="/street-art.html">Street art</a><a href="/map.html">Map</a><a href="/top.html">Top</a><a href="/add.html">Add a photo</a><a href="/account.html">My photos</a></nav></header>
 <main>
 <section class="hero">
-<svg class="grit" aria-hidden="true"><filter id="grit" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="3"/><feDiffuseLighting surfaceScale="1.6" lighting-color="#5d8182"><feDistantLight azimuth="215" elevation="38"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#grit)" opacity=".34"/></svg>
-<div class="hero-text"><h1>Manhole Covers Around the World</h1>
+<div class="hero-text"><h1>Manhole Covers <br>Around the World</h1>
 <p>Explore unique manhole covers from around the world and discover the street art under your feet. Join us in celebrating the art that often goes unnoticed.</p>
-<div class="acts"><a class="btn" href="/map.html">Open the map</a><button class="btn line" id="recast" type="button">Cast a new cover</button></div></div>
-<div class="cover-wrap"><svg id="cover" viewBox="0 0 1000 1000" role="img" aria-label="Drawing of an invented cast-iron manhole cover"></svg></div>
+<div class="acts"><a class="btn" href="/map.html">Open the map</a><a class="btn line" href="/photo.html?random">Random cover</a></div></div>
+<img class="hero-photo" src="/night.jpg" width="1344" height="756" fetchpriority="high" alt="Illustration: a wet iron manhole cover on a city street at dusk, with neon signs and car lights reflected in the puddles">
 </section>
-<section class="about"><h2>Hidden gems beneath your feet</h2><div>
+<section class="about"><div class="cover-wrap"><svg id="cover" viewBox="0 0 1000 1000" role="img" aria-label="Drawing of an invented cast-iron manhole cover"></svg></div><div><h2>Hidden gems beneath your feet</h2>
 <p>Most people walk over them without looking. Cities still give them patterns, crests and lettering of their own, so a cover can tell you where you are standing.</p>
-<p>This site collects those covers, city by city, and puts each one on a map so you can find the ones near you.</p></div></section>
+<p>This site collects those covers, city by city, and puts each one on a map so you can find the ones near you.</p><div class="acts"><button class="btn dark" id="recast" type="button">Cast a new cover</button></div></div></section>
 <section class="collection" id="collection"><h2>Manhole covers</h2>
 <p id="empty">No covers have been published yet. If you have photographed one, add it and it will appear here with its place on the map.</p>
-<div class="grid" id="grid" data-kind="manhole"></div><div class="acts"><a class="btn dark" href="/add.html">Add your photo</a></div></section>
-<section class="words"><h2>Words to look for</h2><p>The lettering often says what runs below. These are some you may meet on the street.</p>
+<div class="grid" id="grid" data-kind="manhole"></div><div class="acts"><a class="btn dark" href="/top.html">See the top covers</a><a class="btn dark" href="/add.html">Add your photo</a></div></section>
+<section class="words"><div><h2>Words to look for</h2><p>The lettering often says what runs below. These are some you may meet on the street.</p>
 <table><thead><tr><th scope="col">On the cover</th><th scope="col">Language</th><th scope="col">Meaning</th></tr></thead><tbody>
 <tr><th scope="row" lang="pl">Kanalizacja</th><td>Polish</td><td>Sewer</td></tr>
 <tr><th scope="row" lang="de">Abwasser</th><td>German</td><td>Wastewater</td></tr>
@@ -34,7 +33,7 @@
 <tr><th scope="row" lang="pt">Saneamento</th><td>Portuguese</td><td>Sewerage</td></tr>
 <tr><th scope="row" lang="ja">おすい</th><td>Japanese</td><td>Wastewater</td></tr>
 <tr><th scope="row" lang="es">Agua potable</th><td>Spanish</td><td>Drinking water</td></tr>
-</tbody></table></section>
+</tbody></table></div><figure><img src="/legnica.jpg" loading="lazy" width="1450" height="1770" alt="Cobbled market square in Legnica, Poland: a manhole cover in front of a row of colourful gabled houses"><figcaption>Legnica, Poland. The cover on these cobbles reads Kanalizacja Miasta Legnica, the sewers of the city of Legnica.</figcaption></figure></section>
 </main>
 <footer class="foot"><p>© 2026 Manhole Covers Around the World</p><p><a href="/terms.html">Photo rules</a> &nbsp; <a href="/privacy.html">Privacy</a></p></footer>
 <script src="/cover.js"></script><script src="/config.js"></script><script src="/home.js"></script>

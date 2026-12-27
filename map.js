@@ -9,7 +9,7 @@
   const group = L.markerClusterGroup({ showCoverageOnHover: false, iconCreateFunction: c => L.divIcon({ className: 'pile', html: c.getChildCount(), iconSize: [44, 44] }) });
   const pins = new Map(items.map(o => {
     const m = L.marker([o.lat, o.lng], { title: o.title, icon: L.divIcon({ className: `pin ${o.kind}`, iconSize: [24, 24] }) });
-    m.bindPopup(`<div class="pop"><a href="${e(SITE.photo(o.photo_path))}" target="_blank" rel="noopener"><img src="${e(SITE.photo(o.thumb_path))}" alt="Open the full photograph"></a><strong>${e(o.title)}</strong><br>${KINDS[o.kind]} in ${e(o.city)}, ${e(o.country)}${o.description ? `<p>${e(o.description)}</p>` : ''}${o.author_name ? `<p>Photo by ${e(o.author_name)}</p>` : ''}</div>`, { maxHeight: 340 });
+    m.bindPopup(`<div class="pop"><a href="/photo.html?id=${e(o.id)}"><img src="${e(SITE.photo(o.thumb_path))}" alt="Open this photograph"></a><strong>${e(o.title)}</strong><br>${KINDS[o.kind]} in ${e(o.city)}, ${e(o.country)}${o.description ? `<p>${e(o.description)}</p>` : ''}${o.author_name ? `<p>Photo by ${e(o.author_name)}</p>` : ''}<p><a href="/photo.html?id=${e(o.id)}">Open the photograph</a></p></div>`, { maxHeight: 340 });
     return [o.id, { o, m }];
   }));
   map.addLayer(group);
@@ -23,5 +23,6 @@
   document.querySelectorAll('[name=kind]').forEach(r => r.addEventListener('change', () => show(r.value)));
   show('');
   const want = pins.get(new URLSearchParams(location.search).get('id'));
-  if (want) group.zoomToShowLayer(want.m, () => want.m.openPopup());
+  // Opened by place, not by pin, because covers in one town can share a point.
+  if (want) { map.setView([want.o.lat, want.o.lng], 14, { animate: false }); L.popup({ maxHeight: 340 }).setLatLng([want.o.lat, want.o.lng]).setContent(want.m.getPopup().getContent()).openOn(map); }
 })();
