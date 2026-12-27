@@ -8,7 +8,7 @@
   el.lang = lang === 'zh' ? 'zh-Hans' : lang; window.LANG = lang; window.DICT = {};
   if (lang !== 'en') { el.classList.add('wait'); setTimeout(() => el.classList.remove('wait'), 2500); document.write(`<script src="/lang-${lang}.js"><\/script>`); }
   const device = matchMedia('(prefers-color-scheme: dark)'), theme = () => ['dark', 'light'].includes(get('theme')) ? get('theme') : device.matches ? 'dark' : 'light';
-  const paint = () => { el.dataset.theme = theme(); const b = document.getElementById('theme'); if (b) { const t = T(theme() === 'dark' ? 'Light theme' : 'Dark theme'); b.setAttribute('aria-label', t); b.title = t; } };
+  const paint = () => { el.dataset.theme = theme(); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = theme() === 'dark' ? '#122325' : '#f3f7f5'; const b = document.getElementById('theme'); if (b) { const t = T(theme() === 'dark' ? 'Light theme' : 'Dark theme'); b.setAttribute('aria-label', t); b.title = t; } };
   window.T = (s, v = {}) => { const t = DICT[s]; return (typeof t === 'string' ? t : s).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); };
   T.likes = n => { const f = DICT['{n} likes'] || { one: '{n} like', other: '{n} likes' }; return (f[new Intl.PluralRules(lang).select(n)] || f.other).replace('{n}', n); };
   paint(); device.addEventListener('change', paint);
