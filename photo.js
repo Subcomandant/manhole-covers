@@ -1,12 +1,13 @@
 (async () => {
   const q = new URLSearchParams(location.search), KEY = 'like-after-sign-in';
   const say = t => { $('one').hidden = true; $('empty').hidden = false; $('empty').textContent = t; };
-  let all, o, liked = false, busy = false;
+  let all, o, liked = false, busy = false, saved = false, saving = false;
   try { all = await SITE.finds(); } catch { say(T('The photograph did not load. Reload the page to try again.')); return; }
   const covers = all.filter(x => x.kind === 'manhole');
   const { data: { session } } = await db.auth.getSession();
   const paint = () => {
     $('like').textContent = T(liked ? 'Liked' : 'Like'); $('like').setAttribute('aria-pressed', liked);
+    $('keep').textContent = saved ? T('Saved.').replace(/[.。]$/, '') : T('Save'); $('keep').setAttribute('aria-pressed', saved);
     $('count').textContent = o.likes ? SITE.count(o.likes) : T('No likes yet');
   };
   // Same casting first, then covers that only look alike.
@@ -21,15 +22,16 @@
     $('alikemap').href = `/map.html?like=${it.id}`; $('alikes').innerHTML = found.map(p => SITE.card(p.f)).join(''); VIEWER.attach($('alikes'), found.map(p => p.f)); $('alike').hidden = false;
   };
   const show = async next => {
-    o = next; liked = false; $('msg').textContent = '';
+    o = next; liked = saved = false; $('msg').textContent = '';
     history.replaceState(null, '', `/photo.html?id=${o.id}`); document.title = `${o.title} | Manhole Covers Around the World`;
     $('pic').src = SITE.photo(o.photo_path); $('pic').alt = `${o.title}, ${o.city}`;
     $('title').textContent = o.title; $('place').textContent = SITE.place(o); $('about').textContent = o.description; $('word').innerHTML = [o.word && `<a href="/map.html?word=${encodeURIComponent(o.word)}">${SITE.esc(o.word)}</a>`, SITE.USES[o.purpose] && T(SITE.USES[o.purpose])].filter(Boolean).join(': ');
-    $('by').innerHTML = o.author_name || o.author_avatar ? `${AVATAR.svg(o.author_avatar)}<span>${o.author_name ? SITE.esc(T('Photo by {name}', { name: o.author_name })) : ''}</span>` : ''; $('onmap').href = `/map.html?id=${o.id}`;
+    $('by').href = o.author_id ? `/author.html?id=${o.author_id}` : ''; if (!o.author_id) $('by').removeAttribute('href'); $('by').innerHTML = o.author_name || o.author_avatar ? `<i></i><span>${o.author_name ? SITE.esc(T('Photo by {name}', { name: o.author_name })) : ''}</span>` : ''; if ($('by').firstChild && !AVATAR.put($('by').firstChild, o.author_avatar, true)) $('by').firstChild.remove(); $('onmap').href = `/map.html?id=${o.id}`;
     $('empty').hidden = true; $('one').hidden = false; paint(); alike(o);
     if (!session) return;
     const id = o.id, { data } = await db.from('likes').select('find_id').eq('find_id', id);
     if (o.id === id && data?.length) { liked = true; paint(); }
+    const mine = await db.from('saves').select('find_id').eq('find_id', id); if (o.id === id && mine.data?.length) { saved = true; paint(); }
   };
   const random = () => {
     const pool = covers.length > 1 && o ? covers.filter(x => x.id !== o.id) : covers;
@@ -45,11 +47,20 @@
     if (!error) it.likes += was ? -1 : 1;
     if (o === it) { liked = !was; paint(); }
   };
-  $('like').onclick = like; $('next').onclick = () => { const n = random(); if (n) show(n); };
+  const keep = async () => {
+    if (saving) return;
+    if (!session) { try { sessionStorage.setItem('save-after-sign-in', o.id); } catch {} signIn(); return; }
+    saving = true; const it = o, was = saved, { error } = was ? await db.from('saves').delete().eq('find_id', it.id) : await db.from('saves').insert({ find_id: it.id }); saving = false;
+    if (error && error.code !== '23505') { $('msg').textContent = T('It was not saved. Try again.'); return; }
+    if (o === it) { saved = !was; $('msg').textContent = ''; paint(); }
+  };
+  $('like').onclick = like; $('keep').onclick = keep; $('next').onclick = () => { const n = random(); if (n) show(n); };
   if (q.has('random') && !covers.length) { say(T('No covers have been published yet, so there is nothing to pick from. Come back soon.')); return; }
   const first = q.has('random') ? random() : all.find(x => x.id === q.get('id'));
   if (!first) { say(T('This photograph is not on the site. It may have been removed.')); return; }
   await show(first);
   let wanted = null; try { wanted = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch {}
+  let later = null; try { later = sessionStorage.getItem('save-after-sign-in'); sessionStorage.removeItem('save-after-sign-in'); } catch {}
+  if (session && later === o.id && !saved) keep();
   if (session && wanted === o.id && !liked) like();
 })();

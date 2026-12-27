@@ -18,7 +18,7 @@ const VIEWER = (() => {
   };
   // Only the photographs next to the open one are loaded.
   const near = () => {
-    for (let i = at - 1; i <= at + 2; i++) { const im = strip.children[i]?.querySelector('img'); if (im && !im.src) im.src = im.dataset.src; }
+    for (let i = at - 1; i <= at + 2; i++) { const im = strip.children[i]?.querySelector('figure > img') || strip.children[i]?.firstChild; if (im?.dataset && !im.src) im.src = im.dataset.src; }
     box.querySelector('.prev').hidden = at === 0; box.querySelector('.next').hidden = at === items.length - 1;
   };
   const go = n => { if (items[n]) strip.scrollTo({ left: n * strip.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); };
@@ -26,11 +26,11 @@ const VIEWER = (() => {
   const close = () => { if (history.state?.viewer) history.back(); else hide(); };
   const open = (list, n, link) => {
     if (!box) build(); items = list; at = n; from = link;
-    strip.innerHTML = list.map(o => `<figure><img data-src="${e(SITE.photo(o.photo_path))}" style="background-image:url('${e(SITE.photo(o.thumb_path))}')" alt="${e(o.title)}"><figcaption><strong>${e(o.title)}</strong><span>${e(SITE.place(o))}${o.likes ? `. ${SITE.count(o.likes)}` : ''}</span><a class="btn" href="/photo.html?id=${e(o.id)}">${T('Details')}</a></figcaption></figure>`).join('');
-    strip.querySelectorAll('img').forEach(i => { i.onload = () => { i.style.backgroundImage = 'none'; }; });
+    strip.innerHTML = list.map(o => `<figure><img data-src="${e(SITE.photo(o.photo_path))}" style="background-image:url('${e(SITE.photo(o.thumb_path))}')" alt="${e(o.title)}"><figcaption><strong>${e(o.title)}</strong><span>${e(SITE.place(o))}${o.likes ? `. ${SITE.count(o.likes)}` : ''}</span>${SITE.by(o)}<a class="btn" href="/photo.html?id=${e(o.id)}">${T('Details')}</a></figcaption></figure>`).join('');
+    AVATAR.fill(strip); strip.querySelectorAll('figure > img').forEach(i => { i.onload = () => { i.style.backgroundImage = 'none'; }; });
     box.hidden = false; document.documentElement.classList.add('still'); strip.scrollTo({ left: n * strip.clientWidth, behavior: 'instant' }); near(); box.querySelector('.shut').focus({ preventScroll: true });
     history.pushState({ viewer: true }, '');
   };
-  const attach = (grid, list) => { grid.onclick = ev => { const a = ev.target.closest('a[data-id]'); if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return; const n = list.findIndex(o => o.id === a.dataset.id); if (n < 0) return; ev.preventDefault(); open(list, n, a); }; };
+  const attach = (grid, list) => { AVATAR.fill(grid); grid.onclick = ev => { const a = ev.target.closest('a[data-id]'); if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return; const n = list.findIndex(o => o.id === a.dataset.id); if (n < 0) return; ev.preventDefault(); open(list, n, a); }; };
   return { attach };
 })();

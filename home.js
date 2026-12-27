@@ -8,7 +8,7 @@
     const items = await SITE.finds(grid.dataset.kind);
     if (!items.length) return;
     empty.remove(); bar.hidden = false;
-    grid.innerHTML = items.map(SITE.card).join('');
+    grid.innerHTML = items.map(o => SITE.card(o)).join('');
     VIEWER.attach(grid, items);
     const grown = document.getElementById('grown'); if (!grown) return;
     const base = new Set([...document.querySelectorAll('.words tbody:first-of-type a')].map(a => a.textContent.trim().toLowerCase())), words = new Map(), e = SITE.esc;

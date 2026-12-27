@@ -21,12 +21,14 @@ const COVER = (() => {
     const wide = [...one].reduce((s, c) => s + (/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(c) ? 1.7 : 1), 0), k = Math.max(1, Math.round(33 / wide));
     return [one.repeat(k), Math.min(59, Math.round(59 * 40 / (wide * k)))];
   };
+  let nth = 0;
   const draw = (svg, { words = ['MANHOLE COVERS AROUND THE WORLD'], outer, inner, emblem = '', metal = 'iron', split, n = 28, k = 6 }) => {
     const [text, size] = letters(words), [warm, cool, wet] = METALS[metal], shape = emblem && typeof EMBLEMS !== 'undefined' && EMBLEMS[emblem], core = shape ? 168 : 100, cut = shape ? 262 : split || 228;
     const middle = shape ? `<g transform="translate(500 500) scale(.54) translate(-256 -256)"><path d="${shape}"/></g>` : `<path d="M${Array.from({ length: k * 2 }, (_, i) => pt(i % 2 ? 34 : 76, i / (k * 2) * T - T / 4)).join('L')}Z"/>`;
+    const id = ++nth;
     svg.innerHTML = `<defs>
-      <path id="arc" d="M500,500m-398,0a398,398 0 1,1 796,0a398,398 0 1,1 -796,0"/>
-      <filter id="iron" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <path id="arc${id}" d="M500,500m-398,0a398,398 0 1,1 796,0a398,398 0 1,1 -796,0"/>
+      <filter id="iron${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="7" result="n"/>
         <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0 0 0 0" result="g"/>
         <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/>
@@ -39,16 +41,18 @@ const COVER = (() => {
         <feComposite in="m" in2="SourceAlpha" operator="in"/>
       </filter></defs>
       <circle cx="500" cy="500" r="492" fill="#0b1719"/>
-      <g filter="url(#iron)" fill="#fff"><circle cx="500" cy="500" r="476" opacity=".5"/>
+      <g filter="url(#iron${id})" fill="#fff"><circle cx="500" cy="500" r="476" opacity=".5"/>
       ${ring(463, 22)}${ring(368, 9)}${ring(cut, 10)}${ring(core, 9)}
-      ${text ? `<text font-family="Archivo,Arial,sans-serif" font-weight="850" font-size="${size}" style="font-stretch:112%" dominant-baseline="central"><textPath href="#arc" textLength="2478" lengthAdjust="spacing">${esc(text)}</textPath></text>` : ''}
+      ${text ? `<text font-family="Archivo,Arial,sans-serif" font-weight="850" font-size="${size}" style="font-stretch:112%" dominant-baseline="central"><textPath href="#arc${id}" textLength="2478" lengthAdjust="spacing">${esc(text)}</textPath></text>` : ''}
       ${bands[outer](cut + 20, 350, n * 2)}${bands[inner](core + 18, cut - 18, shape ? n * 1.5 : n)}${middle}
       </g>
       <rect x="484" y="28" width="32" height="20" rx="4" fill="#0b1719"/><rect x="484" y="952" width="32" height="20" rx="4" fill="#0b1719"/>`;
   };
   const names = Object.keys(bands); let last = '';
   const roll = () => { let outer, inner; do { outer = pick(names); inner = pick(names); } while (outer === inner || outer + inner === last); last = outer + inner; return { outer, inner, split: 205 + Math.random() * 45, n: pick([24, 28, 32, 36]), k: pick([5, 6, 8]) }; };
-  return { draw, roll, pick, bands: names, metals: Object.keys(METALS) };
+  const write = o => ['c', ...o.words.map(w => w.replace(/[|<>&"\p{Cc}]/gu, '').trim().slice(0, 24)), o.outer, o.inner, o.emblem, o.metal, o.n].join('|');
+  const read = s => { const [c, one, two, outer, inner, emblem, metal, n] = String(s).split('|'); return c === 'c' && bands[outer] && bands[inner] && METALS[metal] && Object.hasOwn(EMBLEMS, emblem) && +n >= 24 && +n <= 36 ? { words: [one, two], outer, inner, emblem, metal, n: +n } : null; };
+  return { draw, read, write, roll, pick, bands: names, metals: Object.keys(METALS) };
 })();
 (() => {
   const svg = document.getElementById('cover'), again = document.getElementById('recast'); if (!svg || !again) return;

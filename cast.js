@@ -5,7 +5,9 @@
   $('emblems').innerHTML = Object.entries(EM).map(([k, n]) => `<label title="${T(n)}"><input type="radio" name="emblem" value="${k}" aria-label="${T(n)}"><span><svg viewBox="0 0 512 512" aria-hidden="true"><path d="${EMBLEMS[k]}" fill="currentColor"/></svg></span></label>`).join('');
   for (const [n, l] of [['outer', BANDS], ['inner', BANDS], ['metal', METALS]]) f.elements[n].innerHTML = Object.entries(l).map(([k, t]) => `<option value="${k}">${T(t)}</option>`).join('');
   const v = n => f.elements[n].value; let n = 28;
-  const draw = () => { msg.textContent = ''; COVER.draw(svg, { words: [v('one'), v('two')], outer: v('outer'), inner: v('inner'), emblem: v('emblem'), metal: v('metal'), n }); };
+  const now = () => ({ words: [v('one'), v('two')], outer: v('outer'), inner: v('inner'), emblem: v('emblem'), metal: v('metal'), n });
+  const draw = () => { msg.textContent = ''; COVER.draw(svg, now()); };
+  $('use').onclick = () => { try { sessionStorage.setItem('new-face', COVER.write(now())); } catch {} location.href = '/account.html?tab=profile'; };
   const roll = () => { const r = COVER.roll(); n = r.n; f.elements.outer.value = r.outer; f.elements.inner.value = r.inner; f.elements.metal.value = COVER.pick(COVER.metals); f.querySelector(`[value=${COVER.pick(Object.keys(EM))}]`).checked = true; draw(); };
   let due; f.addEventListener('input', () => { clearTimeout(due); due = setTimeout(draw, 60); }); f.addEventListener('submit', ev => ev.preventDefault());
   $('roll').onclick = roll; roll(); document.fonts?.ready.then(draw);

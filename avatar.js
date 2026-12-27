@@ -53,5 +53,29 @@ const AVATAR = (() => {
     return `<svg viewBox="0 0 200 200" aria-hidden="true" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${c(100, 100, 98, bg, NO)}${studs}<clipPath id="av"><circle cx="100" cy="100" r="98"/></clipPath><g clip-path="url(#av)">${body(a.f)}${v[2] === 5 ? FACES[5][1]() : ''}${a.d}${eyes(...a.e)}${v[2] && v[2] !== 5 ? FACES[v[2]][1](a) : ''}${v[1] ? `<g transform="translate(100 ${a.top}) scale(${k.toFixed(2)})">${HATS[v[1]][1]}</g>` : ''}${HOLD[v[3]][1]}${paw}</g>${c(100, 100, 97, 'none', 'stroke-width="5"')}</svg>`;
   };
   const roll = () => LISTS.map(l => Math.floor(Math.random() * l.length)).join('-');
-  return { svg, read, roll, LISTS };
+  // A picture may also be a cover the person made; its drawing code is fetched only when one is met.
+  const isCover = s => /^c(\|[^|<>&"]{0,24}){2}(\|[a-z]{1,10}){4}\|\d{2}$/.test(s || ''), waits = {};
+  const need = f => waits[f] ||= new Promise((ok, no) => { const t = document.createElement('script'); t.src = `/${f}.js`; t.onload = ok; t.onerror = no; document.head.append(t); });
+  const NEAR = '218 218 564 564';
+  // Puts a picture into an element; false when there is none.
+  const put = (el, s, near) => {
+    if (read(s)) { el.innerHTML = svg(s); return true; }
+    if (!isCover(s)) return false;
+    el.innerHTML = `<svg viewBox="${near ? NEAR : '0 0 1000 1000'}" aria-hidden="true"><circle cx="500" cy="500" r="492" fill="#0b1719"/></svg>`; const at = el.firstChild;
+    (async () => { if (typeof EMBLEMS === 'undefined') await need('emblems'); if (typeof COVER === 'undefined') await need('cover'); const o = COVER.read(s); if (o) COVER.draw(at, o); })().catch(() => {});
+    return true;
+  };
+  // Small pictures in lists: each recipe becomes one image, however many times it is shown.
+  const made = new Map(), NS = 'xmlns="http://www.w3.org/2000/svg"', link = t => URL.createObjectURL(new Blob([t], { type: 'image/svg+xml' }));
+  // Close up, a cover shows only its middle: the lettering is too small to read there.
+    const image = (s, near) => {
+    const key = near ? `${s} near` : s;
+    if (!made.has(key)) made.set(key, read(s) ? Promise.resolve(link(svg(s).replace('<svg ', `<svg ${NS} width="96" height="96" `))) : (async () => {
+      if (!isCover(s)) return ''; if (typeof EMBLEMS === 'undefined') await need('emblems'); if (typeof COVER === 'undefined') await need('cover'); const o = COVER.read(s); if (!o) return '';
+      const n = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); n.setAttribute('viewBox', near ? NEAR : '0 0 1000 1000'); n.setAttribute('width', 192); n.setAttribute('height', 192); COVER.draw(n, o); return link(new XMLSerializer().serializeToString(n));
+    })().catch(() => ''));
+    return made.get(key);
+  };
+  const fill = root => { for (const i of root.querySelectorAll('img[data-face]')) { const s = i.dataset.face; i.removeAttribute('data-face'); image(s, !('big' in i.dataset)).then(u => { if (u) i.src = u; else i.remove(); }); } };
+  return { svg, read, roll, LISTS, isCover, put, fill };
 })();

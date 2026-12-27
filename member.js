@@ -9,10 +9,10 @@ const signIn = () => {
 async function member() {
   const { data: { session } } = await db.auth.getSession();
   $('gate').hidden = !!session; $('inside').hidden = !session;
-  if (!session) { $('signin').onclick = signIn; return null; }
+  if (!session) { ME.set(null); $('signin').onclick = signIn; return null; }
   const { data, error } = await db.from('profiles').select('*').eq('id', session.user.id).single();
   if (error) { $('inside').hidden = true; $('gate').hidden = false; $('gate').querySelector('p').textContent = T('Your account did not load. Reload the page to try again.'); return null; }
-  return data;
+  ME.set(data); return data;
 }
 async function thumbs(items) {
   const wait = items.filter(o => o.status !== 'approved'), out = new Map(items.map(o => [o.id, SITE.photo(o.thumb_path)]));

@@ -9,15 +9,17 @@
   const group = L.markerClusterGroup({ showCoverageOnHover: false, iconCreateFunction: c => L.divIcon({ className: 'pile', html: c.getChildCount(), iconSize: [44, 44] }) });
   const pins = new Map(items.map(o => {
     const m = L.marker([o.lat, o.lng], { title: o.title, icon: L.divIcon({ className: `pin ${o.kind}`, iconSize: [24, 24] }) });
-    m.bindPopup(`<div class="pop"><a href="/photo.html?id=${e(o.id)}"><img src="${e(SITE.photo(o.thumb_path))}" alt=""></a><strong>${e(o.title)}</strong><br>${KINDS[o.kind]}, ${e(SITE.place(o))}${o.word || SITE.USES[o.purpose] ? `<br>${[o.word && e(o.word), SITE.USES[o.purpose] && T(SITE.USES[o.purpose])].filter(Boolean).join(': ')}` : ''}${o.description ? `<p>${e(o.description)}</p>` : ''}${o.author_name ? `<p>${T('Photo by {name}', { name: e(o.author_name) })}</p>` : ''}<p><a href="/photo.html?id=${e(o.id)}">${T('Open the photograph')}</a></p>${o.kind === 'manhole' ? `<button class="btn dark" type="button" data-like="${e(o.id)}" hidden></button>` : ''}</div>`, { maxHeight: 340 });
+    let node; m.bindPopup(() => { if (!node) { node = document.createElement('div'); node.innerHTML = `<div class="pop"><a href="/photo.html?id=${e(o.id)}"><img src="${e(SITE.photo(o.thumb_path))}" alt=""></a><strong>${e(o.title)}</strong><br>${KINDS[o.kind]}, ${e(SITE.place(o))}${o.word || SITE.USES[o.purpose] ? `<br>${[o.word && e(o.word), SITE.USES[o.purpose] && T(SITE.USES[o.purpose])].filter(Boolean).join(': ')}` : ''}${o.description ? `<p>${e(o.description)}</p>` : ''}${SITE.by(o)}<p><a href="/photo.html?id=${e(o.id)}">${T('Open the photograph')}</a></p>${o.kind === 'manhole' ? `<button class="btn dark" type="button" data-like="${e(o.id)}" hidden></button>` : ''}</div>`; AVATAR.fill(node); } return node; }, { maxHeight: 340, maxWidth: 250, autoPanPaddingTopLeft: [16, 76], autoPanPaddingBottomRight: [16, 16] });
     return [o.id, { o, m }];
   }));
   map.addLayer(group);
+  // The first view is set at once: an unfinished zoom would undo whatever is opened next.
+  let settled = false; setTimeout(() => { settled = true; }, 1500);
   const show = (kind, only) => {
     group.clearLayers(); note.hidden = true; all.hidden = true;
     const ms = [...pins.values()].filter(x => only ? only.has(x.o.id) : !kind || x.o.kind === kind).map(x => x.m);
     group.addLayers(ms);
-    if (ms.length) map.fitBounds(group.getBounds().pad(.2), { maxZoom: 12 });
+    if (ms.length) map.fitBounds(group.getBounds().pad(.2), { maxZoom: 12, animate: settled });
     else say(T(kind === 'street_art' ? 'No street art on the map yet' : kind ? 'No covers on the map yet' : 'Nothing on the map yet'), T('Each photograph gets a pin here once it is published.'));
   };
   const all = note.appendChild(document.createElement('button')); all.className = 'btn'; all.type = 'button'; all.textContent = T('Show everything'); all.hidden = true;
@@ -51,6 +53,7 @@
     }, () => { done(); say(T('Your location is not available. Click the map instead.'), ''); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
   };
   const q = new URLSearchParams(location.search);
+  if (q.get('author')) { const own = items.filter(o => o.author_id === q.get('author')); if (own.length) { show('', new Set(own.map(o => o.id))); say(own[0].author_name, `${T('Photographs: {n}', { n: own.length })}. ${T('Pick a pin to open it.')}`); all.hidden = false; return; } }
   const word = (q.get('word') || '').trim().slice(0, 60), same = word ? new Set(items.filter(o => (o.word || '').toLowerCase().includes(word.toLowerCase())).map(o => o.id)) : new Set();
   if (same.size) { show('', same); say(word, `${T('Same word: {n}.', { n: same.size })} ${T('Pick a pin to open it.')}`); all.hidden = false; return; }
   if (q.get('land')) {
@@ -61,5 +64,7 @@
   if (q.has('like') && await showLike(q.get('like'))) return;
   const want = pins.get(q.get('id') || q.get('like'));
   // Opened by place, not by pin, because covers in one town can share a point.
-  if (want) { map.setView([want.o.lat, want.o.lng], 14, { animate: false }); L.popup({ maxHeight: 340 }).setLatLng([want.o.lat, want.o.lng]).setContent(want.m.getPopup().getContent()).openOn(map); }
+  if (want) { map.stop(); map.setView([want.o.lat, want.o.lng], 14, { animate: false }); L.popup({ autoPan: false, maxHeight: 340, maxWidth: 250, autoPanPaddingTopLeft: [16, 76], autoPanPaddingBottomRight: [16, 16] }).setLatLng([want.o.lat, want.o.lng]).setContent(want.m.getPopup().getContent()).openOn(map);
+    // Centre the bubble itself, so that all of it is in view.
+    const box = document.querySelector('.leaflet-popup'); if (box) map.panBy([0, -Math.max(0, box.offsetHeight + 100 - map.getSize().y / 2)], { animate: false }); }
 })();
