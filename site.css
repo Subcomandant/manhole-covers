@@ -134,3 +134,4 @@ input[type=file]{font:400 1rem Archivo,Arial,sans-serif;max-width:100%}input[typ
 @media(max-width:800px){.cast{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:0}.castview{top:0;z-index:5;background:var(--bg);margin-inline:calc(-1*var(--gut));padding:12px var(--gut)}.castview svg{height:min(42vh,88vw);width:auto;margin:auto}}
 @media(max-width:640px){.who{grid-template-columns:minmax(0,1fr)}.parts>div{grid-template-columns:6.2em 44px minmax(0,1fr) 44px}.bulk article{grid-template-columns:minmax(0,1fr)}.bulk article canvas{width:220px}}
 .doc p{overflow-wrap:anywhere}#namemsg{margin-top:14px}.who .btn+.plain{margin-left:14px}
+.castview #cover{max-width:880px;margin-inline:auto;cursor:default}@media(max-width:800px){.castview #cover{width:auto}}
