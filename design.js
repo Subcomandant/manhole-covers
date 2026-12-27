@@ -133,6 +133,6 @@ const DESIGN = (() => {
     return read(g, c.width, c.height);
   };
   // Set on 49 real covers: nothing false scored above SAME; look-alikes sit above NEAR. Some true pairs are missed.
-  return { read, open, like, photo, SAME: .35, NEAR: .29 };
+  return { read, rim: grey, open, like, photo, SAME: .35, NEAR: .29 };
 })();
 if (typeof module !== 'undefined') module.exports = DESIGN;

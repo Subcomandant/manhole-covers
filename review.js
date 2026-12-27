@@ -1,7 +1,7 @@
 (async () => {
   const me = await member(); if (!me) return;
   if (!me.is_admin) { $('inside').innerHTML = '<h1>Эта страница только для владельца сайта</h1>'; return; }
-  const e = SITE.esc, list = $('list'), F = [['title', 'Название'], ['city', 'Город'], ['country', 'Страна'], ['description', 'Описание']];
+  const e = SITE.esc, list = $('list'), USE = [["", "Не указано"], ["sewer", "Канализация"], ["rain", "Дождевая вода"], ["water", "Питьевая вода"], ["gas", "Газ"], ["electricity", "Электричество"], ["cables", "Кабели связи"], ["heating", "Отопление"], ["spring", "Вода горячих источников"]], F = [['word', 'Слово на крышке'], ['title', 'Название'], ['city', 'Город'], ['country', 'Страна'], ['description', 'Описание']];
   let items = [], tab = 'pending', queue = Promise.resolve(), found = 0;
   const scan = finds => queue = queue.then(async () => {
     if (!finds.length) return; const s = $('scan');
@@ -18,6 +18,7 @@
     items = data; const t = await thumbs(items);
     list.innerHTML = items.length ? items.map(o => `<article data-id="${o.id}"><img src="${e(t.get(o.id))}" alt=""><div>
       <label>Тип<select name="kind"><option value="manhole"${o.kind === 'manhole' ? ' selected' : ''}>Люк</option><option value="street_art"${o.kind === 'street_art' ? ' selected' : ''}>Стрит-арт</option></select></label>
+      <label>Что под крышкой<select name="purpose">${USE.map(([k, l]) => `<option value="${k}"${o.purpose === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
       ${F.map(([k, l]) => `<label>${l}${k === 'description' ? `<textarea name="${k}" rows="3" maxlength="2000">${e(o[k])}</textarea>` : `<input name="${k}" value="${e(o[k])}">`}</label>`).join('')}
       <p><a href="https://www.openstreetmap.org/?mlat=${+o.lat}&mlon=${+o.lng}#map=17/${+o.lat}/${+o.lng}" target="_blank" rel="noopener">Место на карте</a>. Автор: ${e(o.author_name) || 'без имени'}</p>
       ${tab === 'approved' ? '<button class="btn dark" data-do="rejected">Снять с сайта</button>' : `<label>Причина, если отклоняете (автор её увидит)<input name="review_note" maxlength="500" value="${e(o.review_note)}"></label><div class="acts"><button class="btn" data-do="approved">Одобрить</button>${tab === 'pending' ? '<button class="btn dark" data-do="rejected">Отклонить</button>' : ''}<button class="btn dark" data-do="block">Заблокировать автора</button></div>`}

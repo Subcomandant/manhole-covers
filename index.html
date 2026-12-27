@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><script src="/prefs.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manhole Covers Around the World</title>
 <meta name="description" content="A growing collection of manhole covers photographed around the world, with a map of where each one lies.">
 <link rel="canonical" href="https://manholecoversaroundtheworld.com/">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<header class="bar"><a href="/">Manhole Covers Around the World</a><nav aria-label="Main"><a href="/#collection">Covers</a><a href="/street-art.html">Street art</a><a href="/map.html">Map</a><a href="/top.html">Top</a><a href="/add.html">Add a photo</a><a href="/account.html">My photos</a></nav></header>
+<header class="bar"><a href="/">Manhole Covers Around the World</a><nav aria-label="Main"><a href="/#collection">Covers</a><a href="/street-art.html">Street art</a><a href="/map.html">Map</a><a href="/top.html">Top</a><a href="/add.html">Add a photo</a><a href="/account.html">My photos</a></nav><div class="prefs"><select id="lang" aria-label="Language"><option value="en">English</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="lt">Lietuvių</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="es">Español</option><option value="zh">中文</option><option value="ja">日本語</option></select><button id="theme" type="button" aria-label="Dark theme"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></header>
 <main>
 <section class="hero">
 <div class="hero-text"><h1>Manhole Covers <br>Around the World</h1>
@@ -24,18 +24,20 @@
 <p>This site collects those covers, city by city, and puts each one on a map so you can find the ones near you.</p><div class="acts"><button class="btn dark" id="recast" type="button">Cast a new cover</button></div></div></section>
 <section class="collection" id="collection"><h2>Manhole covers</h2>
 <p id="empty">No covers have been published yet. If you have photographed one, add it and it will appear here with its place on the map.</p>
-<div class="grid" id="grid" data-kind="manhole"></div><div class="acts"><a class="btn dark" href="/top.html">See the top covers</a><a class="btn dark" href="/add.html">Add your photo</a></div></section>
-<section class="words"><div><h2>Words to look for</h2><p>The lettering often says what runs below. These are some you may meet on the street.</p>
-<table><thead><tr><th scope="col">On the cover</th><th scope="col">Language</th><th scope="col">Meaning</th></tr></thead><tbody>
-<tr><th scope="row" lang="pl">Kanalizacja</th><td>Polish</td><td>Sewer</td></tr>
-<tr><th scope="row" lang="de">Abwasser</th><td>German</td><td>Wastewater</td></tr>
-<tr><th scope="row" lang="fr">Assainissement</th><td>French</td><td>Sewerage</td></tr>
-<tr><th scope="row" lang="pt">Saneamento</th><td>Portuguese</td><td>Sewerage</td></tr>
-<tr><th scope="row" lang="ja">おすい</th><td>Japanese</td><td>Wastewater</td></tr>
-<tr><th scope="row" lang="es">Agua potable</th><td>Spanish</td><td>Drinking water</td></tr>
-</tbody></table></div><figure><img src="/legnica.jpg" loading="lazy" width="1450" height="1770" alt="Cobbled market square in Legnica, Poland: a manhole cover in front of a row of colourful gabled houses"><figcaption>Legnica, Poland. The cover on these cobbles reads Kanalizacja Miasta Legnica, the sewers of the city of Legnica.</figcaption></figure></section>
+<div class="tiles" role="group" aria-label="Tile size" hidden><button type="button" data-tiles="large" aria-label="Large tiles"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z" fill="currentColor"/></svg></button><button type="button" data-tiles="small" aria-label="Small tiles"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 1h4v4H1zM8 1h4v4H8zM15 1h4v4h-4zM1 8h4v4H1zM8 8h4v4H8zM15 8h4v4h-4zM1 15h4v4H1zM8 15h4v4H8zM15 15h4v4h-4z" fill="currentColor"/></svg></button></div><div class="grid" id="grid" data-kind="manhole"></div><div class="acts"><a class="btn dark" href="/top.html">See the top covers</a><a class="btn dark" href="/add.html">Add your photo</a></div></section>
+<section class="words"><div><h2>Words to look for</h2><p>The lettering often says what runs below. These are some you may meet on the street.</p><p>Pick a word to see the covers from places where it is used.</p><p>New words join the list when covers that carry them are published.</p>
+<table><thead><tr><th scope="col">On the cover</th><th scope="col">Language or country</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><th scope="row" lang="pl"><a href="/map.html?word=Kanalizacja&amp;land=PL">Kanalizacja</a></th><td>Polish</td><td>Sewer</td></tr>
+<tr><th scope="row" lang="de"><a href="/map.html?word=Abwasser&amp;land=DE,AT,CH">Abwasser</a></th><td>German</td><td>Wastewater</td></tr>
+<tr><th scope="row" lang="it"><a href="/map.html?word=Fognatura&amp;land=IT">Fognatura</a></th><td>Italian</td><td>Sewer</td></tr>
+<tr><th scope="row" lang="cs"><a href="/map.html?word=Kanalizace&amp;land=CZ">Kanalizace</a></th><td>Czech</td><td>Sewer</td></tr>
+<tr><th scope="row" lang="fr"><a href="/map.html?word=Assainissement&amp;land=FR,BE,LU">Assainissement</a></th><td>French</td><td>Sewerage</td></tr>
+<tr><th scope="row" lang="pt"><a href="/map.html?word=Saneamento&amp;land=PT,BR">Saneamento</a></th><td>Portuguese</td><td>Sewerage</td></tr>
+<tr><th scope="row" lang="ja"><a href="/map.html?word=おすい&amp;land=JP">おすい</a></th><td>Japanese</td><td>Wastewater</td></tr>
+<tr><th scope="row" lang="es"><a href="/map.html?word=Agua+potable&amp;land=ES,MX,AR,CO,CL,PE">Agua potable</a></th><td>Spanish</td><td>Drinking water</td></tr>
+</tbody><tbody id="grown"></tbody></table></div><figure><img src="/legnica.jpg" loading="lazy" width="1450" height="1770" alt="Cobbled market square in Legnica, Poland: a manhole cover in front of a row of colourful gabled houses"><figcaption>Legnica, Poland. The cover on these cobbles reads Kanalizacja Miasta Legnica, the sewers of the city of Legnica.</figcaption></figure></section>
 <section class="invite"><img src="/lanterns.jpg" loading="lazy" width="1024" height="1024" alt="Illustration: a wet manhole cover on an old street with red lanterns"><div><h2>Is there one on your street?</h2><p>Photograph it and add it to the map. If the picture holds its location, the pin places itself.</p><div class="acts"><a class="btn" href="/add.html">Add a photo</a></div></div></section>
 </main>
 <footer class="foot"><p>© 2026 Manhole Covers Around the World</p><p><a href="/terms.html">Photo rules</a> &nbsp; <a href="/privacy.html">Privacy</a></p></footer>
-<script src="/cover.js"></script><script src="/config.js"></script><script src="/home.js"></script>
+<script>ready()</script><script src="/cover.js"></script><script src="/config.js"></script><script src="/viewer.js"></script><script src="/home.js"></script>
 </body></html>

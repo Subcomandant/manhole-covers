@@ -11,7 +11,7 @@ async function member() {
   $('gate').hidden = !!session; $('inside').hidden = !session;
   if (!session) { $('signin').onclick = signIn; return null; }
   const { data, error } = await db.from('profiles').select('*').eq('id', session.user.id).single();
-  if (error) { $('inside').hidden = true; $('gate').hidden = false; $('gate').querySelector('p').textContent = 'Your account did not load. Reload the page to try again.'; return null; }
+  if (error) { $('inside').hidden = true; $('gate').hidden = false; $('gate').querySelector('p').textContent = T('Your account did not load. Reload the page to try again.'); return null; }
   return data;
 }
 async function thumbs(items) {
