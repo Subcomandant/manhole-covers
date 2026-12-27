@@ -9,6 +9,7 @@
   // OpenStreetMap asks for no more than one question a second.
   let line = Promise.resolve(); const ask = (path, q) => { const r = line.then(async () => { const a = await fetch(`https://nominatim.openstreetmap.org/${path}?${new URLSearchParams({ format: 'jsonv2', 'accept-language': 'en', ...q })}`); if (!a.ok) throw new Error('osm'); return a.json(); }); line = r.catch(() => {}).then(() => wait(1100)); return r; };
   const shrink = (img, max, q) => new Promise((ok, no) => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/jpeg', q); });
+  const fit = async (img, max) => { for (const [m, q] of [[max, .84], [max, .76], [max, .68], [1400, .7], [1200, .68], [1000, .6]]) { const b = await shrink(img, Math.min(m, max), q); if (b.size < 1350000) return b; } throw new Error('size'); };
   const open = async (f, max) => { const i = await createImageBitmap(f, { imageOrientation: 'from-image' }); const s = await createImageBitmap(await shrink(i, max, .92)); i.close(); return s; };
   const field = (c, k) => c.el.querySelector(`[name=${k}]`);
   const paint = c => { const cv = c.el.querySelector('canvas'); if (c.view.whole) { const s = Math.max(c.img.width, c.img.height); FRAME.draw(cv, c.img, { x: c.img.width / 2, y: c.img.height / 2, s, a: 0 }, 360); } else FRAME.draw(cv, c.img, c.view, 360); };
@@ -53,7 +54,7 @@
     const big = await open(c.f, 2600), k = big.width / c.img.width, w = c.view; let cut = big;
     if (!w.whole) { cut = document.createElement('canvas'); FRAME.draw(cut, big, { x: w.x * k, y: w.y * k, s: w.s * k, a: w.a }, Math.max(400, Math.min(1600, Math.round(w.s * k)))); }
     try {
-      for (const [p, blob] of [[a, await shrink(cut, 1600, .84)], [b, await shrink(cut, 520, .8)]]) { const { error } = await box.upload(p, blob, { contentType: 'image/jpeg' }); if (error) throw new Error(T('The photograph did not upload. Try again.')); }
+      for (const [p, blob] of [[a, await fit(cut, 1600)], [b, await shrink(cut, 520, .8)]]) { const { error } = await box.upload(p, blob, { contentType: 'image/jpeg' }); if (error) throw new Error(T('The photograph did not upload. Try again.')); }
       const { data, error } = await db.from('finds').insert({ kind: 'manhole', title: v('title').length > 1 ? v('title') : `Manhole cover, ${v('city')}`, description: note, word: v('word'), purpose: v('purpose'), city: v('city'), country: v('country'), lat: at[0], lng: at[1], photo_path: a, thumb_path: b }).select('id,photo_path,status').single();
       if (error || data.status !== 'approved') throw new Error(T('The photograph was not saved. Check the fields and try again.'));
       return data;
