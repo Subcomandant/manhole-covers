@@ -446,4 +446,7 @@ window.DICT={"Covers":"Люки",
 "Saved. The changes are on the site.":"Збережено. Зміни вже на сайті.",
 "Only published photographs can be edited here.":"Тут можна редагувати лише опубліковані фото.",
 "Drag the pin to correct the place.":"Перетягніть позначку, щоб виправити місце.",
-"{i} of {n}":"{i} з {n}"};
+"{i} of {n}":"{i} з {n}",
+"Cities":"Міста",
+"Your photograph is ready and waits in the form. Sign in to add it.":"Фото готове й чекає у формі. Увійдіть, щоб його додати.",
+"Opening the photograph…":"Відкриваю фото…"};

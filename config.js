@@ -19,6 +19,12 @@ SITE.share = async (title, path, plain, say) => {
 SITE.came = () => history.length > 1 && document.referrer.startsWith(`${location.origin}/`);
 /* The list a photograph was opened from, so that its page can turn to the next one. */
 SITE.trail = l => { try { if (l) sessionStorage.setItem('trail', JSON.stringify(l.map(o => o.id))); else return JSON.parse(sessionStorage.getItem('trail') || '[]'); } catch {} return []; };
+/* A photograph taken on the first page waits in this browser until the form picks it up, also through a sign-in. */
+SITE.snap = async f => {
+  const d = await new Promise((ok, no) => { const r = indexedDB.open('snap', 1); r.onupgradeneeded = () => r.result.createObjectStore('s'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const run = (mode, fn) => new Promise((ok, no) => { const t = d.transaction('s', mode), r = fn(t.objectStore('s')); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); });
+  try { if (f) return await run('readwrite', s => s.put({ f, at: Date.now() }, 'f')); if (f === null) return await run('readwrite', s => s.delete('f')); const x = await run('readonly', s => s.get('f')); return x && Date.now() - x.at < 36e5 ? x.f : null; } finally { d.close(); }
+};
 SITE.count = n => T.likes(n);
 /* People type a country in any language; the site shows it in the visitor's. */
 SITE.land = (() => {

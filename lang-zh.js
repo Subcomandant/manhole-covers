@@ -443,4 +443,7 @@ window.DICT={"Covers":"井盖",
 "Saved. The changes are on the site.":"已保存。更改已显示在网站上。",
 "Only published photographs can be edited here.":"这里只能编辑已发布的照片。",
 "Drag the pin to correct the place.":"拖动标记以修正位置。",
-"{i} of {n}":"第 {i} 张，共 {n} 张"};
+"{i} of {n}":"第 {i} 张，共 {n} 张",
+"Cities":"城市",
+"Your photograph is ready and waits in the form. Sign in to add it.":"照片已准备好，正在表单中等待。请登录后添加。",
+"Opening the photograph…":"正在打开照片…"};

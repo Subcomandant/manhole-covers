@@ -176,3 +176,7 @@ mark{background:var(--lamp);color:var(--ink);padding:1px 6px;font-size:.85em}[da
 
 .turn{display:flex;align-items:center;gap:16px;margin:0 0 18px}.one .shotbox{display:grid}.one .shotbox :is(.prev,.next){position:absolute;top:50%;translate:0 -50%;width:48px;height:64px;display:grid;place-items:center;border:0;background:#0b1415b8;color:#fff;cursor:pointer}.one .shotbox :is(.prev,.next)[hidden]{display:none}.one .shotbox .prev{left:0}.one .shotbox .next{right:0}.one .shotbox :is(.prev,.next):is(:hover,:focus-visible){background:#0b1415}
 .list li>a:not(.btn){flex:none}.list li>a img{display:block}#form>#shot{display:block;width:100%;max-width:320px;aspect-ratio:1;object-fit:cover}
+
+.snap,.addone{display:inline-flex;align-items:center;gap:10px}.snap{position:relative;cursor:pointer}.snap input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:0;cursor:pointer}.snap:focus-within{outline:3px solid var(--lamp);outline-offset:3px}.addone{display:none}@media(pointer:fine){.snap{display:none}.addone{display:inline-flex}}
+
+@media(max-width:1560px){.bar{flex-wrap:wrap}.bar>a{max-width:none;flex:1}.bar nav{order:3;width:100%;margin:0;justify-content:flex-start;gap:4px clamp(14px,2.2vw,30px)}}@media(max-width:560px){.bar nav{gap:2px 14px}}

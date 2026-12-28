@@ -446,4 +446,7 @@ window.DICT={"Covers":"Dangčiai",
 "Saved. The changes are on the site.":"Išsaugota. Pakeitimai jau svetainėje.",
 "Only published photographs can be edited here.":"Čia galima redaguoti tik paskelbtas nuotraukas.",
 "Drag the pin to correct the place.":"Nuvilkite žymeklį, kad pataisytumėte vietą.",
-"{i} of {n}":"{i} iš {n}"};
+"{i} of {n}":"{i} iš {n}",
+"Cities":"Miestai",
+"Your photograph is ready and waits in the form. Sign in to add it.":"Nuotrauka paruošta ir laukia formoje. Prisijunkite, kad ją pridėtumėte.",
+"Opening the photograph…":"Atidaroma nuotrauka…"};

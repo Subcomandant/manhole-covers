@@ -1,3 +1,4 @@
+{ const i = document.getElementById('snapfile'); if (i) i.addEventListener('change', async () => { const f = i.files[0]; if (!f) return; document.querySelector('#snap span').textContent = T('Opening the photograph…'); try { await SITE.snap(f); } catch {} location.href = '/add.html'; }); }
 (async () => {
   const grid = document.getElementById('grid'), empty = document.getElementById('empty'), bar = document.querySelector('.tiles');
   const size = v => { grid.classList.toggle('small', v === 'small'); bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tiles === v)); };

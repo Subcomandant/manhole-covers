@@ -444,4 +444,7 @@ window.DICT={"Covers":"Kanaldeckel",
 "Saved. The changes are on the site.":"Gespeichert. Die Änderungen sind auf der Seite.",
 "Only published photographs can be edited here.":"Hier lassen sich nur veröffentlichte Fotos bearbeiten.",
 "Drag the pin to correct the place.":"Ziehe die Markierung, um den Ort zu korrigieren.",
-"{i} of {n}":"{i} von {n}"};
+"{i} of {n}":"{i} von {n}",
+"Cities":"Städte",
+"Your photograph is ready and waits in the form. Sign in to add it.":"Dein Foto ist bereit und wartet im Formular. Melde dich an, um es hinzuzufügen.",
+"Opening the photograph…":"Foto wird geöffnet…"};

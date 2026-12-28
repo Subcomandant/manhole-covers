@@ -444,4 +444,7 @@ window.DICT={"Covers":"Tapas",
 "Saved. The changes are on the site.":"Guardado. Los cambios ya están en el sitio.",
 "Only published photographs can be edited here.":"Aquí solo se pueden editar fotos publicadas.",
 "Drag the pin to correct the place.":"Arrastra el marcador para corregir el lugar.",
-"{i} of {n}":"{i} de {n}"};
+"{i} of {n}":"{i} de {n}",
+"Cities":"Ciudades",
+"Your photograph is ready and waits in the form. Sign in to add it.":"Tu foto está lista y espera en el formulario. Inicia sesión para añadirla.",
+"Opening the photograph…":"Abriendo la foto…"};

@@ -446,4 +446,7 @@ window.DICT={"Covers":"Włazy",
 "Saved. The changes are on the site.":"Zapisano. Zmiany są już na stronie.",
 "Only published photographs can be edited here.":"Tutaj można edytować tylko opublikowane zdjęcia.",
 "Drag the pin to correct the place.":"Przeciągnij znacznik, aby poprawić miejsce.",
-"{i} of {n}":"{i} z {n}"};
+"{i} of {n}":"{i} z {n}",
+"Cities":"Miasta",
+"Your photograph is ready and waits in the form. Sign in to add it.":"Zdjęcie jest gotowe i czeka w formularzu. Zaloguj się, aby je dodać.",
+"Opening the photograph…":"Otwieram zdjęcie…"};

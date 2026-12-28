@@ -443,4 +443,7 @@ window.DICT={"Covers":"マンホール",
 "Saved. The changes are on the site.":"保存しました。変更はサイトに反映されています。",
 "Only published photographs can be edited here.":"ここで編集できるのは公開済みの写真だけです。",
 "Drag the pin to correct the place.":"ピンをドラッグして場所を直してください。",
-"{i} of {n}":"{n}枚中{i}枚目"};
+"{i} of {n}":"{n}枚中{i}枚目",
+"Cities":"都市",
+"Your photograph is ready and waits in the form. Sign in to add it.":"写真の準備ができ、フォームで待っています。追加するにはログインしてください。",
+"Opening the photograph…":"写真を開いています…"};

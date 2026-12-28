@@ -444,4 +444,7 @@ window.DICT={"Covers":"Tombini",
 "Saved. The changes are on the site.":"Salvato. Le modifiche sono sul sito.",
 "Only published photographs can be edited here.":"Qui si possono modificare solo le foto pubblicate.",
 "Drag the pin to correct the place.":"Trascina il segnaposto per correggere il luogo.",
-"{i} of {n}":"{i} di {n}"};
+"{i} of {n}":"{i} di {n}",
+"Cities":"Città",
+"Your photograph is ready and waits in the form. Sign in to add it.":"La foto è pronta e aspetta nel modulo. Accedi per aggiungerla.",
+"Opening the photograph…":"Apertura della foto…"};
