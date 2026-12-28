@@ -23,9 +23,9 @@
   };
   const show = async next => {
     o = next; liked = saved = false; $('msg').textContent = '';
-    history.replaceState(null, '', `/photo.html?id=${o.id}`); document.title = `${o.title} | Manhole Covers Around the World`;
+    history.replaceState(null, '', SITE.page(o.id)); document.title = `${o.title} | Manhole Covers Around the World`;
     $('pic').src = SITE.photo(o.photo_path); $('pic').alt = `${o.title}, ${o.city}`;
-    $('title').textContent = o.title; $('place').textContent = SITE.place(o); $('about').textContent = o.description; $('word').innerHTML = o.kind === 'street_art' ? [o.artist && T('Artist: {name}', { name: SITE.esc(o.artist) }), SITE.THEMES[o.theme] && T(SITE.THEMES[o.theme])].filter(Boolean).join('<br>') : [o.word && `<a href="/map.html?word=${encodeURIComponent(o.word)}">${SITE.esc(o.word)}</a>`, SITE.USES[o.purpose] && T(SITE.USES[o.purpose])].filter(Boolean).join(': ');
+    $('title').textContent = o.title; $('place').innerHTML = `<a href="${SITE.where(SITE.spot(o))}">${SITE.esc(SITE.place(o))}</a>`; $('share').onclick = () => { const it = o; SITE.share(it.title, SITE.page(it.id), `/photo.html?id=${it.id}`, t => { $('msg').textContent = t; }); }; $('about').textContent = o.description; $('word').innerHTML = o.kind === 'street_art' ? [o.artist && T('Artist: {name}', { name: SITE.esc(o.artist) }), SITE.THEMES[o.theme] && T(SITE.THEMES[o.theme])].filter(Boolean).join('<br>') : [o.word && `<a href="/map.html?word=${encodeURIComponent(o.word)}">${SITE.esc(o.word)}</a>`, SITE.USES[o.purpose] && T(SITE.USES[o.purpose])].filter(Boolean).join(': ');
     $('by').href = o.author_id ? `/author.html?id=${o.author_id}` : ''; if (!o.author_id) $('by').removeAttribute('href'); $('by').innerHTML = o.author_name || o.author_avatar ? `<i></i><span>${o.author_name ? SITE.esc(T('Photo by {name}', { name: o.author_name })) : ''}</span>` : ''; if ($('by').firstChild && !AVATAR.put($('by').firstChild, o.author_avatar, true)) $('by').firstChild.remove(); $('onmap').href = `/map.html?id=${o.id}`;
     $('empty').hidden = true; $('one').hidden = false; paint(); alike(o);
     if (!session) return;
@@ -39,7 +39,7 @@
   };
   const like = async () => {
     if (busy) return;
-    if (!session) { try { sessionStorage.setItem(KEY, o.id); } catch {} $('msg').textContent = T('Opening Google sign-in, so each person counts once.'); signIn(); return; }
+    if (!session) { try { sessionStorage.setItem(KEY, o.id); } catch {} $('msg').textContent = T('Opening Google sign-in, so each person counts once.'); history.replaceState(null, '', `/photo.html?id=${o.id}`); signIn(); return; }
     busy = true; const it = o, was = liked;
     const { error } = was ? await db.from('likes').delete().eq('find_id', it.id) : await db.from('likes').insert({ find_id: it.id });
     busy = false;
@@ -49,7 +49,7 @@
   };
   const keep = async () => {
     if (saving) return;
-    if (!session) { try { sessionStorage.setItem('save-after-sign-in', o.id); } catch {} signIn(); return; }
+    if (!session) { try { sessionStorage.setItem('save-after-sign-in', o.id); } catch {} history.replaceState(null, '', `/photo.html?id=${o.id}`); signIn(); return; }
     saving = true; const it = o, was = saved, { error } = was ? await db.from('saves').delete().eq('find_id', it.id) : await db.from('saves').insert({ find_id: it.id }); saving = false;
     if (error && error.code !== '23505') { $('msg').textContent = T('It was not saved. Try again.'); return; }
     if (o === it) { saved = !was; $('msg').textContent = ''; paint(); }
@@ -57,7 +57,7 @@
   LIKES.twice($('pic'), () => { LIKES.pop($('pic').parentNode); if (!liked) like(); });
   $('like').onclick = like; $('keep').onclick = keep; $('next').onclick = () => { const n = random(); if (n) show(n); };
   if (q.has('random') && !covers.length) { say(T('No covers have been published yet, so there is nothing to pick from. Come back soon.')); return; }
-  const first = q.has('random') ? random() : all.find(x => x.id === q.get('id'));
+  const first = q.has('random') ? random() : all.find(x => x.id === (q.get('id') || location.pathname.match(/^\/c\/([0-9a-f-]{36})/)?.[1]));
   if (!first) { say(T('This photograph is not on the site. It may have been removed.')); return; }
   await show(first);
   let wanted = null; try { wanted = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch {}

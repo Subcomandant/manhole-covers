@@ -14,5 +14,14 @@
     const base = new Set([...document.querySelectorAll('.words tbody:first-of-type a')].map(a => a.textContent.trim().toLowerCase())), words = new Map(), e = SITE.esc;
     for (const o of items) { const k = (o.word || '').trim().toLowerCase(); if (!k || base.has(k)) continue; const w = words.get(k) || { word: o.word.trim(), lands: new Set(), use: '' }; w.lands.add(SITE.land.show(o.country)); w.use ||= SITE.USES[o.purpose] || ''; words.set(k, w); }
     grown.innerHTML = [...words.values()].slice(0, 40).map(w => `<tr><th scope="row"><a href="/map.html?word=${encodeURIComponent(w.word)}">${e(w.word)}</a></th><td>${e([...w.lands].join(', '))}</td><td>${w.use ? T(w.use) : ''}</td></tr>`).join('');
+    const fig = document.getElementById('sample'), told = items.filter(o => o.word && SITE.USES[o.purpose]); let last;
+    if (fig && told.length) {
+      const show = () => {
+        const pool = told.length > 1 ? told.filter(o => o !== last) : told, o = last = pool[Math.floor(Math.random() * pool.length)], a = fig.querySelector('a');
+        a.href = SITE.page(o.id); a.onclick = ev => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; ev.preventDefault(); VIEWER.open([o], 0, a); };
+        a.firstChild.src = SITE.photo(o.thumb_path); a.firstChild.alt = `${o.title}, ${SITE.place(o)}`; fig.querySelector('strong').textContent = o.word; fig.querySelector('span').textContent = T(SITE.USES[o.purpose]); fig.querySelector('small').textContent = SITE.place(o);
+      };
+      fig.querySelector('button').onclick = show; fig.querySelector('button').hidden = told.length < 2; show(); fig.hidden = false;
+    }
   } catch { empty.textContent = T('The photographs did not load. Reload the page to try again.'); }
 })();

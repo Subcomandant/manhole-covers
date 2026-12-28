@@ -17,7 +17,7 @@
     empty.hidden = !!top.length;
     empty.textContent = T(kind === 'manhole' ? 'No cover has a like yet. Yours can be the first.' : 'No street art has a like yet. Yours can be the first.');
     // Equal totals share a place.
-    list.innerHTML = top.map(o => `<li><b>${top.findIndex(x => x.likes === o.likes) + 1}</b><a href="/photo.html?id=${e(o.id)}"><img loading="lazy" src="${e(SITE.photo(o.thumb_path))}" alt=""><span><strong>${e(o.title)}</strong>${e(SITE.place(o))}<br>${SITE.count(o.likes)}</span></a>${SITE.by(o)}</li>`).join(''); AVATAR.fill(list);
+    list.innerHTML = top.map(o => `<li><b>${top.findIndex(x => x.likes === o.likes) + 1}</b><a href="${SITE.page(o.id)}"><img loading="lazy" src="${e(SITE.photo(o.thumb_path))}" alt=""><span><strong>${e(o.title)}</strong>${e(SITE.place(o))}<br>${SITE.count(o.likes)}</span></a>${SITE.by(o)}</li>`).join(''); AVATAR.fill(list);
   };
   document.querySelectorAll('[name=kind]').forEach(r => r.addEventListener('change', () => show(r.value)));
   show('manhole');

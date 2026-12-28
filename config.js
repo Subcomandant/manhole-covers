@@ -4,6 +4,17 @@ SITE.THEMES = { people: 'People', animals: 'Animals', nature: 'Nature', history:
 SITE.USES = { sewer: 'Sewer', rain: 'Rainwater', water: 'Drinking water', gas: 'Gas', electricity: 'Electricity', cables: 'Communication cables', heating: 'Heating', spring: 'Hot spring water' };
 SITE.photo = p => `${SITE.url}/storage/v1/object/public/photos/${p}`;
 SITE.esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+/* True on the built site, where every photograph and place has a page of its own. */
+SITE.PAGES = false;
+SITE.page = id => SITE.PAGES ? `/c/${encodeURIComponent(id)}.html` : `/photo.html?id=${encodeURIComponent(id)}`;
+SITE.where = at => SITE.PAGES ? `/places/${at.split('/').map(encodeURIComponent).join('/') || 'index'}.html` : `/place.html${at ? `?at=${encodeURIComponent(at)}` : ''}`;
+/* Opens the phone's own share sheet, or copies the link. A page that is not built yet is replaced by the plain one. */
+SITE.share = async (title, path, plain, say) => {
+  let to = plain; if (SITE.PAGES) try { if ((await fetch(path, { method: 'HEAD' })).ok) to = path; } catch {}
+  const url = new URL(to, location.origin).href;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) try { await navigator.share({ title, url }); return; } catch (x) { if (x.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); say(T('Link copied.')); } catch { say(url); }
+};
 SITE.count = n => T.likes(n);
 /* People type a country in any language; the site shows it in the visitor's. */
 SITE.land = (() => {
@@ -20,11 +31,18 @@ SITE.land = (() => {
   return { code, show, name: c => mine.of(c) };
 })();
 /* One town, however its name was typed: with or without accents, in its own language or not. */
-SITE.town = (() => { const S = { warsaw: 'warszawa', vienna: 'wien', rome: 'roma', prague: 'praha', cracow: 'krakow', lviv: 'lviv', kyiv: 'kyiv' }; return o => { const c = o.city.trim().toLowerCase().replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ø/g, 'o').normalize('NFD').replace(/\p{M}/gu, ''); return `${S[c] || c}|${SITE.land.code(o.country) || o.country}`; }; })();
+SITE.town = (() => { const S = { warsaw: 'warszawa', vienna: 'wien', rome: 'roma', prague: 'praha', cracow: 'krakow', kiev: 'kyiv', karlsbad: 'karlovy vary', breslau: 'wroclaw', venice: 'venezia', florence: 'firenze', milan: 'milano', naples: 'napoli', munich: 'munchen', cologne: 'koln', lisbon: 'lisboa', 'лодзь': 'lodz', 'варшава': 'warszawa', 'краков': 'krakow', 'вроцлав': 'wroclaw', 'вена': 'wien', 'прага': 'praha', 'рим': 'roma', 'берлин': 'berlin' }; return o => { const c = o.city.trim().toLowerCase().replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ø/g, 'o').normalize('NFD').replace(/\p{M}/gu, ''); return `${S[c] || c}|${SITE.land.code(o.country) || o.country}`; }; })();
+/* The place as part of an address: country/town. And all places, countries with the most photographs first. */
+SITE.spot = o => { const i = SITE.town(o).lastIndexOf('|'), s = x => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '') || '-'; return `${s(SITE.town(o).slice(i + 1))}/${s(SITE.town(o).slice(0, i))}`; };
+SITE.spots = all => {
+  const lands = new Map(), usual = l => { const n = new Map(); l.forEach(o => { const c = o.city.trim(); n.set(c, (n.get(c) || 0) + 1 + (/[^\x00-\x7f]/.test(c) ? .5 : 0)); }); return [...n].sort((a, b) => b[1] - a[1])[0][0]; };
+  for (const o of all) { const key = SITE.spot(o), k = key.split('/')[0]; if (!lands.has(k)) lands.set(k, { key: k, name: SITE.land.show(o.country), n: 0, by: new Map() }); const l = lands.get(k); l.n++; if (!l.by.has(key)) l.by.set(key, { key, list: [] }); l.by.get(key).list.push(o); }
+  return [...lands.values()].map(l => ({ key: l.key, name: l.name, n: l.n, towns: [...l.by.values()].map(t => ({ ...t, name: usual(t.list) })).sort((a, b) => b.list.length - a.list.length || a.name.localeCompare(b.name)) })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+};
 SITE.place = o => `${o.city}, ${SITE.land.show(o.country)}`;
 /* The author's small picture and name, leading to their page. Call AVATAR.fill on the element afterwards. */
 SITE.by = o => o.author_id ? `<a class="by" href="/author.html?id=${SITE.esc(o.author_id)}">${o.author_avatar ? `<img data-face="${SITE.esc(o.author_avatar)}" alt="">` : ''}<span>${SITE.esc(o.author_name)}</span></a>` : '';
-SITE.card = (o, own) => `<div class="card"><a data-id="${SITE.esc(o.id)}" href="/photo.html?id=${SITE.esc(o.id)}"><img loading="lazy" src="${SITE.esc(SITE.photo(o.thumb_path))}" alt=""><strong>${SITE.esc(o.title)}</strong>${SITE.esc(SITE.place(o))}<span class="n">${o.likes ? SITE.count(o.likes) : ''}</span></a>${own ? '' : SITE.by(o)}<button class="sim" type="button" data-sim="${SITE.esc(o.id)}" hidden></button></div>`;
+SITE.card = (o, own) => `<div class="card"><a data-id="${SITE.esc(o.id)}" href="${SITE.page(o.id)}"><img loading="lazy" src="${SITE.esc(SITE.photo(o.thumb_path))}" alt=""><strong>${SITE.esc(o.title)}</strong>${SITE.esc(SITE.place(o))}<span class="n">${o.likes ? SITE.count(o.likes) : ''}</span></a>${own ? '' : SITE.by(o)}<button class="sim" type="button" data-sim="${SITE.esc(o.id)}" hidden></button></div>`;
 SITE.finds = async kind => {
   const q = new URLSearchParams({ select: 'id,author_name,kind,title,description,city,country,lat,lng,photo_path,thumb_path,likes,word,purpose,artist,theme,author_avatar,author_id,published_at', status: 'eq.approved', order: 'created_at.desc', limit: '1000' });
   if (kind) q.set('kind', `eq.${kind}`);

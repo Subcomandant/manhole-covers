@@ -1,7 +1,12 @@
 (async () => {
   const me = await member(); if (!me) return;
   const e = SITE.esc, STATUS = { pending: T('Waiting for review'), approved: T('Published'), rejected: T('Not published') };
-  if (me.is_admin) $('admin').hidden = $('bulk').hidden = false;
+  if (me.is_admin) { $('admin').hidden = $('bulk').hidden = $('keepall').hidden = false; $('keepall').title = T('Every photograph with its description in one file. Best done on a computer, once a month.'); }
+  $('keepall').onclick = async () => {
+    const b = $('keepall'), say = t => { $('keepsay').textContent = t; }; b.disabled = true; say(T('Loading…'));
+    try { const r = await ARCHIVE.make((i, n) => say(T('Downloading: {i} of {n}. Keep this page open.', { i, n }))); ARCHIVE.save(r.file, `manhole-covers-${new Date().toISOString().slice(0, 10)}.zip`); say(T('Done. Keep the file somewhere safe.') + (r.lost ? ` ${T('Files that did not download: {n}.', { n: r.lost })}` : '')); } catch { say(T('The archive was not made. Try again.')); }
+    b.disabled = false;
+  };
   if (new URLSearchParams(location.search).has('sent')) $('sent').hidden = false; if (new URLSearchParams(location.search).has('live')) $('live').hidden = false;
   $('name').value = me.display_name;
   const q = new URLSearchParams(location.search), tabs = [...document.querySelectorAll('[name=tab]')], seen = new Set();
@@ -61,7 +66,7 @@
     const rows = m.filter(x => x.score >= SITE.SAME).map(x => ({ x, a: mine.find(o => o.id === x.id), b: all.find(o => o.id === x.with) })).filter(r => r.a && r.b && SITE.town(r.a) !== SITE.town(r.b) && !(mine.some(o => o.id === r.b.id) && r.b.id < r.a.id));
     const key = r => `${r.a.id}.${r.b.id}`; rows.sort((p, q) => seen.includes(key(p)) - seen.includes(key(q)));
     $('news').hidden = !rows.length;
-    $('newslist').innerHTML = rows.slice(0, 20).map(r => `<li><a href="/photo.html?id=${e(r.b.id)}"><img src="${e(SITE.photo(r.b.thumb_path))}" alt=""><span>${seen.includes(key(r)) ? '' : `<b>${T('New')}</b> `}${T('The design of “{title}” ({from}) also turns up here: {to}.', { title: e(r.a.title), from: e(SITE.place(r.a)), to: `<strong>${e(SITE.place(r.b))}</strong>` })}</span></a></li>`).join('');
+    $('newslist').innerHTML = rows.slice(0, 20).map(r => `<li><a href="${SITE.page(r.b.id)}"><img src="${e(SITE.photo(r.b.thumb_path))}" alt=""><span>${seen.includes(key(r)) ? '' : `<b>${T('New')}</b> `}${T('The design of “{title}” ({from}) also turns up here: {to}.', { title: e(r.a.title), from: e(SITE.place(r.a)), to: `<strong>${e(SITE.place(r.b))}</strong>` })}</span></a></li>`).join('');
     try { localStorage.setItem(KEY, JSON.stringify([...new Set([...rows.map(key), ...seen])].slice(0, 500))); } catch {}
   };
   const load = async () => {
