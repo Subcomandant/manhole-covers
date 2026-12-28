@@ -446,4 +446,8 @@ window.DICT={"Covers":"井盖",
 "{i} of {n}":"第 {i} 张，共 {n} 张",
 "Cities":"城市",
 "Your photograph is ready and waits in the form. Sign in to add it.":"照片已准备好，正在表单中等待。请登录后添加。",
-"Opening the photograph…":"正在打开照片…"};
+"Opening the photograph…":"正在打开照片…",
+"Fit the cover to the line.":"让井盖对准线条。",
+"Light":"补光",
+"The camera did not open. Allow the camera for this site, or use the phone’s own camera.":"相机未能打开。请允许本网站使用相机，或使用手机自带的相机。",
+"Use the phone’s camera":"打开手机相机"};

@@ -447,4 +447,8 @@ window.DICT={"Covers":"Tombini",
 "{i} of {n}":"{i} di {n}",
 "Cities":"Città",
 "Your photograph is ready and waits in the form. Sign in to add it.":"La foto è pronta e aspetta nel modulo. Accedi per aggiungerla.",
-"Opening the photograph…":"Apertura della foto…"};
+"Opening the photograph…":"Apertura della foto…",
+"Fit the cover to the line.":"Allinea il tombino alla linea.",
+"Light":"Luce",
+"The camera did not open. Allow the camera for this site, or use the phone’s own camera.":"La fotocamera non si è aperta. Consenti al sito di usarla oppure usa quella normale del telefono.",
+"Use the phone’s camera":"Apri la fotocamera del telefono"};

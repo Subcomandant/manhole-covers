@@ -449,4 +449,8 @@ window.DICT={"Covers":"Włazy",
 "{i} of {n}":"{i} z {n}",
 "Cities":"Miasta",
 "Your photograph is ready and waits in the form. Sign in to add it.":"Zdjęcie jest gotowe i czeka w formularzu. Zaloguj się, aby je dodać.",
-"Opening the photograph…":"Otwieram zdjęcie…"};
+"Opening the photograph…":"Otwieram zdjęcie…",
+"Fit the cover to the line.":"Dopasuj właz do linii.",
+"Light":"Światło",
+"The camera did not open. Allow the camera for this site, or use the phone’s own camera.":"Aparat się nie otworzył. Zezwól stronie na dostęp do aparatu albo użyj zwykłego aparatu telefonu.",
+"Use the phone’s camera":"Otwórz aparat telefonu"};

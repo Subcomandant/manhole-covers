@@ -449,4 +449,8 @@ window.DICT={"Covers":"Люки",
 "{i} of {n}":"{i} из {n}",
 "Cities":"Города",
 "Your photograph is ready and waits in the form. Sign in to add it.":"Фото готово и ждёт в форме. Войдите, чтобы его добавить.",
-"Opening the photograph…":"Открываю фото…"};
+"Opening the photograph…":"Открываю фото…",
+"Fit the cover to the line.":"Подведите люк к линии.",
+"Light":"Свет",
+"The camera did not open. Allow the camera for this site, or use the phone’s own camera.":"Камера не открылась. Разрешите сайту доступ к камере или снимите обычной камерой телефона.",
+"Use the phone’s camera":"Открыть камеру телефона"};

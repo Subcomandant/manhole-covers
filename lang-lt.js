@@ -449,4 +449,8 @@ window.DICT={"Covers":"Dangčiai",
 "{i} of {n}":"{i} iš {n}",
 "Cities":"Miestai",
 "Your photograph is ready and waits in the form. Sign in to add it.":"Nuotrauka paruošta ir laukia formoje. Prisijunkite, kad ją pridėtumėte.",
-"Opening the photograph…":"Atidaroma nuotrauka…"};
+"Opening the photograph…":"Atidaroma nuotrauka…",
+"Fit the cover to the line.":"Sulygiuokite dangtį su linija.",
+"Light":"Šviesa",
+"The camera did not open. Allow the camera for this site, or use the phone’s own camera.":"Kamera neatsidarė. Leiskite svetainei naudoti kamerą arba fotografuokite įprasta telefono kamera.",
+"Use the phone’s camera":"Atidaryti telefono kamerą"};

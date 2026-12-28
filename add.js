@@ -27,15 +27,15 @@
     c.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/jpeg', q);
   });
   const fit = async (img, max) => { for (const [m, q] of [[max, .84], [max, .76], [max, .68], [1400, .7], [1200, .68], [1000, .6]]) { const b = await shrink(img, Math.min(m, max), q); if (b.size < 1350000) return b; } throw new Error('size'); };
-  const take = async (f, input) => {
+  const take = async (f, input, view) => {
     if (f) fromPhoto = false; photo = null; $('frame').hidden = true; msg.textContent = '';
     if (!f) return;
     if (f.size > 50e6) { input.value = ''; msg.textContent = $('heavy').textContent = T('This photograph is heavier than 50 MB. Choose a smaller one.'); return; }
     $('heavy').textContent = '';
     try {
       const img = await createImageBitmap(f, { imageOrientation: 'from-image' });
-      photo = await createImageBitmap(await shrink(img, 2600, .92)); img.close();
-      $('preview').src = URL.createObjectURL(await shrink(photo, 900, .8)); $('frame').hidden = false; frame.load(photo, form.elements.kind.value === 'manhole');
+      photo = await createImageBitmap(await shrink(img, view ? 3840 : 2600, .92)); img.close();
+      $('preview').src = URL.createObjectURL(await shrink(photo, 900, .8)); $('frame').hidden = false; const k = view?.w ? photo.width / view.w : 1; frame.load(photo, form.elements.kind.value === 'manhole', view && { ...view, x: view.x * k, y: view.y * k, s: view.s * k });
     } catch { msg.textContent = T('This file could not be opened as a photograph. Try a JPEG or PNG.'); return; }
     const gps = await exifr.gps(f).catch(() => null);
     if (gps && Number.isFinite(gps.latitude) && Number.isFinite(gps.longitude)) { place([gps.latitude, gps.longitude]); map.setView([gps.latitude, gps.longitude], 16); fromPhoto = true; $('where').textContent = T('Place read from the photograph. Drag the pin if it is off.'); }
@@ -43,7 +43,8 @@
     else if (!marker) $('where').textContent = T('This photograph does not hold its place. Use your location or click the map.');
   };
   for (const input of [$('file'), $('shot')]) input.addEventListener('change', () => take(input.files[0], input));
-  if (snap) { SITE.snap(null).catch(() => {}); take(snap, $('shot')); }
+  if (snap) { SITE.snap(null).catch(() => {}); take(snap.f || snap, $('shot'), snap.view); }
+  $('shot').addEventListener('click', async ev => { if (!CAMERA.able()) return; ev.preventDefault(); const r = await CAMERA.open(form.elements.kind.value === 'manhole' ? '' : 'whole'); if (r) take(r.f, $('shot'), r.view); });
   form.addEventListener('submit', async ev => {
     ev.preventDefault(); if (busy) return;
     if (!photo) { msg.textContent = T('Choose a photograph first.'); return; }

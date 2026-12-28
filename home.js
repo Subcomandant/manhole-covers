@@ -1,4 +1,11 @@
-{ const i = document.getElementById('snapfile'); if (i) i.addEventListener('change', async () => { const f = i.files[0]; if (!f) return; document.querySelector('#snap span').textContent = T('Opening the photograph…'); try { await SITE.snap(f); } catch {} location.href = '/add.html'; }); }
+{ const i = document.getElementById('snapfile'), name = document.querySelector('#snap span');
+  if (i) {
+    const keep = async r => { name.textContent = T('Opening the photograph…'); try { await SITE.snap(r); } catch {} };
+    i.addEventListener('click', async ev => { if (!CAMERA.able()) return; ev.preventDefault(); const r = await CAMERA.open('round', true); if (r) { await keep(r); location.replace('/add.html'); } });
+    i.addEventListener('change', async () => { if (i.files[0]) { await keep({ f: i.files[0] }); location.href = '/add.html'; } });
+    addEventListener('pageshow', ev => { if (ev.persisted) name.textContent = T('Take a photo'); });
+  }
+}
 (async () => {
   const grid = document.getElementById('grid'), empty = document.getElementById('empty'), bar = document.querySelector('.tiles');
   const size = v => { grid.classList.toggle('small', v === 'small'); bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tiles === v)); };

@@ -447,4 +447,8 @@ window.DICT={"Covers":"Kanaldeckel",
 "{i} of {n}":"{i} von {n}",
 "Cities":"Städte",
 "Your photograph is ready and waits in the form. Sign in to add it.":"Dein Foto ist bereit und wartet im Formular. Melde dich an, um es hinzuzufügen.",
-"Opening the photograph…":"Foto wird geöffnet…"};
+"Opening the photograph…":"Foto wird geöffnet…",
+"Fit the cover to the line.":"Bring den Deckel auf die Linie.",
+"Light":"Licht",
+"The camera did not open. Allow the camera for this site, or use the phone’s own camera.":"Die Kamera ging nicht auf. Erlaube der Seite den Kamerazugriff oder nimm die normale Kamera des Telefons.",
+"Use the phone’s camera":"Kamera des Telefons öffnen"};

@@ -446,4 +446,8 @@ window.DICT={"Covers":"マンホール",
 "{i} of {n}":"{n}枚中{i}枚目",
 "Cities":"都市",
 "Your photograph is ready and waits in the form. Sign in to add it.":"写真の準備ができ、フォームで待っています。追加するにはログインしてください。",
-"Opening the photograph…":"写真を開いています…"};
+"Opening the photograph…":"写真を開いています…",
+"Fit the cover to the line.":"蓋を線に合わせてください。",
+"Light":"ライト",
+"The camera did not open. Allow the camera for this site, or use the phone’s own camera.":"カメラを開けませんでした。このサイトにカメラを許可するか、スマートフォンのカメラを使ってください。",
+"Use the phone’s camera":"スマートフォンのカメラを開く"};

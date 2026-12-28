@@ -447,4 +447,8 @@ window.DICT={"Covers":"Tapas",
 "{i} of {n}":"{i} de {n}",
 "Cities":"Ciudades",
 "Your photograph is ready and waits in the form. Sign in to add it.":"Tu foto está lista y espera en el formulario. Inicia sesión para añadirla.",
-"Opening the photograph…":"Abriendo la foto…"};
+"Opening the photograph…":"Abriendo la foto…",
+"Fit the cover to the line.":"Ajusta la tapa a la línea.",
+"Light":"Luz",
+"The camera did not open. Allow the camera for this site, or use the phone’s own camera.":"La cámara no se abrió. Permite que el sitio use la cámara o usa la cámara normal del teléfono.",
+"Use the phone’s camera":"Abrir la cámara del teléfono"};
