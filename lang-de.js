@@ -437,4 +437,11 @@ window.DICT={"Covers":"Kanaldeckel",
 "Done. Keep the file somewhere safe.":"Fertig. Bewahre die Datei sicher auf.",
 "Files that did not download: {n}.":"Nicht heruntergeladene Dateien: {n}.",
 "The archive was not made. Try again.":"Das Archiv wurde nicht erstellt. Versuche es noch einmal.",
-"Every photograph with its description in one file. Best done on a computer, once a month.":"Alle Fotos mit Beschreibungen in einer Datei. Am besten am Computer, einmal im Monat."};
+"Every photograph with its description in one file. Best done on a computer, once a month.":"Alle Fotos mit Beschreibungen in einer Datei. Am besten am Computer, einmal im Monat.",
+"Back":"Zurück",
+"Edit":"Bearbeiten",
+"Edit the photograph":"Foto bearbeiten",
+"Saved. The changes are on the site.":"Gespeichert. Die Änderungen sind auf der Seite.",
+"Only published photographs can be edited here.":"Hier lassen sich nur veröffentlichte Fotos bearbeiten.",
+"Drag the pin to correct the place.":"Ziehe die Markierung, um den Ort zu korrigieren.",
+"{i} of {n}":"{i} von {n}"};

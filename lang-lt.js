@@ -439,4 +439,11 @@ window.DICT={"Covers":"Dangčiai",
 "Done. Keep the file somewhere safe.":"Baigta. Laikykite failą saugioje vietoje.",
 "Files that did not download: {n}.":"Neatsisiųsta failų: {n}.",
 "The archive was not made. Try again.":"Archyvo sukurti nepavyko. Bandykite dar kartą.",
-"Every photograph with its description in one file. Best done on a computer, once a month.":"Visos nuotraukos su aprašymais viename faile. Geriausia kompiuteriu, kartą per mėnesį."};
+"Every photograph with its description in one file. Best done on a computer, once a month.":"Visos nuotraukos su aprašymais viename faile. Geriausia kompiuteriu, kartą per mėnesį.",
+"Back":"Atgal",
+"Edit":"Redaguoti",
+"Edit the photograph":"Redaguoti nuotrauką",
+"Saved. The changes are on the site.":"Išsaugota. Pakeitimai jau svetainėje.",
+"Only published photographs can be edited here.":"Čia galima redaguoti tik paskelbtas nuotraukas.",
+"Drag the pin to correct the place.":"Nuvilkite žymeklį, kad pataisytumėte vietą.",
+"{i} of {n}":"{i} iš {n}"};

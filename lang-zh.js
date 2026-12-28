@@ -436,4 +436,11 @@ window.DICT={"Covers":"井盖",
 "Done. Keep the file somewhere safe.":"完成。请把文件保存在安全的地方。",
 "Files that did not download: {n}.":"未能下载的文件：{n}。",
 "The archive was not made. Try again.":"存档未能生成。请再试一次。",
-"Every photograph with its description in one file. Best done on a computer, once a month.":"所有照片和说明都在一个文件里。建议每月在电脑上下载一次。"};
+"Every photograph with its description in one file. Best done on a computer, once a month.":"所有照片和说明都在一个文件里。建议每月在电脑上下载一次。",
+"Back":"返回",
+"Edit":"编辑",
+"Edit the photograph":"编辑照片",
+"Saved. The changes are on the site.":"已保存。更改已显示在网站上。",
+"Only published photographs can be edited here.":"这里只能编辑已发布的照片。",
+"Drag the pin to correct the place.":"拖动标记以修正位置。",
+"{i} of {n}":"第 {i} 张，共 {n} 张"};

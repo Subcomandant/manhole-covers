@@ -436,4 +436,11 @@ window.DICT={"Covers":"マンホール",
 "Done. Keep the file somewhere safe.":"完了しました。ファイルを安全な場所に保管してください。",
 "Files that did not download: {n}.":"ダウンロードできなかったファイル：{n}件。",
 "The archive was not made. Try again.":"アーカイブを作成できませんでした。もう一度お試しください。",
-"Every photograph with its description in one file. Best done on a computer, once a month.":"すべての写真と説明を一つのファイルに。月に一度、パソコンでの保存がおすすめです。"};
+"Every photograph with its description in one file. Best done on a computer, once a month.":"すべての写真と説明を一つのファイルに。月に一度、パソコンでの保存がおすすめです。",
+"Back":"戻る",
+"Edit":"編集",
+"Edit the photograph":"写真を編集",
+"Saved. The changes are on the site.":"保存しました。変更はサイトに反映されています。",
+"Only published photographs can be edited here.":"ここで編集できるのは公開済みの写真だけです。",
+"Drag the pin to correct the place.":"ピンをドラッグして場所を直してください。",
+"{i} of {n}":"{n}枚中{i}枚目"};

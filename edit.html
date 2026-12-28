@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script src="/prefs.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit the photograph | Manhole Covers Around the World</title>
+<meta name="description" content="Add a manhole cover or a piece of street art to the map.">
+<link rel="canonical" href="https://manholecoversaroundtheworld.com/edit.html">
+<meta property="og:title" content="Add a photo | Manhole Covers Around the World"><meta property="og:description" content="Add a manhole cover or a piece of street art to the map."><meta property="og:url" content="https://manholecoversaroundtheworld.com/add.html"><meta property="og:type" content="website"><meta property="og:image" content="https://manholecoversaroundtheworld.com/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#122325">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="bar"><a href="/">Manhole Covers Around the World</a><nav aria-label="Main"><a href="/#collection">Covers</a><a href="/street-art.html">Street art</a><a href="/map.html">Map</a><a href="/alike.html">Look-alikes</a><a href="/top.html">Top</a><a href="/add.html">Add a photo</a></nav><div class="prefs"><select id="lang" aria-label="Language"><option value="en">English</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="lt">Lietuvių</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="es">Español</option><option value="zh">中文</option><option value="ja">日本語</option></select><button id="theme" type="button" aria-label="Dark theme"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="me" id="me" href="/account.html" aria-label="My account"></a></div></header>
+<main class="doc"><h1>Edit the photograph</h1>
+<section id="gate" hidden><p>Sign in to see your photographs. If you are new here, this creates your account.</p><button class="btn" id="signin" type="button">Continue with Google</button></section>
+<section id="inside" hidden><p id="stop" role="status" hidden></p><form class="form" id="form" hidden><img id="shot" alt="">
+<fieldset class="seg" aria-label="What is it"><label><input type="radio" name="kind" value="manhole" checked><span>Manhole cover</span></label><label><input type="radio" name="kind" value="street_art"><span>Street art</span></label></fieldset>
+<label>Title<input name="title" minlength="2" maxlength="120"></label>
+<div class="two" id="iron"><label>Word on the cover (optional)<input name="word" maxlength="60" placeholder="Kanalizacja"></label><label>What runs below (optional)<select name="purpose"><option value="">Not sure</option><option value="sewer">Sewer</option><option value="rain">Rainwater</option><option value="water">Drinking water</option><option value="gas">Gas</option><option value="electricity">Electricity</option><option value="cables">Communication cables</option><option value="heating">Heating</option><option value="spring">Hot spring water</option></select></label></div>
+<div class="two" id="art" hidden><label>Artist (optional)<input name="artist" maxlength="80"></label><label>Subject (optional)<select name="theme"><option value="">Not sure</option><option value="people">People</option><option value="animals">Animals</option><option value="nature">Nature</option><option value="history">City and history</option><option value="music">Music and film</option><option value="fantasy">Fantasy</option><option value="letters">Lettering</option><option value="abstract">Abstract</option></select></label></div>
+<label>Description (optional)<textarea name="description" rows="4" maxlength="2000"></textarea></label>
+<div class="two"><label>City<input name="city" required maxlength="80"></label><label>Country<input name="country" required minlength="2" maxlength="80"></label></div>
+<div><strong>Place</strong><p>Drag the pin to correct the place.</p><div id="pick"></div></div>
+<div><div class="acts"><button class="btn" id="send">Save changes</button><button class="btn dark" id="back" type="button">Back</button></div><p id="msg" role="status"></p></div></form></section></main>
+<footer class="foot"><p>© 2026 Manhole Covers Around the World</p><p><a href="https://www.instagram.com/manholecovers_01/" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="/place.html">Cities and countries</a> &nbsp; <a href="/terms.html">Photo rules</a> &nbsp; <a href="/privacy.html">Privacy</a></p></footer>
+<script>ready()</script><script src="/config.js"></script><script src="/avatar.js"></script><script src="/me.js"></script><script src="/leaflet.js"></script><script src="/supabase.js"></script><script src="/member.js"></script><script src="/edit.js"></script>
+</body></html>

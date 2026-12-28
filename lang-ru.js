@@ -439,4 +439,11 @@ window.DICT={"Covers":"Люки",
 "Done. Keep the file somewhere safe.":"Готово. Сохраните файл в надёжном месте.",
 "Files that did not download: {n}.":"Не скачалось файлов: {n}.",
 "The archive was not made. Try again.":"Архив не получился. Попробуйте ещё раз.",
-"Every photograph with its description in one file. Best done on a computer, once a month.":"Все фото с описаниями одним файлом. Лучше делать на компьютере, раз в месяц."};
+"Every photograph with its description in one file. Best done on a computer, once a month.":"Все фото с описаниями одним файлом. Лучше делать на компьютере, раз в месяц.",
+"Back":"Назад",
+"Edit":"Редактировать",
+"Edit the photograph":"Редактировать фото",
+"Saved. The changes are on the site.":"Сохранено. Изменения уже на сайте.",
+"Only published photographs can be edited here.":"Здесь можно редактировать только опубликованные фото.",
+"Drag the pin to correct the place.":"Перетащите метку, чтобы поправить место.",
+"{i} of {n}":"{i} из {n}"};

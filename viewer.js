@@ -28,7 +28,7 @@ const VIEWER = (() => {
   const hide = () => { box.hidden = true; document.documentElement.classList.remove('still'); from?.focus(); };
   const close = () => { if (history.state?.viewer) history.back(); else hide(); };
   const open = (list, n, link) => {
-    if (!box) build(); items = list; at = n; from = link;
+    if (!box) build(); items = list; SITE.trail(list); at = n; from = link;
     strip.innerHTML = list.map(o => `<figure><img data-src="${e(SITE.photo(o.photo_path))}" style="background-image:url('${e(SITE.photo(o.thumb_path))}')" alt="${e(o.title)}"><figcaption><strong>${e(o.title)}</strong><span>${e(SITE.place(o))}</span>${SITE.by(o)}<button class="sim" type="button" data-sim="${e(o.id)}" hidden></button><div class="acts"><button class="heart" type="button"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="${LIKES.HEART}" stroke="currentColor" stroke-width="2"/></svg><b></b></button><a class="btn" href="${SITE.page(o.id)}">${T('Details')}</a><button class="btn line give" type="button">${T('Share')}</button></div><p class="say" role="status"></p></figcaption></figure>`).join('');
     AVATAR.fill(strip); sims(strip).catch(() => {}); strip.querySelectorAll('figure > img').forEach(i => { i.onload = () => { i.style.backgroundImage = 'none'; }; });
     box.hidden = false; document.documentElement.classList.add('still'); strip.scrollTo({ left: n * strip.clientWidth, behavior: 'instant' }); near(); box.querySelector('.shut').focus({ preventScroll: true });

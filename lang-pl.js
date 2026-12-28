@@ -439,4 +439,11 @@ window.DICT={"Covers":"Włazy",
 "Done. Keep the file somewhere safe.":"Gotowe. Zachowaj plik w bezpiecznym miejscu.",
 "Files that did not download: {n}.":"Nie pobrano plików: {n}.",
 "The archive was not made. Try again.":"Archiwum się nie udało. Spróbuj ponownie.",
-"Every photograph with its description in one file. Best done on a computer, once a month.":"Wszystkie zdjęcia z opisami w jednym pliku. Najlepiej na komputerze, raz w miesiącu."};
+"Every photograph with its description in one file. Best done on a computer, once a month.":"Wszystkie zdjęcia z opisami w jednym pliku. Najlepiej na komputerze, raz w miesiącu.",
+"Back":"Wstecz",
+"Edit":"Edytuj",
+"Edit the photograph":"Edytuj zdjęcie",
+"Saved. The changes are on the site.":"Zapisano. Zmiany są już na stronie.",
+"Only published photographs can be edited here.":"Tutaj można edytować tylko opublikowane zdjęcia.",
+"Drag the pin to correct the place.":"Przeciągnij znacznik, aby poprawić miejsce.",
+"{i} of {n}":"{i} z {n}"};

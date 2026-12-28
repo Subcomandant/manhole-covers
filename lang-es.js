@@ -437,4 +437,11 @@ window.DICT={"Covers":"Tapas",
 "Done. Keep the file somewhere safe.":"Listo. Guarda el archivo en un lugar seguro.",
 "Files that did not download: {n}.":"Archivos no descargados: {n}.",
 "The archive was not made. Try again.":"El archivo no se creó. Inténtalo de nuevo.",
-"Every photograph with its description in one file. Best done on a computer, once a month.":"Todas las fotos con sus descripciones en un solo archivo. Mejor en un ordenador, una vez al mes."};
+"Every photograph with its description in one file. Best done on a computer, once a month.":"Todas las fotos con sus descripciones en un solo archivo. Mejor en un ordenador, una vez al mes.",
+"Back":"Atrás",
+"Edit":"Editar",
+"Edit the photograph":"Editar la foto",
+"Saved. The changes are on the site.":"Guardado. Los cambios ya están en el sitio.",
+"Only published photographs can be edited here.":"Aquí solo se pueden editar fotos publicadas.",
+"Drag the pin to correct the place.":"Arrastra el marcador para corregir el lugar.",
+"{i} of {n}":"{i} de {n}"};

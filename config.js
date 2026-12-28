@@ -15,6 +15,10 @@ SITE.share = async (title, path, plain, say) => {
   if (navigator.share && matchMedia('(pointer: coarse)').matches) try { await navigator.share({ title, url }); return; } catch (x) { if (x.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(url); say(T('Link copied.')); } catch { say(url); }
 };
+/* Whether the page was opened from another page of this site, so that Back leads there. */
+SITE.came = () => history.length > 1 && document.referrer.startsWith(`${location.origin}/`);
+/* The list a photograph was opened from, so that its page can turn to the next one. */
+SITE.trail = l => { try { if (l) sessionStorage.setItem('trail', JSON.stringify(l.map(o => o.id))); else return JSON.parse(sessionStorage.getItem('trail') || '[]'); } catch {} return []; };
 SITE.count = n => T.likes(n);
 /* People type a country in any language; the site shows it in the visitor's. */
 SITE.land = (() => {

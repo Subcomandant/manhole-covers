@@ -437,4 +437,11 @@ window.DICT={"Covers":"Tombini",
 "Done. Keep the file somewhere safe.":"Fatto. Conserva il file in un posto sicuro.",
 "Files that did not download: {n}.":"File non scaricati: {n}.",
 "The archive was not made. Try again.":"L’archivio non è stato creato. Riprova.",
-"Every photograph with its description in one file. Best done on a computer, once a month.":"Tutte le foto con le descrizioni in un solo file. Meglio da computer, una volta al mese."};
+"Every photograph with its description in one file. Best done on a computer, once a month.":"Tutte le foto con le descrizioni in un solo file. Meglio da computer, una volta al mese.",
+"Back":"Indietro",
+"Edit":"Modifica",
+"Edit the photograph":"Modifica la foto",
+"Saved. The changes are on the site.":"Salvato. Le modifiche sono sul sito.",
+"Only published photographs can be edited here.":"Qui si possono modificare solo le foto pubblicate.",
+"Drag the pin to correct the place.":"Trascina il segnaposto per correggere il luogo.",
+"{i} of {n}":"{i} di {n}"};

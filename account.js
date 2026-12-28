@@ -74,9 +74,10 @@
     if (error) { $('mine').textContent = T('Your photographs did not load. Reload the page to try again.'); return; }
     items = data; const page = items.find(o => o.status === 'approved' && o.author_id); $('mypage').hidden = !page; if (page) $('mypage').href = `/author.html?id=${page.author_id}`;
     const t = await thumbs(items);
-    $('mine').innerHTML = items.length ? items.map(o => `<li><img src="${e(t.get(o.id))}" alt=""><div><strong>${e(o.title)}</strong><br>${e(SITE.place(o))}<br><span class="st ${o.status}">${STATUS[o.status]}</span>${o.status === 'approved' && o.likes ? `, ${SITE.count(o.likes)}` : ''}${o.review_note ? `<br>${e(o.review_note)}` : ''}</div><button class="btn dark" data-del="${o.id}">${T('Delete')}</button></li>`).join('') : `<li>${T('You have not added any photographs yet.')}</li>`; news();
+    $('mine').innerHTML = items.length ? items.map(o => `<li>${o.status === 'approved' ? `<a href="${SITE.page(o.id)}" aria-label="${e(o.title)}"><img src="${e(t.get(o.id))}" alt=""></a>` : `<img src="${e(t.get(o.id))}" alt="">`}<div><strong>${o.status === 'approved' ? `<a href="${SITE.page(o.id)}">${e(o.title)}</a>` : e(o.title)}</strong><br>${e(SITE.place(o))}<br><span class="st ${o.status}">${STATUS[o.status]}</span>${o.status === 'approved' && o.likes ? `, ${SITE.count(o.likes)}` : ''}${o.review_note ? `<br>${e(o.review_note)}` : ''}</div>${me.is_admin && o.status === 'approved' ? `<a class="btn dark" href="/edit.html?id=${o.id}">${T('Edit')}</a>` : ''}<button class="btn dark" data-del="${o.id}">${T('Delete')}</button></li>`).join('') : `<li>${T('You have not added any photographs yet.')}</li>`; news();
   };
   $('mine').addEventListener('click', async ev => {
+    if (ev.target.closest('a')) { SITE.trail(items.filter(o => o.status === 'approved')); return; }
     const b = ev.target.closest('[data-del]'); if (!b) return;
     if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = T('Delete for good?'); setTimeout(() => { delete b.dataset.sure; b.textContent = T('Delete'); }, 4000); return; }
     const o = items.find(x => x.id === b.dataset.del); b.disabled = true;

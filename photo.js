@@ -21,8 +21,21 @@
     $('alikep').textContent = T(same.length ? 'Matched by the pattern in the photographs, so it can be wrong now and then.' : 'The pattern is close, but probably not the same casting.');
     $('alikemap').href = `/map.html?like=${it.id}`; $('alikes').innerHTML = found.map(p => SITE.card(p.f)).join(''); VIEWER.attach($('alikes'), found.map(p => p.f)); $('alike').hidden = false; $('simbtn').textContent = SITE.simlabel(found.length); $('simbtn').hidden = false; $('simbtn').onclick = () => VIEWER.open([o, ...found.map(p => p.f)], 1, $('simbtn'));
   };
+  // The arrows follow the list the photograph was opened from; without one, every photograph of its kind.
+  let row = [];
+  const turn = () => {
+    const by = new Map(all.map(x => [x.id, x])), t = SITE.trail().map(i => by.get(i)).filter(Boolean); if (!row.includes(o)) row = t.length > 1 && t.includes(o) ? t : all.filter(x => x.kind === o.kind);
+    const i = row.indexOf(o); $('prevone').hidden = i < 1; $('nextone').hidden = i > row.length - 2; $('turned').textContent = row.length > 1 ? T('{i} of {n}', { i: i + 1, n: row.length }) : '';
+    if (row[i + 1]) new Image().src = SITE.photo(row[i + 1].photo_path);
+  };
+  const step = d => { const x = row[row.indexOf(o) + d]; if (x) show(x); };
+  $('prevone').onclick = () => step(-1); $('nextone').onclick = () => step(1); $('back').onclick = () => { if (SITE.came()) history.back(); else location.href = '/'; };
+  document.addEventListener('keydown', ev => { if (ev.altKey || ev.ctrlKey || ev.metaKey || document.querySelector('.viewer:not([hidden])') || ev.target.closest('input,select,textarea')) return; if (ev.key === 'ArrowLeft') step(-1); else if (ev.key === 'ArrowRight') step(1); });
+  let sx = null, sy; $('pic').addEventListener('touchstart', ev => { sx = ev.touches.length === 1 ? ev.touches[0].clientX : null; sy = ev.touches[0].clientY; }, { passive: true });
+  $('pic').addEventListener('touchend', ev => { if (sx === null) return; const dx = ev.changedTouches[0].clientX - sx, dy = ev.changedTouches[0].clientY - sy; sx = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) step(dx < 0 ? 1 : -1); }, { passive: true });
+  if (session) db.from('profiles').select('is_admin').eq('id', session.user.id).single().then(({ data }) => { $('edit').hidden = !data?.is_admin; });
   const show = async next => {
-    o = next; liked = saved = false; $('msg').textContent = '';
+    o = next; turn(); $('edit').href = `/edit.html?id=${o.id}`; liked = saved = false; $('msg').textContent = '';
     history.replaceState(null, '', SITE.page(o.id)); document.title = `${o.title} | Manhole Covers Around the World`;
     $('pic').src = SITE.photo(o.photo_path); $('pic').alt = `${o.title}, ${o.city}`;
     $('title').textContent = o.title; $('place').innerHTML = `<a href="${SITE.where(SITE.spot(o))}">${SITE.esc(SITE.place(o))}</a>`; $('share').onclick = () => { const it = o; SITE.share(it.title, SITE.page(it.id), `/photo.html?id=${it.id}`, t => { $('msg').textContent = t; }); }; $('about').textContent = o.description; $('word').innerHTML = o.kind === 'street_art' ? [o.artist && T('Artist: {name}', { name: SITE.esc(o.artist) }), SITE.THEMES[o.theme] && T(SITE.THEMES[o.theme])].filter(Boolean).join('<br>') : [o.word && `<a href="/map.html?word=${encodeURIComponent(o.word)}">${SITE.esc(o.word)}</a>`, SITE.USES[o.purpose] && T(SITE.USES[o.purpose])].filter(Boolean).join(': ');

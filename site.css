@@ -173,3 +173,6 @@ mark{background:var(--lamp);color:var(--ink);padding:1px 6px;font-size:.85em}[da
 #spots section{margin-top:34px}#spots .more{margin-top:34px}.still-copy img{display:block;max-width:520px;width:100%}
 
 #sample img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--iron)}#sample figcaption{display:grid;gap:2px;justify-items:start}#sample strong{font-size:1.5rem;line-height:1.2}#sample small{font-size:1rem;opacity:.8}#sample .btn{margin-top:12px}
+
+.turn{display:flex;align-items:center;gap:16px;margin:0 0 18px}.one .shotbox{display:grid}.one .shotbox :is(.prev,.next){position:absolute;top:50%;translate:0 -50%;width:48px;height:64px;display:grid;place-items:center;border:0;background:#0b1415b8;color:#fff;cursor:pointer}.one .shotbox :is(.prev,.next)[hidden]{display:none}.one .shotbox .prev{left:0}.one .shotbox .next{right:0}.one .shotbox :is(.prev,.next):is(:hover,:focus-visible){background:#0b1415}
+.list li>a:not(.btn){flex:none}.list li>a img{display:block}#form>#shot{display:block;width:100%;max-width:320px;aspect-ratio:1;object-fit:cover}
