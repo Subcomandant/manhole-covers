@@ -464,4 +464,5 @@ window.DICT={"Covers":"Tapas",
 "Finding the town…":"Buscando la localidad…",
 "Town and country are filled in from the pin. You can change them.":"La ciudad y el país salen del marcador. Puedes cambiarlos.",
 "You can add up to 60 photographs a day.":"Puedes añadir hasta 60 fotos al día.",
-"When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"Cuando añades una foto, la posición del marcador también se envía a OpenStreetMap para encontrar el nombre de la localidad. Si el dueño del sitio te permite publicar sin revisión, tu correo se guarda en una lista que solo él ve."};
+"When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"Cuando añades una foto, la posición del marcador también se envía a OpenStreetMap para encontrar el nombre de la localidad. Si el dueño del sitio te permite publicar sin revisión, tu correo se guarda en una lista que solo él ve.",
+"Countries":"Países"};

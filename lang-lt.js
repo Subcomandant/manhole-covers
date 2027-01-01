@@ -466,4 +466,5 @@ window.DICT={"Covers":"Dangčiai",
 "Finding the town…":"Ieškoma vietovės…",
 "Town and country are filled in from the pin. You can change them.":"Miestas ir šalis nustatyti pagal žymeklį. Galite juos pakeisti.",
 "You can add up to 60 photographs a day.":"Per dieną galite pridėti iki 60 nuotraukų.",
-"When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"Kai pridedate nuotrauką, žymeklio vieta siunčiama ir „OpenStreetMap“, kad būtų rastas vietovės pavadinimas. Jei svetainės savininkas leido jums skelbti be peržiūros, jūsų el. pašto adresas saugomas sąraše, kurį mato tik jis."};
+"When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"Kai pridedate nuotrauką, žymeklio vieta siunčiama ir „OpenStreetMap“, kad būtų rastas vietovės pavadinimas. Jei svetainės savininkas leido jums skelbti be peržiūros, jūsų el. pašto adresas saugomas sąraše, kurį mato tik jis.",
+"Countries":"Šalys"};

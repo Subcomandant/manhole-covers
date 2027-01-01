@@ -464,4 +464,5 @@ window.DICT={"Covers":"Tombini",
 "Finding the town…":"Cerco la località…",
 "Town and country are filled in from the pin. You can change them.":"Città e paese sono ricavati dal segnaposto. Puoi cambiarli.",
 "You can add up to 60 photographs a day.":"Puoi aggiungere fino a 60 foto al giorno.",
-"When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"Quando aggiungi una foto, la posizione del segnaposto viene inviata anche a OpenStreetMap per trovare il nome della località. Se il proprietario del sito ti permette di pubblicare senza controllo, il tuo indirizzo email è conservato in un elenco che vede solo lui."};
+"When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"Quando aggiungi una foto, la posizione del segnaposto viene inviata anche a OpenStreetMap per trovare il nome della località. Se il proprietario del sito ti permette di pubblicare senza controllo, il tuo indirizzo email è conservato in un elenco che vede solo lui.",
+"Countries":"Paesi"};

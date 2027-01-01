@@ -13,7 +13,8 @@
   size(kept === 'small' ? 'small' : 'large');
   bar.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; size(b.dataset.tiles); try { localStorage.setItem('tiles', b.dataset.tiles); } catch {} });
   try {
-    const items = await SITE.finds(grid.dataset.kind);
+    const items = await SITE.finds(grid.dataset.kind), tally = document.getElementById('tally');
+    if (tally && items.length) { [items.length, new Set(items.map(SITE.town)).size, new Set(items.map(o => SITE.land.code(o.country) || o.country)).size].forEach((n, i) => { tally.querySelectorAll('dd')[i].textContent = n.toLocaleString(LANG); }); tally.classList.add('on'); }
     if (!items.length) return;
     empty.remove(); bar.hidden = false;
     grid.innerHTML = items.map(o => SITE.card(o)).join('');
