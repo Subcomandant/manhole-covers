@@ -465,4 +465,6 @@ window.DICT={"Covers":"Kanaldeckel",
 "Town and country are filled in from the pin. You can change them.":"Stadt und Land stammen von der Markierung. Du kannst sie ändern.",
 "You can add up to 60 photographs a day.":"Du kannst bis zu 60 Fotos am Tag hinzufügen.",
 "When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"Wenn du ein Foto hinzufügst, geht die Position der Markierung auch an OpenStreetMap, um den Ortsnamen zu finden. Wenn dich der Betreiber ohne Prüfung veröffentlichen lässt, steht deine E-Mail-Adresse auf einer Liste, die nur er sieht.",
-"Countries":"Länder"};
+"Countries":"Länder",
+"This cover":"Dieser Deckel",
+"Tap any of them to open it large.":"Tippe auf einen, um ihn groß zu öffnen."};

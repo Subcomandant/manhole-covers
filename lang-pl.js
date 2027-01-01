@@ -467,4 +467,6 @@ window.DICT={"Covers":"Włazy",
 "Town and country are filled in from the pin. You can change them.":"Miasto i kraj ustalono według znacznika. Możesz je zmienić.",
 "You can add up to 60 photographs a day.":"Dziennie możesz dodać do 60 zdjęć.",
 "When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"Gdy dodajesz zdjęcie, położenie znacznika trafia też do OpenStreetMap, aby ustalić nazwę miejscowości. Jeśli właściciel strony pozwolił ci publikować bez sprawdzania, twój adres e-mail jest na liście, którą widzi tylko on.",
-"Countries":"Kraje"};
+"Countries":"Kraje",
+"This cover":"Ten właz",
+"Tap any of them to open it large.":"Dotknij dowolnego, aby otworzyć go w dużym rozmiarze."};

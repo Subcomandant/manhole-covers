@@ -467,4 +467,6 @@ window.DICT={"Covers":"Люки",
 "Town and country are filled in from the pin. You can change them.":"Город и страна взяты по метке. Их можно изменить.",
 "You can add up to 60 photographs a day.":"В день можно добавить до 60 фото.",
 "When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"Когда вы добавляете фото, положение метки отправляется в OpenStreetMap, чтобы узнать название города. Если владелец сайта разрешил вам публиковать без проверки, ваш адрес почты хранится в списке, который видит только он.",
-"Countries":"Страны"};
+"Countries":"Страны",
+"This cover":"Этот люк",
+"Tap any of them to open it large.":"Нажмите на любой, чтобы открыть крупно."};

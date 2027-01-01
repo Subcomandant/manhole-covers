@@ -464,4 +464,6 @@ window.DICT={"Covers":"マンホール",
 "Town and country are filled in from the pin. You can change them.":"都市と国はピンの位置から入力しました。変更できます。",
 "You can add up to 60 photographs a day.":"1日に追加できる写真は60枚までです。",
 "When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"写真を追加すると、街の名前を調べるためにピンの位置が OpenStreetMap にも送られます。サイトの所有者が確認なしの公開を許可した場合、あなたのメールアドレスは所有者だけが見られる一覧に保存されます。",
-"Countries":"国"};
+"Countries":"国",
+"This cover":"この蓋",
+"Tap any of them to open it large.":"どれかをタップすると大きく表示します。"};
