@@ -18,6 +18,13 @@
   const away = d => { const on = d && d >= today; $('awaynow').textContent = on ? T('on until {day}', { day: day(d) }) : T('off'); $('awayoff').hidden = !on; $('awaydate').min = today; $('awaydate').value = on ? d : ''; $('away').open ||= !!on; };
   const setAway = async d => { const { data, error } = await db.from('settings').update({ away_until: d }).eq('id', true).select('away_until'); if (error || !data.length) { $('awaymsg').textContent = T('It was not saved. Try again.'); return; } $('awaymsg').textContent = d ? T('On. It turns itself off after that day.') : T('Off. Every photograph waits for you again.'); away(d); };
   $('awayon').onclick = () => { const d = $('awaydate').value; if (!d || d < today) { $('awaymsg').textContent = T('Choose a day from today on.'); return; } setAway(d); }; $('awayoff').onclick = () => setAway(null);
+  const trusted = async () => {
+    const { data, error } = await db.rpc('trusted_list'), l = error ? [] : data; $('trustnow').textContent = T('Trusted authors: {n}', { n: l.length });
+    $('trusted').innerHTML = l.map(t => `<li><span><strong>${e(t.email)}</strong><br>${t.joined ? e(t.name || '—') : T('has not signed in yet')}</span><button class="btn dark" type="button" data-email="${e(t.email)}">${T('Remove')}</button></li>`).join('');
+  };
+  $('trustform').onsubmit = async ev => { ev.preventDefault(); const i = ev.target.elements.email, email = i.value.trim().toLowerCase(), { error } = await db.from('trusted').insert({ email }); if (error && error.code !== '23505') { $('trustmsg').textContent = error.code === '23514' ? T('Check the address.') : T('It was not saved. Try again.'); return; } i.value = ''; $('trustmsg').textContent = T('Added. This person now publishes without review.'); trusted(); };
+  $('trusted').onclick = async ev => { const b = ev.target.closest('[data-email]'); if (!b) return; b.disabled = true; const { data, error } = await db.from('trusted').delete().eq('email', b.dataset.email).select('email'); if (error || !data.length) { b.disabled = false; $('trustmsg').textContent = T('It was not saved. Try again.'); return; } $('trustmsg').textContent = T('Removed. Their new photographs wait for you again.'); trusted(); };
+  trusted();
   db.from('settings').select('away_until').single().then(({ data }) => away(data?.away_until));
   const load = async () => {
     list.onclick = null; if (tab === 'pairs') { list.textContent = T('Loading…'); try { const p = await SIMILAR.pairs(); if (tab === 'pairs') await SIMILAR.show(list, p); } catch { list.textContent = T('This did not load. Reload the page to try again.'); } return; }
