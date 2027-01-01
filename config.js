@@ -100,3 +100,14 @@ SITE.gps = async f => {
   } catch {}
   return null;
 };
+SITE.drop = (input, text) => {
+  const zone = input.closest('.acts').parentElement, tip = document.createElement('p'); zone.classList.add('drop'); tip.className = 'tip'; tip.textContent = text; input.closest('.acts').after(tip);
+  const files = ev => [...(ev.dataTransfer?.types || [])].includes('Files'); let out;
+  const over = on => { clearTimeout(out); if (zone.classList.contains('over') === on) return; zone.classList.toggle('over', on); tip.textContent = on ? T('Drop it here') : text; if (on) zone.scrollIntoView({ block: 'nearest' }); };
+  for (const k of ['dragenter', 'dragover']) addEventListener(k, ev => { if (!files(ev)) return; ev.preventDefault(); ev.dataTransfer.dropEffect = 'copy'; over(true); });
+  addEventListener('dragleave', ev => { if (files(ev)) { clearTimeout(out); out = setTimeout(() => over(false), 150); } });
+  addEventListener('drop', ev => {
+    if (!files(ev)) return; ev.preventDefault(); over(false); const got = [...ev.dataTransfer.files]; if (!got.length || document.querySelector('dialog[open]')) return;
+    const d = new DataTransfer(); for (const f of input.multiple ? got : got.slice(0, 1)) d.items.add(f); input.files = d.files; input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+};

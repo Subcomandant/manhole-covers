@@ -15,6 +15,7 @@
   const paint = c => { const cv = c.el.querySelector('canvas'); if (c.view.whole) { const s = Math.max(c.img.width, c.img.height); FRAME.draw(cv, c.img, { x: c.img.width / 2, y: c.img.height / 2, s, a: 0 }, 360); } else FRAME.draw(cv, c.img, c.view, 360); };
   const place = c => { c.el.querySelector('.where').innerHTML = c.at ? `${T('Place read from the photograph.')} <a href="https://www.openstreetmap.org/?mlat=${c.at[0]}&mlon=${c.at[1]}#map=17/${c.at[0]}/${c.at[1]}" target="_blank" rel="noopener">${T('See it on the map')}</a>` : T('This photograph does not hold its place. Enter the city and country, and the pin goes to the city centre.'); };
   const count = () => { const k = cards.size; $('go').hidden = $('fillbox').hidden = !k; $('go').textContent = T('Publish: {n}', { n: k }); };
+  SITE.drop($('files'), T('Or drag photographs here from a folder.'));
   $('files').addEventListener('change', async () => {
     const got = [...$('files').files], all = got.filter(f => f.size <= 50e6), heavy = got.length - all.length; $('files').value = ''; if (busy) return; if (!all.length) { if (heavy) say(T('Heavier than 50 MB: {n}.', { n: heavy })); return; } busy = true; $('go').disabled = true; let bad = 0;
     const take = all.slice(0, Math.max(0, MAX - cards.size));

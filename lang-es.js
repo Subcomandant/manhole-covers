@@ -469,4 +469,7 @@ window.DICT={"Covers":"Tapas",
 "This cover":"Esta tapa",
 "Tap any of them to open it large.":"Toca cualquiera para verla en grande.",
 "The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.":"El navegador no pudo leer este archivo. Si está en la nube (OneDrive, iCloud), descárgalo primero al ordenador y elígelo de nuevo.",
-"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"El sitio no puede abrir este archivo: {name}. Guárdalo como JPEG y elígelo de nuevo."};
+"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"El sitio no puede abrir este archivo: {name}. Guárdalo como JPEG y elígelo de nuevo.",
+"Or drag a photograph here from a folder.":"O arrastra aquí una fotografía desde una carpeta.",
+"Or drag photographs here from a folder.":"O arrastra aquí fotografías desde una carpeta.",
+"Drop it here":"Suéltala aquí"};

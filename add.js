@@ -59,6 +59,7 @@
     else if (input.id === 'shot') locate();
     else if (!marker) $('where').textContent = T('This photograph does not hold its place. Use your location or click the map.');
   };
+  SITE.drop($('file'), T('Or drag a photograph here from a folder.'));
   for (const input of [$('file'), $('shot')]) input.addEventListener('change', () => take(input.files[0], input));
   if (snap) { SITE.snap(null).catch(() => {}); take(snap.f || snap, $('shot'), snap.view); }
   $('shot').addEventListener('click', async ev => { if (!CAMERA.able()) return; ev.preventDefault(); const r = await CAMERA.open(form.elements.kind.value === 'manhole' ? '' : 'whole'); if (r) take(r.f, $('shot'), r.view); });

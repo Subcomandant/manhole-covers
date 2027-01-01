@@ -471,4 +471,7 @@ window.DICT={"Covers":"Люки",
 "This cover":"Цей люк",
 "Tap any of them to open it large.":"Натисніть на будь-який, щоб відкрити великим.",
 "The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.":"Браузер не зміг прочитати цей файл. Якщо він зберігається в хмарі (OneDrive, iCloud), спершу завантажте його на комп’ютер і виберіть знову.",
-"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"Сайт не може відкрити цей файл: {name}. Збережіть його як JPEG і виберіть знову."};
+"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"Сайт не може відкрити цей файл: {name}. Збережіть його як JPEG і виберіть знову.",
+"Or drag a photograph here from a folder.":"Або перетягніть фото сюди просто з папки.",
+"Or drag photographs here from a folder.":"Або перетягніть фотографії сюди просто з папки.",
+"Drop it here":"Відпускайте тут"};

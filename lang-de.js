@@ -469,4 +469,7 @@ window.DICT={"Covers":"Kanaldeckel",
 "This cover":"Dieser Deckel",
 "Tap any of them to open it large.":"Tippe auf einen, um ihn groß zu öffnen.",
 "The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.":"Der Browser konnte diese Datei nicht lesen. Liegt sie in der Cloud (OneDrive, iCloud), lade sie zuerst auf den Computer und wähle sie erneut aus.",
-"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"Die Seite kann diese Datei nicht öffnen: {name}. Speichere sie als JPEG und wähle sie erneut aus."};
+"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"Die Seite kann diese Datei nicht öffnen: {name}. Speichere sie als JPEG und wähle sie erneut aus.",
+"Or drag a photograph here from a folder.":"Oder zieh ein Foto aus einem Ordner hierher.",
+"Or drag photographs here from a folder.":"Oder zieh Fotos aus einem Ordner hierher.",
+"Drop it here":"Hier loslassen"};

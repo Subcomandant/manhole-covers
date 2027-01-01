@@ -471,4 +471,7 @@ window.DICT={"Covers":"Dangčiai",
 "This cover":"Šis dangtis",
 "Tap any of them to open it large.":"Palieskite bet kurį, kad atidarytumėte didelį.",
 "The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.":"Naršyklė negalėjo perskaityti šio failo. Jei jis saugomas debesyje (OneDrive, iCloud), pirmiausia atsisiųskite jį į kompiuterį ir pasirinkite iš naujo.",
-"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"Svetainė negali atidaryti šio failo: {name}. Išsaugokite jį kaip JPEG ir pasirinkite iš naujo."};
+"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"Svetainė negali atidaryti šio failo: {name}. Išsaugokite jį kaip JPEG ir pasirinkite iš naujo.",
+"Or drag a photograph here from a folder.":"Arba nutempkite nuotrauką čia iš aplanko.",
+"Or drag photographs here from a folder.":"Arba nutempkite nuotraukas čia iš aplanko.",
+"Drop it here":"Paleiskite čia"};

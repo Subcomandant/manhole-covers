@@ -468,4 +468,7 @@ window.DICT={"Covers":"井盖",
 "This cover":"当前井盖",
 "Tap any of them to open it large.":"点按任意一个即可放大查看。",
 "The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.":"浏览器无法读取此文件。如果它保存在云端（OneDrive、iCloud），请先下载到电脑，然后重新选择。",
-"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"网站无法打开此文件：{name}。请将其另存为 JPEG 后重新选择。"};
+"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"网站无法打开此文件：{name}。请将其另存为 JPEG 后重新选择。",
+"Or drag a photograph here from a folder.":"也可以从文件夹把照片拖到这里。",
+"Or drag photographs here from a folder.":"也可以从文件夹把多张照片拖到这里。",
+"Drop it here":"在此处松开"};

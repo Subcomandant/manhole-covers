@@ -471,4 +471,7 @@ window.DICT={"Covers":"Włazy",
 "This cover":"Ten właz",
 "Tap any of them to open it large.":"Dotknij dowolnego, aby otworzyć go w dużym rozmiarze.",
 "The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.":"Przeglądarka nie mogła odczytać tego pliku. Jeśli jest w chmurze (OneDrive, iCloud), najpierw pobierz go na komputer i wybierz ponownie.",
-"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"Strona nie może otworzyć tego pliku: {name}. Zapisz go jako JPEG i wybierz ponownie."};
+"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"Strona nie może otworzyć tego pliku: {name}. Zapisz go jako JPEG i wybierz ponownie.",
+"Or drag a photograph here from a folder.":"Albo przeciągnij tu zdjęcie prosto z folderu.",
+"Or drag photographs here from a folder.":"Albo przeciągnij tu zdjęcia prosto z folderu.",
+"Drop it here":"Upuść tutaj"};

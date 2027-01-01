@@ -469,4 +469,7 @@ window.DICT={"Covers":"Tombini",
 "This cover":"Questo tombino",
 "Tap any of them to open it large.":"Tocca uno qualsiasi per aprirlo in grande.",
 "The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.":"Il browser non è riuscito a leggere questo file. Se è nel cloud (OneDrive, iCloud), scaricalo prima sul computer e sceglilo di nuovo.",
-"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"Il sito non può aprire questo file: {name}. Salvalo come JPEG e sceglilo di nuovo."};
+"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"Il sito non può aprire questo file: {name}. Salvalo come JPEG e sceglilo di nuovo.",
+"Or drag a photograph here from a folder.":"Oppure trascina qui una fotografia da una cartella.",
+"Or drag photographs here from a folder.":"Oppure trascina qui le fotografie da una cartella.",
+"Drop it here":"Rilascia qui"};

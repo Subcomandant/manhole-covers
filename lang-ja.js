@@ -468,4 +468,7 @@ window.DICT={"Covers":"マンホール",
 "This cover":"この蓋",
 "Tap any of them to open it large.":"どれかをタップすると大きく表示します。",
 "The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.":"ブラウザーがこのファイルを読み込めませんでした。クラウド（OneDrive、iCloud）にある場合は、先にパソコンへダウンロードしてから選び直してください。",
-"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"このファイルは開けません：{name}。JPEG として保存してから選び直してください。"};
+"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"このファイルは開けません：{name}。JPEG として保存してから選び直してください。",
+"Or drag a photograph here from a folder.":"フォルダーから写真をここへドラッグすることもできます。",
+"Or drag photographs here from a folder.":"フォルダーから複数の写真をここへドラッグすることもできます。",
+"Drop it here":"ここで放してください"};
