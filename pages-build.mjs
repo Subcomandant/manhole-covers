@@ -22,6 +22,13 @@ const once = (s, a, b) => { if (s.split(a).length !== 2) throw new Error(`expect
 put('config.js', once(fs.readFileSync('config.js', 'utf8'), 'SITE.PAGES = false;', 'SITE.PAGES = true;')); SITE.PAGES = true;
 for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html')) { const s = fs.readFileSync(`${OUT}/${f}`, 'utf8'); put(f, s.replaceAll('href="/place.html"', 'href="/places/index.html"')); }
 
+// A changed script or style gets a new address, so a browser never mixes yesterday's file with today's.
+const code = fs.readdirSync(OUT).filter(f => /\.(js|css)$/.test(f)).sort();
+const V = crypto.createHash('sha256').update(code.map(f => f + fs.readFileSync(`${OUT}/${f}`, 'utf8')).join('\0')).digest('hex').slice(0, 10);
+for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html')) put(f, fs.readFileSync(`${OUT}/${f}`, 'utf8').replace(/(src|href)="\/([\w.-]+\.(?:js|css))"/g, (_, k, p) => `${k}="/${p}?v=${V}"`));
+put('prefs.js', once(fs.readFileSync(`${OUT}/prefs.js`, 'utf8'), '/lang-${lang}.js"', '/lang-${lang}.js?v=' + V + '"'));
+for (const f of ['like.js', 'avatar.js']) put(f, once(fs.readFileSync(`${OUT}/${f}`, 'utf8'), '`/${f}.js`', '`/${f}.js?v=' + V + '`'));
+
 const e = SITE.esc, short = (s, n) => { s = s.replace(/\s+/g, ' ').trim(); return s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, '')}…`; };
 const page = (base, { title, text, url, image, body: [a, b] }) => {
   let s = fs.readFileSync(`${OUT}/${base}`, 'utf8');
