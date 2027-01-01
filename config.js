@@ -78,3 +78,25 @@ SITE.similar = async ids => {
   const mine = new Set(ids);
   return (await r.json()).flatMap(m => [[m.a, m.b], [m.b, m.a]].filter(p => mine.has(p[0])).map(p => ({ id: p[0], with: p[1], score: m.score })));
 };
+// Opens a chosen file as a picture. Chrome, Edge and Firefox do not know the iPhone's HEIC, so its decoder is fetched when such a file comes, whatever the file is called.
+SITE.bitmap = async f => {
+  let head; try { head = new Uint8Array(await f.slice(0, 64).arrayBuffer()); await f.slice(-1).arrayBuffer(); } catch { throw Object.assign(new Error('read'), { why: 'read' }); }
+  try { return await createImageBitmap(f, { imageOrientation: 'from-image' }); } catch {}
+  const s = String.fromCharCode(...head);
+  if (s.slice(4, 8) === 'ftyp' && /heic|heix|heim|heis|hevc|hevx|mif1|msf1/.test(s)) try {
+    if (!window.HeicTo) await new Promise((ok, no) => { const t = document.createElement('script'); t.src = '/heic.js'; t.onload = ok; t.onerror = no; document.head.append(t); });
+    return await createImageBitmap(await window.HeicTo({ blob: f, type: 'image/jpeg', quality: .95 }));
+  } catch {}
+  throw Object.assign(new Error('format'), { why: 'format' });
+};
+SITE.unopened = (x, f) => x?.why === 'read' ? T('The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.') : T('The site cannot open this file: {name}. Save it as a JPEG and choose it again.', { name: f.name || '' });
+// Where a photograph was taken. In HEIC files the record is looked up directly when the usual reading finds nothing.
+SITE.gps = async f => {
+  const ok = g => g && Number.isFinite(g.latitude) && Number.isFinite(g.longitude) ? g : null;
+  const g = ok(await exifr.gps(f).catch(() => null)); if (g) return g;
+  try {
+    const b = new Uint8Array(await f.arrayBuffer()); if (String.fromCharCode(...b.slice(4, 8)) !== 'ftyp') return null;
+    for (let i = 8; i < b.length - 14; i++) if (b[i] === 69 && b[i + 1] === 120 && b[i + 2] === 105 && b[i + 3] === 102 && !b[i + 4] && !b[i + 5] && (b[i + 6] === 77 && b[i + 7] === 77 || b[i + 6] === 73 && b[i + 7] === 73)) { const r = ok(await exifr.gps(b.slice(i + 6, i + 6 + 65536).buffer).catch(() => null)); if (r) return r; }
+  } catch {}
+  return null;
+};

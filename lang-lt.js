@@ -469,4 +469,6 @@ window.DICT={"Covers":"Dangčiai",
 "When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"Kai pridedate nuotrauką, žymeklio vieta siunčiama ir „OpenStreetMap“, kad būtų rastas vietovės pavadinimas. Jei svetainės savininkas leido jums skelbti be peržiūros, jūsų el. pašto adresas saugomas sąraše, kurį mato tik jis.",
 "Countries":"Šalys",
 "This cover":"Šis dangtis",
-"Tap any of them to open it large.":"Palieskite bet kurį, kad atidarytumėte didelį."};
+"Tap any of them to open it large.":"Palieskite bet kurį, kad atidarytumėte didelį.",
+"The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.":"Naršyklė negalėjo perskaityti šio failo. Jei jis saugomas debesyje (OneDrive, iCloud), pirmiausia atsisiųskite jį į kompiuterį ir pasirinkite iš naujo.",
+"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"Svetainė negali atidaryti šio failo: {name}. Išsaugokite jį kaip JPEG ir pasirinkite iš naujo."};

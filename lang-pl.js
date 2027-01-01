@@ -469,4 +469,6 @@ window.DICT={"Covers":"Włazy",
 "When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"Gdy dodajesz zdjęcie, położenie znacznika trafia też do OpenStreetMap, aby ustalić nazwę miejscowości. Jeśli właściciel strony pozwolił ci publikować bez sprawdzania, twój adres e-mail jest na liście, którą widzi tylko on.",
 "Countries":"Kraje",
 "This cover":"Ten właz",
-"Tap any of them to open it large.":"Dotknij dowolnego, aby otworzyć go w dużym rozmiarze."};
+"Tap any of them to open it large.":"Dotknij dowolnego, aby otworzyć go w dużym rozmiarze.",
+"The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.":"Przeglądarka nie mogła odczytać tego pliku. Jeśli jest w chmurze (OneDrive, iCloud), najpierw pobierz go na komputer i wybierz ponownie.",
+"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"Strona nie może otworzyć tego pliku: {name}. Zapisz go jako JPEG i wybierz ponownie."};

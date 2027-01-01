@@ -43,17 +43,18 @@
     c.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/jpeg', q);
   });
   const fit = async (img, max) => { for (const [m, q] of [[max, .84], [max, .76], [max, .68], [1400, .7], [1200, .68], [1000, .6]]) { const b = await shrink(img, Math.min(m, max), q); if (b.size < 1350000) return b; } throw new Error('size'); };
-  const take = async (f, input, view) => {
+  let opening = 0; const take = async (f, input, view) => {
+    const mark = ++opening;
     if (f) fromPhoto = false; photo = null; $('frame').hidden = true; msg.textContent = '';
     if (!f) return;
     if (f.size > 50e6) { input.value = ''; msg.textContent = $('heavy').textContent = T('This photograph is heavier than 50 MB. Choose a smaller one.'); return; }
     $('heavy').textContent = '';
     try {
-      const img = await createImageBitmap(f, { imageOrientation: 'from-image' });
+      $('heavy').textContent = msg.textContent = T('Opening the photograph…'); const img = await SITE.bitmap(f); if (mark !== opening) return; $('heavy').textContent = msg.textContent = '';
       photo = await createImageBitmap(await shrink(img, view ? 3840 : 2600, .92)); img.close();
       $('preview').src = URL.createObjectURL(await shrink(photo, 900, .8)); $('frame').hidden = false; const k = view?.w ? photo.width / view.w : 1; frame.load(photo, form.elements.kind.value === 'manhole', view && { ...view, x: view.x * k, y: view.y * k, s: view.s * k });
-    } catch { msg.textContent = T('This file could not be opened as a photograph. Try a JPEG or PNG.'); return; }
-    const gps = await exifr.gps(f).catch(() => null);
+    } catch (x) { if (mark !== opening) return; msg.textContent = $('heavy').textContent = SITE.unopened(x, f); input.value = ''; return; }
+    const gps = await SITE.gps(f);
     if (gps && Number.isFinite(gps.latitude) && Number.isFinite(gps.longitude)) { place([gps.latitude, gps.longitude]); map.setView([gps.latitude, gps.longitude], 16); fromPhoto = true; $('where').textContent = T('Place read from the photograph. Drag the pin if it is off.'); }
     else if (input.id === 'shot') locate();
     else if (!marker) $('where').textContent = T('This photograph does not hold its place. Use your location or click the map.');

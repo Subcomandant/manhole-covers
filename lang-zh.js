@@ -466,4 +466,6 @@ window.DICT={"Covers":"井盖",
 "When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"添加照片时，标记的位置也会发送给 OpenStreetMap，以查找城镇名称。如果网站所有者允许您免审核发布，您的邮箱地址会保存在只有所有者能看到的名单中。",
 "Countries":"国家",
 "This cover":"当前井盖",
-"Tap any of them to open it large.":"点按任意一个即可放大查看。"};
+"Tap any of them to open it large.":"点按任意一个即可放大查看。",
+"The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.":"浏览器无法读取此文件。如果它保存在云端（OneDrive、iCloud），请先下载到电脑，然后重新选择。",
+"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"网站无法打开此文件：{name}。请将其另存为 JPEG 后重新选择。"};

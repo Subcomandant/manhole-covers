@@ -10,7 +10,7 @@
   let line = Promise.resolve(); const ask = (path, q) => { const r = line.then(async () => { const a = await fetch(`https://nominatim.openstreetmap.org/${path}?${new URLSearchParams({ format: 'jsonv2', 'accept-language': 'en', ...q })}`); if (!a.ok) throw new Error('osm'); return a.json(); }); line = r.catch(() => {}).then(() => wait(1100)); return r; };
   const shrink = (img, max, q) => new Promise((ok, no) => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/jpeg', q); });
   const fit = async (img, max) => { for (const [m, q] of [[max, .84], [max, .76], [max, .68], [1400, .7], [1200, .68], [1000, .6]]) { const b = await shrink(img, Math.min(m, max), q); if (b.size < 1350000) return b; } throw new Error('size'); };
-  const open = async (f, max) => { const i = await createImageBitmap(f, { imageOrientation: 'from-image' }); const s = await createImageBitmap(await shrink(i, max, .92)); i.close(); return s; };
+  const open = async (f, max) => { const i = await SITE.bitmap(f); const s = await createImageBitmap(await shrink(i, max, .92)); i.close(); return s; };
   const field = (c, k) => c.el.querySelector(`[name=${k}]`);
   const paint = c => { const cv = c.el.querySelector('canvas'); if (c.view.whole) { const s = Math.max(c.img.width, c.img.height); FRAME.draw(cv, c.img, { x: c.img.width / 2, y: c.img.height / 2, s, a: 0 }, 360); } else FRAME.draw(cv, c.img, c.view, 360); };
   const place = c => { c.el.querySelector('.where').innerHTML = c.at ? `${T('Place read from the photograph.')} <a href="https://www.openstreetmap.org/?mlat=${c.at[0]}&mlon=${c.at[1]}#map=17/${c.at[0]}/${c.at[1]}" target="_blank" rel="noopener">${T('See it on the map')}</a>` : T('This photograph does not hold its place. Enter the city and country, and the pin goes to the city centre.'); };
@@ -22,7 +22,7 @@
       say(T('Opening photograph {i} of {n}…', { i: i + 1, n: take.length }));
       try {
         const img = await open(f, 1000); let view; try { view = FRAME.seek(img); } catch { view = { x: img.width / 2, y: img.height / 2, s: Math.min(img.width, img.height), a: 0 }; }
-        const gps = await exifr.gps(f).catch(() => null), id = ++n, el = document.createElement('article'); el.dataset.n = id;
+        const gps = await SITE.gps(f), id = ++n, el = document.createElement('article'); el.dataset.n = id;
         el.innerHTML = `<div><canvas width="360" height="360"></canvas><div class="acts"><button class="btn dark" type="button" data-do="frame">${T('Adjust the frame')}</button><button class="btn dark" type="button" data-do="drop">${T('Remove')}</button></div></div><div>
           <label>${T('Title')}<input name="title" maxlength="120"></label><div class="two"><label>${T('City')}<input name="city" maxlength="80"></label><label>${T('Country')}<input name="country" maxlength="80"></label></div>
           <div class="two"><label>${T('Word on the cover')}<input name="word" maxlength="60"></label><label>${T('What runs below')}<select name="purpose">${USE.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label></div>

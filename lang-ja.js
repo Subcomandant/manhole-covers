@@ -466,4 +466,6 @@ window.DICT={"Covers":"マンホール",
 "When you add a photograph, the position of its pin is also sent to OpenStreetMap to find the name of the town. If the site’s owner lets you publish without review, your email address is kept on a list only the owner sees.":"写真を追加すると、街の名前を調べるためにピンの位置が OpenStreetMap にも送られます。サイトの所有者が確認なしの公開を許可した場合、あなたのメールアドレスは所有者だけが見られる一覧に保存されます。",
 "Countries":"国",
 "This cover":"この蓋",
-"Tap any of them to open it large.":"どれかをタップすると大きく表示します。"};
+"Tap any of them to open it large.":"どれかをタップすると大きく表示します。",
+"The browser could not read this file. If it is kept in the cloud (OneDrive, iCloud), download it to the computer first and choose it again.":"ブラウザーがこのファイルを読み込めませんでした。クラウド（OneDrive、iCloud）にある場合は、先にパソコンへダウンロードしてから選び直してください。",
+"The site cannot open this file: {name}. Save it as a JPEG and choose it again.":"このファイルは開けません：{name}。JPEG として保存してから選び直してください。"};
